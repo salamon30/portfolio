@@ -110,6 +110,29 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                 <p key={i}>{para}</p>
               ))}
           </div>
+
+          {/* Videos */}
+          {project.videos && project.videos.length > 0 && (
+            <div className="mt-10 space-y-8">
+              {project.videos.map((v) => (
+                <figure key={v.src} className={v.narrow ? "mx-auto max-w-md" : ""}>
+                  <div className="overflow-hidden rounded-2xl border border-default bg-subtle">
+                    <video
+                      src={v.src}
+                      poster={v.poster}
+                      className="w-full"
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      preload="metadata"
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-sm text-faint">{v.caption[locale]}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </motion.div>
 
         {/* RIGHT — sidebar */}

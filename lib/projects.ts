@@ -37,6 +37,7 @@ export type Project = {
   role?: Record<Locale, string>;             // "Lead dev", "Team of 3" gibi
   highlights?: { value: string; label: Record<Locale, string> }[]; // detay sayfasında sonuç kutuları
   media?: string;                            // detay sayfasında kapak yerine gösterilir (ör. demo GIF)
+  videos?: { src: string; poster?: string; caption: Record<Locale, string>; narrow?: boolean }[]; // açıklamanın altında
 };
 
 export const CATEGORY_COLORS: Record<ProjectCategory, string> = {
@@ -251,22 +252,49 @@ export const PROJECTS: Project[] = [
       de: "Physical-AI-Lernschleife — Siemens Healthineers Hackathon",
     },
     summaries: {
-      en: "Team project at the Siemens Healthineers Robotics & AI Hackathon 2026 in Erlangen: a learning loop that turns robot demonstrations into an evaluated robot policy.",
-      tr: "Erlangen'deki Siemens Healthineers Robotics & AI Hackathon 2026'da takım projesi: robot gösterimlerini değerlendirilmiş bir robot politikasına dönüştüren bir öğrenme döngüsü.",
-      de: "Teamprojekt beim Siemens Healthineers Robotics & AI Hackathon 2026 in Erlangen: eine Lernschleife, die Roboter-Demonstrationen in eine evaluierte Roboter-Policy überführt.",
+      en: "3-day team project at the Siemens Healthineers Robotics & AI Hackathon 2026 in Erlangen: a learning loop for a vision-language-action robot that hands over a box with two arms in simulation.",
+      tr: "Erlangen'deki Siemens Healthineers Robotics & AI Hackathon 2026'da 3 günlük takım projesi: simülasyonda iki koluyla kutu aktaran bir görsel-dil-eylem (VLA) robotu için öğrenme döngüsü.",
+      de: "3-tägiges Teamprojekt beim Siemens Healthineers Robotics & AI Hackathon 2026 in Erlangen: eine Lernschleife für einen Vision-Language-Action-Roboter, der in der Simulation eine Box mit zwei Armen übergibt.",
     },
     descriptions: {
-      en: "The challenge asked how robots in a clinical setting can learn new skills from demonstrations instead of task-specific programming. Our team built the learning loop around a simulated robot: preparing the demonstration data, training a policy, evaluating it and feeding the results back into the next round. I worked on dataset quality analysis, evaluation and the self-improving part of the loop. Details stay internal, as the challenge data is confidential.",
-      tr: "Görev, klinik ortamdaki robotların göreve özel programlama yerine gösterimlerden nasıl yeni beceriler öğrenebileceğiydi. Takımımız simüle bir robot etrafında öğrenme döngüsünü kurdu: gösterim verisini hazırlamak, bir politika eğitmek, onu değerlendirmek ve sonuçları bir sonraki tura geri beslemek. Ben veri seti kalite analizi, değerlendirme ve döngünün kendini geliştiren kısmı üzerinde çalıştım. Görev verisi gizli olduğu için ayrıntılar paylaşılmıyor.",
-      de: "Die Aufgabe: Wie können Roboter im klinischen Umfeld neue Fähigkeiten aus Demonstrationen lernen statt durch aufgabenspezifische Programmierung? Unser Team hat die Lernschleife rund um einen simulierten Roboter gebaut: Demonstrationsdaten aufbereiten, eine Policy trainieren, sie evaluieren und die Ergebnisse in die nächste Runde zurückführen. Ich habe an der Datenqualitätsanalyse, der Evaluation und dem selbstverbessernden Teil der Schleife gearbeitet. Details bleiben intern, da die Challenge-Daten vertraulich sind.",
+      en: "The challenge asked how a robot companion in the cathlab can learn new skills from demonstrations instead of task-specific programming. The task: a two-armed Franka FR3 Duo picks up a box with one arm, hands it to the other arm and places it on a tray, in an NVIDIA Isaac Sim scene. Our team of six built the learning loop around it: preparing the demonstration data, training a policy, evaluating it and feeding the results back into the next round.\n\nI worked on dataset quality analysis, evaluation and the self-improving part of the loop. On the first day my analysis of the provided demonstrations showed that all 94 of them contain the same single motion: the joint states and actions are identical, only the lighting changes. A policy trained on them can only repeat that one path. This turned the team's focus from the model to the data, towards generating new demonstrations with different box positions, as in the videos below.\n\nThe challenge data is confidential, so it is not shared here.",
+      tr: "Görev, kateter laboratuvarında çalışan bir yardımcı robotun göreve özel programlama yerine gösterimlerden nasıl yeni beceriler öğrenebileceğiydi. Senaryo: iki kollu bir Franka FR3 Duo, NVIDIA Isaac Sim ortamında bir kutuyu bir koluyla alıyor, diğer koluna veriyor ve tepsiye bırakıyor. Altı kişilik takımımız bunun etrafında öğrenme döngüsünü kurdu: gösterim verisini hazırlamak, bir politika eğitmek, onu değerlendirmek ve sonuçları bir sonraki tura geri beslemek.\n\nBen veri seti kalite analizi, değerlendirme ve döngünün kendini geliştiren kısmı üzerinde çalıştım. İlk gün verilen gösterimleri analiz ettiğimde 94 gösterimin hepsinin aynı tek hareketten oluştuğunu gördüm: eklem durumları ve eylemler birebir aynı, sadece ışık değişiyor. Bu veriyle eğitilen bir politika yalnızca o tek yolu tekrarlayabilir. Bu bulgu takımın odağını modelden veriye çevirdi: aşağıdaki videolardaki gibi kutunun farklı konumlarıyla yeni gösterimler üretmeye.\n\nGörev verisi gizli olduğu için burada paylaşılmıyor.",
+      de: "Die Aufgabe: Wie kann ein Roboter-Assistent im Herzkatheterlabor neue Fähigkeiten aus Demonstrationen lernen statt durch aufgabenspezifische Programmierung? Das Szenario: Ein zweiarmiger Franka FR3 Duo greift in einer NVIDIA-Isaac-Sim-Szene eine Box mit einem Arm, übergibt sie an den anderen Arm und stellt sie auf ein Tablett. Unser sechsköpfiges Team hat die Lernschleife darum gebaut: Demonstrationsdaten aufbereiten, eine Policy trainieren, sie evaluieren und die Ergebnisse in die nächste Runde zurückführen.\n\nIch habe an der Datenqualitätsanalyse, der Evaluation und dem selbstverbessernden Teil der Schleife gearbeitet. Am ersten Tag zeigte meine Analyse der bereitgestellten Demonstrationen, dass alle 94 dieselbe einzige Bewegung enthalten: Gelenkzustände und Aktionen sind identisch, nur die Beleuchtung ändert sich. Eine darauf trainierte Policy kann nur diesen einen Weg wiederholen. Das hat den Fokus des Teams vom Modell auf die Daten gelenkt, hin zur Erzeugung neuer Demonstrationen mit anderen Boxpositionen, wie in den Videos unten.\n\nDie Challenge-Daten sind vertraulich und werden hier nicht geteilt.",
     },
-    tech: ["Python", "Robot Learning", "Simulation", "MLflow"],
+    tech: ["Python", "NVIDIA Isaac Sim", "LeRobot", "VLA", "MLflow"],
     tags: ["Robotics", "Physical AI", "MLOps"],
     role: {
-      en: "Team · data quality, evaluation, learning loop",
-      tr: "Takım · veri kalitesi, değerlendirme, öğrenme döngüsü",
-      de: "Team · Datenqualität, Evaluation, Lernschleife",
+      en: "Team of 6 · data quality, evaluation, learning loop",
+      tr: "6 kişilik takım · veri kalitesi, değerlendirme, öğrenme döngüsü",
+      de: "6er-Team · Datenqualität, Evaluation, Lernschleife",
     },
+    highlights: [
+      { value: "94 → 1", label: { en: "provided demos, all the same motion", tr: "verilen gösterim, hepsi aynı hareket", de: "bereitgestellte Demos, alle dieselbe Bewegung" } },
+      { value: "6", label: { en: "people in the team", tr: "kişilik takım", de: "Personen im Team" } },
+      { value: "3", label: { en: "days, Erlangen", tr: "gün, Erlangen", de: "Tage, Erlangen" } },
+      { value: "2", label: { en: "robot arms, one handover", tr: "robot kolu, tek aktarım", de: "Roboterarme, eine Übergabe" } },
+    ],
+    videos: [
+      {
+        src: "/projects/physical-ai-learning-loop/expert-3cams.mp4",
+        poster: "/projects/physical-ai-learning-loop/expert-3cams.jpg",
+        caption: {
+          en: "Our team's scripted expert completes the two-arm handover in Isaac Sim (three camera views).",
+          tr: "Takımımızın yazdığı uzman politika, iki kollu aktarımı Isaac Sim'de tamamlıyor (üç kamera görüntüsü).",
+          de: "Der programmierte Experte unseres Teams schließt die zweiarmige Übergabe in Isaac Sim ab (drei Kameraansichten).",
+        },
+      },
+      {
+        src: "/projects/physical-ai-learning-loop/expert-pathtraced.mp4",
+        poster: "/projects/physical-ai-learning-loop/expert-pathtraced.jpg",
+        narrow: true,
+        caption: {
+          en: "A new demonstration with the box moved and rotated (path-traced render).",
+          tr: "Kutunun yeri ve açısı değiştirilmiş yeni bir gösterim (path tracing ile işlenmiş görüntü).",
+          de: "Eine neue Demonstration mit verschobener und gedrehter Box (Path-Tracing-Rendering).",
+        },
+      },
+    ],
     cover: "/projects/physical-ai-learning-loop.svg",
   },
   {

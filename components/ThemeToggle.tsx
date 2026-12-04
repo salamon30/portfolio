@@ -44,11 +44,6 @@ export function ThemeToggle() {
           : "Toggle theme"
       }
       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-default bg-[var(--bg)] text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)] focus:outline-none focus:ring-2 focus:ring-offset-2"
-      style={
-        {
-          // eslint-disable-next-line @typescript-eslint/consistent-type-assertions
-        } as React.CSSProperties
-      }
     >
       <span className="sr-only">Toggle theme</span>
       {mounted && theme === "dark" ? <SunIcon /> : <MoonIcon />}

@@ -16,9 +16,15 @@ const sections = [
     label: "Working on",
     entries: [
       "M.Eng. coursework in AI for Smart Sensors and Actuators at THD Deggendorf",
+      "Looking for a Working Student role in AI, computer vision or data",
+    ],
+  },
+  {
+    label: "Recently finished",
+    entries: [
       "Evaluating an in-car LLM assistant: how realistic a test needs to be, and how to spend a limited test budget",
       "A question-answering system over research papers that cites the exact page, tested on a held-out set",
-      "Looking for a Working Student role in AI, computer vision or data",
+      "Siemens Healthineers Robotics & AI Hackathon 2026 in Erlangen: teaching a robot a box handover in simulation",
     ],
   },
   {

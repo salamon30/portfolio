@@ -38,7 +38,10 @@ const sections = [
   },
   {
     label: "Location",
-    entries: ["Bavaria, Germany — studying at THD Deggendorf"],
+    entries: [
+      "Bavaria, Germany — studying at THD Deggendorf",
+      "Just back from Portugal — Lisbon and Faro",
+    ],
   },
 ];
 
@@ -56,7 +59,7 @@ export default function NowPage() {
           What I&apos;m up to.
         </h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">
-          A snapshot of what is occupying my time right now. Updated manually — last edit November 2026.
+          A snapshot of what is occupying my time right now. Updated manually — last edit December 2026.
         </p>
       </motion.div>
 

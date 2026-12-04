@@ -263,6 +263,20 @@ export const COUNTRIES: Country[] = [
     photos: [],
   },
   {
+    slug: "portugal",
+    iso: "620",
+    flag: "🇵🇹",
+    year: "2026",
+    names: { en: "Portugal", tr: "Portekiz", de: "Portugal" },
+    cities: ["Lisbon", "Faro"],
+    notes: {
+      en: "Lisbon is a city built on hills and you feel every one of them — steep cobbled streets, yellow trams grinding uphill, and miradouros where the whole city opens up over the Tagus. Faro was the slower counterpart: a small old town inside its walls, the Ria Formosa lagoon, and the Algarve light at the end of the day.",
+      tr: "Lizbon tepeler üzerine kurulmuş bir şehir ve her birini bacaklarında hissediyorsun — dik arnavut kaldırımlı sokaklar, yokuşu tırmanan sarı tramvaylar ve tüm şehrin Tejo nehrine doğru açıldığı seyir terasları. Faro ise daha sakin tarafıydı: surların içinde küçük bir eski şehir, Ria Formosa lagünü ve gün sonunda Algarve ışığı.",
+      de: "Lissabon ist auf Hügeln gebaut, und man spürt jeden einzelnen davon — steile Kopfsteinpflastergassen, gelbe Straßenbahnen, die sich bergauf quälen, und Miradouros, von denen sich die ganze Stadt über den Tejo öffnet. Faro war das ruhigere Gegenstück: eine kleine Altstadt innerhalb ihrer Mauern, die Lagune Ria Formosa und das Licht der Algarve am Ende des Tages.",
+    },
+    photos: [],
+  },
+  {
     slug: "japan",
     iso: "392",
     flag: "🇯🇵",

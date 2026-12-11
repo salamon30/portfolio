@@ -37,7 +37,7 @@ function build(): Passage[] {
     title: per((l) => d[l].nav.contact ?? "Contact"),
     text: per((l) => [
       d[l].contact.title, d[l].contact.description, d[l].contact.leftBody,
-      `Email: ${SOCIALS.email}. LinkedIn: ${SOCIALS.linkedin}. GitHub: ${SOCIALS.github}. CV: /cv/CV_Uzun.pdf.`,
+      `Email: ${SOCIALS.email}. LinkedIn: ${SOCIALS.linkedin}. GitHub: ${SOCIALS.github}. CV (English): /cv/CV_Uzun.pdf. CV (Deutsch / German): /cv/CV_Uzun_DE.pdf.`,
     ].join("\n")),
   });
 

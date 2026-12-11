@@ -56,7 +56,6 @@ function Hero() {
 
       <div className="container-page relative pb-16 pt-16 md:pb-20 md:pt-24 lg:pt-28">
         <motion.div
-          key={t.hero.title1 + t.hero.title2} // re-stagger on locale change
           variants={container}
           initial="hidden"
           animate="visible"
@@ -289,7 +288,7 @@ function SelectedWork() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
+        viewport={{ once: true, margin: "-20px" }}
         transition={{ duration: 0.6 }}
         className="mb-12 flex items-end justify-between"
       >
@@ -334,7 +333,7 @@ function SelectedWork() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={coverFor(p.href)}
-                  alt=""
+                  alt={p.title}
                   loading="lazy"
                   className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                 />
@@ -396,14 +395,14 @@ function OffCourt() {
 
       <div className="container-page relative py-24 md:py-32">
         {/* Photo strip — only when at least one photo exists */}
-        {hasPhotos && <TennisGallery photos={TENNIS_PHOTOS} />}
+        {hasPhotos && <TennisGallery photos={TENNIS_PHOTOS} alt={t.tennis.title} />}
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           {/* LEFT — intro + stats */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: true, margin: "-20px" }}
             transition={{ duration: 0.6 }}
           >
             <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#10b981]">
@@ -468,7 +467,7 @@ function OffCourt() {
 }
 
 /* Asymmetric tennis photo collage with parallax-like motion. */
-function TennisGallery({ photos }: { photos: string[] }) {
+function TennisGallery({ photos, alt }: { photos: string[]; alt: string }) {
   // Use up to 5 photos for the collage, in deterministic positions.
   const items = photos.slice(0, 5);
   // Slot definitions — varying span/aspect for a magazine-like feel.
@@ -500,7 +499,7 @@ function TennisGallery({ photos }: { photos: string[] }) {
         >
           <Image
             src={src}
-            alt=""
+            alt={alt}
             fill
             sizes="(min-width: 1024px) 25vw, 50vw"
             className="object-cover transition-transform duration-700 hover:scale-[1.04]"
@@ -549,7 +548,7 @@ function Footer() {
   const { t } = useT();
   return (
     <footer className="border-t border-default">
-      <div className="container-page flex flex-col items-start justify-between gap-4 py-10 text-sm text-muted md:flex-row md:items-center">
+      <div className="container-page flex flex-col items-start justify-between gap-4 pb-24 pt-10 text-sm text-muted md:flex-row md:items-center md:pb-24">
         <p>© {new Date().getFullYear()} Recep Ulaş Uzun · {t.footer.built}</p>
         <div className="flex items-center gap-5">
           <Link href={socialHref("email")} className="hover:text-[var(--fg)]">
@@ -579,6 +578,9 @@ function Footer() {
             className="hover:text-[var(--fg)]"
           >
             {t.nav.cv}
+          </Link>
+          <Link href="/writing" className="hover:text-[var(--fg)]">
+            {t.nav.writing}
           </Link>
           <Link href="/now" className="hover:text-[var(--fg)]">
             {t.nav.now}

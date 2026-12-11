@@ -160,7 +160,7 @@ const en: Dict = {
     now: "Now",
   },
   hero: {
-    status: "Bavaria · Computer Vision & LLM Engineer · Seeking Werkstudent — available now",
+    status: "Bavaria · CV & LLM Engineer · Werkstudent, available now",
     title1: "Building AI that works,",
     title2: "and proving it does.",
     description:
@@ -495,7 +495,7 @@ const tr: Dict = {
     now: "Şu An",
   },
   hero: {
-    status: "Bavyera · Bilgisayar Görüsü & LLM Mühendisi · Werkstudent arıyorum — hemen başlarım",
+    status: "Bavyera · CV & LLM Mühendisi · Werkstudent, hemen başlarım",
     title1: "Yapay zekâ kuruyorum,",
     title2: "çalıştığını ölçerek kanıtlıyorum.",
     description:
@@ -830,7 +830,7 @@ const de: Dict = {
     now: "Jetzt",
   },
   hero: {
-    status: "Bayern · Computer-Vision- & LLM-Ingenieur · Suche Werkstudentenstelle — sofort verfügbar",
+    status: "Bayern · CV- & LLM-Ingenieur · Werkstudent, sofort verfügbar",
     title1: "KI, die funktioniert,",
     title2: "und das nachweislich.",
     description:

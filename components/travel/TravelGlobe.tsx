@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { geoContains, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import type { GeoPermissibleObjects } from "d3-geo";
 import { feature } from "topojson-client";
@@ -26,6 +26,7 @@ export default function TravelGlobe({ selected, onSelect, label }: {
 }) {
   const reduce = useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
+  const [loaded, setLoaded] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const api = useRef<{ fly: (from: Place | undefined, to: Place) => void } | null>(null);
   const prev = useRef<string | null>(null);
@@ -362,6 +363,7 @@ export default function TravelGlobe({ selected, onSelect, label }: {
         const fc = feature(topo, topo.objects.countries as GeometryCollection) as unknown as { features: Feature[] };
         land = fc.features;
         draw();
+        setLoaded(true);
       })
       .catch(() => {});
 
@@ -389,7 +391,12 @@ export default function TravelGlobe({ selected, onSelect, label }: {
   }, [selected]);
 
   return (
-    <div ref={wrap} className="flex w-full justify-center">
+    <div ref={wrap} className="relative flex w-full justify-center">
+      {!loaded && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="aspect-square w-[78%] max-w-[460px] animate-pulse rounded-full border border-default" style={{ background: "radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%)" }} />
+        </div>
+      )}
       <canvas ref={canvas} role="img" aria-label={label} className="select-none" style={{ cursor: "grab", touchAction: "pan-y" }} />
     </div>
   );

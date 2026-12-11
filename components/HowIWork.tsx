@@ -157,7 +157,7 @@ export default function HowIWork() {
                       boxShadow: on ? "0 14px 34px -18px color-mix(in srgb, var(--accent) 60%, transparent)" : undefined,
                     }}
                   >
-                    <span className="num text-[11px] uppercase tracking-[0.16em] text-faint">0{i + 1}</span>
+                    <span className="num text-[11px] uppercase tracking-[0.16em] text-muted">0{i + 1}</span>
                     <h3 className="mt-1 text-lg font-semibold tracking-tight">{stage.title}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{stage.body}</p>
                     <p className="num mt-4 border-t border-default pt-3 text-xs font-medium text-[var(--accent)]">{stage.proof}</p>

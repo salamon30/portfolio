@@ -183,10 +183,11 @@ function SocialRow({
 
 /* --------------------------- FORM --------------------------- */
 
-type FormState = "idle" | "submitting" | "done" | "error";
+type FormState = "idle" | "submitting" | "done" | "error" | "mailto";
 
 function ContactForm() {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const [copied, setCopied] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -240,8 +241,34 @@ function ContactForm() {
       subject
     )}&body=${encodeURIComponent(body)}`;
 
+    // The message has not reached Recep: say so, and offer the address in case no mail app opens.
     window.location.href = href;
-    setTimeout(() => setState("done"), 400);
+    setState("mailto");
+  }
+
+  if (state === "mailto") {
+    const c = MAILTO_COPY[locale] ?? MAILTO_COPY.en;
+    return (
+      <div className="rounded-2xl border border-default bg-subtle p-8">
+        <h3 className="text-xl font-semibold tracking-tight">{c.title}</h3>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{c.body}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-2">
+          <code className="rounded-lg border border-default bg-[var(--bg)] px-3 py-2 text-sm">{SOCIALS.email}</code>
+          <button
+            type="button"
+            onClick={() => {
+              navigator.clipboard?.writeText(`${SOCIALS.email}\n\n${message.trim()}`).then(() => setCopied(true), () => {});
+            }}
+            className="btn-ghost text-sm"
+          >
+            {copied ? c.copied : c.copy}
+          </button>
+        </div>
+        <button type="button" onClick={() => setState("idle")} className="mt-6 text-sm font-medium text-[var(--accent)] hover:underline">
+          ← {c.back}
+        </button>
+      </div>
+    );
   }
 
   if (state === "done") {
@@ -485,3 +512,21 @@ function CheckIcon() {
     </svg>
   );
 }
+
+const MAILTO_COPY = {
+  en: {
+    title: "Your mail app should open with the message",
+    body: "The form could not send it directly, so it has not reached me yet. Send it from your mail app, or copy the address and your message below.",
+    copy: "Copy address + message", copied: "Copied", back: "Back to the form",
+  },
+  tr: {
+    title: "Mesajın mail uygulamanda açılmış olmalı",
+    body: "Form mesajı doğrudan gönderemedi, yani henüz bana ulaşmadı. Mail uygulamandan gönder ya da aşağıdan adresi ve mesajını kopyala.",
+    copy: "Adresi + mesajı kopyala", copied: "Kopyalandı", back: "Forma dön",
+  },
+  de: {
+    title: "Dein Mailprogramm sollte sich mit der Nachricht öffnen",
+    body: "Das Formular konnte sie nicht direkt senden, sie ist also noch nicht bei mir. Schick sie aus deinem Mailprogramm oder kopiere unten Adresse und Nachricht.",
+    copy: "Adresse + Nachricht kopieren", copied: "Kopiert", back: "Zurück zum Formular",
+  },
+} as const;

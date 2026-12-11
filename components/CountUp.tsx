@@ -7,7 +7,7 @@ import { useInView, useReducedMotion } from "framer-motion";
 export default function CountUp({ value, duration = 1.4 }: { value: string; duration?: number }) {
   const match = value.match(/^(\D*)(\d+(?:[.,]\d+)?)(.*)$/);
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true });
   const reduce = useReducedMotion();
   const [shown, setShown] = useState(match ? `${match[1]}0${match[3]}` : value);
 

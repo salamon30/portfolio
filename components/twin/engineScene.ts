@@ -364,15 +364,28 @@ export function createEngineScene(
   };
 
   const placeLabels = () => {
+    const candidates: typeof labels = [];
     for (const l of labels) {
       v.copy(l.pos).applyMatrix4(engine.matrixWorld).project(camera);
       const x = (v.x * 0.5 + 0.5) * width;
       const y = (-v.y * 0.5 + 0.5) * height;
       l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      l.el.style.opacity = v.z < 1 && shown.has(l.anchor.id) ? "1" : "0";
       // keep the tag inside the stage near its edges
       const shift = x < 70 ? -8 : x > width - 70 ? -92 : -50;
       l.tag.style.transform = `translateX(${shift}%)`;
+      if (v.z < 1 && shown.has(l.anchor.id)) candidates.push(l);
+      else l.el.style.opacity = "0";
+    }
+    // Where tags would overlap (late in life, or after the user turns the engine), the sensor
+    // that drifts most keeps its label and the other one is hidden.
+    candidates.sort((a, b) => Math.abs(state.drift[b.anchor.id] ?? 0) - Math.abs(state.drift[a.anchor.id] ?? 0));
+    const taken: DOMRect[] = [];
+    const pad = 3;
+    for (const l of candidates) {
+      const r = l.tag.getBoundingClientRect();
+      const hit = taken.some((t) => r.left < t.right + pad && r.right > t.left - pad && r.top < t.bottom + pad && r.bottom > t.top - pad);
+      l.el.style.opacity = hit ? "0" : "1";
+      if (!hit) taken.push(r);
     }
   };
 

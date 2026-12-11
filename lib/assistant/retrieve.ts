@@ -57,7 +57,6 @@ const INTENTS: [RegExp, string][] = [
     "python pytorch yolov8 opencv rag langgraph docker sql fastapi tech"],
   [/contact|email|mail|reach|hire|linkedin|iletisim|ulas|kontakt|erreich/, "email linkedin github contact cv"],
   [/travel|countr|visit|trip|gez|ulke|seyahat|reise|land|besucht/, "travel countries visited cities"],
-  [/project|built|build|proje|projekt|yapti|gebaut/, "results tech code demo"],
 ];
 
 export function retrieve(question: string, k = 6): Passage[] {
@@ -80,8 +79,15 @@ export function retrieve(question: string, k = 6): Passage[] {
   })
     .filter((x) => x.s > 0)
     .sort((a, b2) => b2.s - a.s)
+    // passages far below the best match only tempt the model to list them
+    .filter((x, _i, all) => x.s >= all[0].s * 0.4)
     .slice(0, k)
     .map((x) => x.p);
+  // questions about projects in general get the one-line list of all projects
+  if (/project|proje|projekt/.test(plain) && !scored.some((p) => p.id === "projects-index")) {
+    scored.splice(1, 0, PASSAGES.find((p) => p.id === "projects-index")!);
+    scored.length = Math.min(scored.length, k);
+  }
   // the profile is always there, so "who is he?" and "is he available?" work
   const profile = PASSAGES.find((p) => p.id === "profile")!;
   return scored.some((p) => p.id === "profile") ? scored : [profile, ...scored.slice(0, k - 1)];

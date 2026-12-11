@@ -76,6 +76,14 @@ function build(): Passage[] {
     });
   }
 
+  // One line per project: lets "which projects use X?" be answered from a single passage
+  out.push({
+    id: "projects-index",
+    url: "/projects",
+    title: per((l) => ({ en: "All projects", tr: "Tüm projeler", de: "Alle Projekte" })[l]),
+    text: per((l) => PROJECTS.map((p) => `- ${p.titles[l]} (${p.year}): ${p.summaries[l].split(/(?<=[.!?])\s/)[0]} Tech: ${p.tech.join(", ")}.`).join("\n")),
+  });
+
   out.push({
     id: "approach",
     url: "/think",

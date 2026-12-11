@@ -7,9 +7,9 @@
 
 Personal portfolio of **Recep Ulaş Uzun** — Edge AI & computer vision engineer, M.Eng. student in AI for Smart Sensors & Actuators at THD Deggendorf, Germany. Clean design, full interactivity, trilingual (EN / TR / DE), and dark-mode ready.
 
-[![Live Site](https://img.shields.io/badge/Live_Site-Vercel-000?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-lemon-nu-ba4w5tqwof.vercel.app/)
+[![Live Site](https://img.shields.io/badge/Live_Site-Vercel-000?style=for-the-badge&logo=vercel&logoColor=white)](https://recepuzun.vercel.app/)
 
-[![Preview](https://raw.githubusercontent.com/salamon30/portfolio/main/public/preview.png)](https://portfolio-lemon-nu-ba4w5tqwof.vercel.app/)
+[![Preview](https://raw.githubusercontent.com/salamon30/portfolio/main/public/preview.png)](https://recepuzun.vercel.app/)
 
 ---
 

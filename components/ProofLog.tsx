@@ -81,7 +81,7 @@ export default function ProofLog() {
         {PROFILE_AVATAR && (
           <span className="relative ml-auto h-7 w-7 shrink-0">
             <span className="block h-7 w-7 overflow-hidden rounded-full ring-1 ring-white/20">
-              <Image src={PROFILE_AVATAR} alt="" width={28} height={28} className="h-full w-full object-cover" />
+              <Image src={PROFILE_AVATAR} alt="Recep Ulaş Uzun" width={28} height={28} className="h-full w-full object-cover" />
             </span>
             <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0f1722] bg-emerald-500" />
           </span>

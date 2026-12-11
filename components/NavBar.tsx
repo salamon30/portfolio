@@ -43,7 +43,7 @@ export function NavBar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-default bg-[var(--bg)]/75 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-default bg-[var(--bg)]/90 backdrop-blur-md">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           {/* Logo */}
           <Link
@@ -176,6 +176,26 @@ export function NavBar() {
                   );
                 })}
 
+                <Link
+                  href="/writing"
+                  onClick={() => setOpen(false)}
+                  className={`rounded-xl px-4 py-3 text-base transition-colors ${
+                    isActive("/writing") ? "text-[var(--accent)]" : "text-[var(--fg-muted)] hover:bg-subtle hover:text-[var(--fg)]"
+                  }`}
+                >
+                  {t.nav.writing}
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }));
+                  }}
+                  className="mt-2 flex items-center gap-2 rounded-xl border border-default px-4 py-3 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+                >
+                  <SearchIcon />
+                  {t.nav.search}
+                </button>
                 <Link
                   href="/cv/CV_Uzun.pdf"
                   target="_blank"

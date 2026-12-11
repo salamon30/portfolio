@@ -234,7 +234,7 @@ function CoverArea({ project, color }: { project: Project; color: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.cover}
-          alt=""
+          alt={project.titles.en}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           loading="lazy"
         />

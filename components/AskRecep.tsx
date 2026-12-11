@@ -10,8 +10,8 @@ import { useT, type Locale } from "@/lib/i18n";
  * streams the answer, and lists the pages it used.
  */
 
-type Source = { n: number; title: string; url: string };
-type Msg = { role: "user" | "assistant"; content: string; sources?: Source[]; error?: boolean };
+type Source = { n: number; title: string; url: string; links?: { title: string; keys: string[]; url: string }[] };
+type Msg = { role: "user" | "assistant"; content: string; raw?: Source[]; sources?: Source[]; error?: boolean };
 
 const COPY: Record<Locale, {
   open: string; title: string; sub: string; placeholder: string; send: string; close: string; sources: string;
@@ -72,6 +72,7 @@ export default function AskRecep() {
     const question = q.trim();
     if (!question || busy) return;
     setInput("");
+    if (inputRef.current) inputRef.current.style.height = "auto";
     setBusy(true);
     const history = msgs.filter((m) => !m.error).map(({ role, content }) => ({ role, content }));
     setMsgs((m) => [...m, { role: "user", content: question }, { role: "assistant", content: "" }]);
@@ -89,6 +90,7 @@ export default function AskRecep() {
       }
       let sources: Source[] = [];
       try { sources = JSON.parse(decodeURIComponent(res.headers.get("X-Sources") ?? "[]")); } catch { /* none */ }
+      update((m) => ({ ...m, raw: sources }));
       const reader = res.body.getReader();
       const dec = new TextDecoder();
       for (;;) {
@@ -167,14 +169,14 @@ export default function AskRecep() {
                   ) : (
                     <div className="text-sm leading-relaxed">
                       {m.content ? (
-                        <p className={`whitespace-pre-wrap ${m.error ? "text-red-500" : ""}`}>{renderCitations(m.content)}</p>
+                        <p className={`whitespace-pre-wrap ${m.error ? "text-red-500" : ""}`}>{renderCitations(m.content, m.raw ?? [])}</p>
                       ) : (
                         <p className="flex items-center gap-2 text-muted"><Dots /> {copy.thinking}</p>
                       )}
                       {m.sources && m.sources.length > 0 && (
                         <div className="mt-2.5 flex flex-wrap gap-1.5">
                           {m.sources.map((s) => (
-                            <Link key={s.n} href={s.url} onClick={() => setOpen(false)} className="inline-flex max-w-full items-center gap-1 rounded-full border border-default px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]">
+                            <Link key={`${s.n}-${s.url}`} href={s.url} onClick={() => setOpen(false)} className="inline-flex max-w-full items-center gap-1 rounded-full border border-default px-2.5 py-1 text-[11px] text-muted transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]">
                               <span className="num font-semibold">{s.n}</span>
                               <span className="truncate">{s.title}</span>
                             </Link>
@@ -192,11 +194,15 @@ export default function AskRecep() {
                 <textarea
                   ref={inputRef}
                   value={input}
-                  onChange={(e) => setInput(e.target.value.slice(0, 500))}
+                  onChange={(e) => {
+                    setInput(e.target.value.slice(0, 500));
+                    e.target.style.height = "auto";
+                    e.target.style.height = `${Math.min(e.target.scrollHeight, 112)}px`;
+                  }}
                   onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); ask(input); } }}
                   rows={1}
                   placeholder={copy.placeholder}
-                  className="max-h-28 flex-1 resize-none bg-transparent text-sm outline-none placeholder:text-faint"
+                  className="max-h-28 flex-1 resize-none overflow-hidden bg-transparent py-1 text-sm leading-5 outline-none placeholder:text-faint"
                 />
                 <button type="submit" disabled={busy || !input.trim()} aria-label={copy.send} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white transition-opacity disabled:opacity-40" style={{ background: "var(--accent)" }}>
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -211,22 +217,57 @@ export default function AskRecep() {
   );
 }
 
-/** Keep the sources the answer cites; if it cites none, show the top three it was given. */
-function cited(text: string, sources: Source[]): Source[] {
-  const nums = new Set([...text.matchAll(/\[(\d+(?:\s*,\s*\d+)*)\]/g)].flatMap((m) => m[1].split(",").map((n) => Number(n.trim()))));
-  const picked = nums.size ? sources.filter((s) => nums.has(s.n)) : sources.slice(0, 3);
-  const seen = new Set<string>();
-  return picked.filter((s) => (seen.has(s.url + s.title) ? false : (seen.add(s.url + s.title), true)));
+const CITE = /\[(\d+(?:\s*,\s*\d+)*)\]/g;
+
+/**
+ * The model cites passages by their retrieval rank ([2], [5]...). Show them renumbered 1, 2, 3
+ * in the order they first appear, drop numbers that match no passage, and merge passages that
+ * point to the same page.
+ */
+function numbering(text: string, sources: Source[]): Map<number, number> {
+  const byN = new Map(sources.map((s) => [s.n, s]));
+  const pageNo = new Map<string, number>();
+  const map = new Map<number, number>();
+  for (const m of text.matchAll(CITE)) {
+    for (const raw of m[1].split(",")) {
+      const n = Number(raw.trim());
+      const src = byN.get(n);
+      if (!src || map.has(n)) continue;
+      const key = src.url + "|" + src.title;
+      if (!pageNo.has(key)) pageNo.set(key, pageNo.size + 1);
+      map.set(n, pageNo.get(key)!);
+    }
+  }
+  return map;
 }
 
-function renderCitations(text: string) {
-  return text.split(/(\[\d+(?:\s*,\s*\d+)*\])/g).map((part, i) =>
-    /^\[\d+(?:\s*,\s*\d+)*\]$/.test(part) ? (
-      <sup key={i} className="num ml-0.5 text-[10px] font-semibold text-[var(--accent)]">{part.slice(1, -1).replace(/\s+/g, "")}</sup>
-    ) : (
-      part
-    ),
-  );
+/** The sources the answer cites, renumbered; if it cites none, the top three it was given. */
+function cited(text: string, sources: Source[]): Source[] {
+  const map = numbering(text, sources);
+  if (!map.size) return sources.slice(0, 3).map((s, i) => ({ ...s, n: i + 1 }));
+  const out = new Map<number, Source>();
+  for (const s of sources) {
+    const d = map.get(s.n);
+    if (d && !out.has(d)) out.set(d, { ...s, n: d });
+  }
+  // the project list stands in for the projects the answer names, each with its own page
+  const lower = text.toLocaleLowerCase();
+  return [...out.values()].sort((a, b) => a.n - b.n).flatMap((s) => {
+    if (!s.links) return [s];
+    const named = s.links.filter((l) => l.keys.some((k) => k.length > 3 && lower.includes(k.toLocaleLowerCase())));
+    return named.length ? named.map((l) => ({ n: s.n, title: l.title, url: l.url })) : [s];
+  }).filter((s, i, all) => all.findIndex((o) => o.url === s.url && (s.url !== "/" || o.title === s.title)) === i);
+}
+
+function renderCitations(text: string, sources: Source[]) {
+  const map = numbering(text, sources);
+  return text.split(/(\s*\[\d+(?:\s*,\s*\d+)*\])/g).map((part, i) => {
+    const m = part.match(/^\s*\[(\d+(?:\s*,\s*\d+)*)\]$/);
+    if (!m) return part;
+    const nums = [...new Set(m[1].split(",").map((n) => map.get(Number(n.trim()))).filter((n): n is number => !!n))];
+    if (!nums.length) return null;
+    return <sup key={i} className="num ml-0.5 text-[10px] font-semibold text-[var(--accent)]">{nums.join(",")}</sup>;
+  });
 }
 
 function Sparkle() {

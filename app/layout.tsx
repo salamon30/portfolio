@@ -56,21 +56,12 @@ export const metadata: Metadata = {
     title: "Recep Ulaş Uzun — Computer Vision & LLM Engineer",
     description:
       "Computer vision & LLM engineer · M.Eng. AI for Smart Sensors and Actuators at THD Deggendorf · Previously at Vodafone Türkiye and KPMG.",
-    images: [
-      {
-        url: "/preview.png",
-        width: 1200,
-        height: 630,
-        alt: "Recep Ulaş Uzun — Computer Vision & LLM Engineer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Recep Ulaş Uzun — Computer Vision & LLM Engineer",
     description:
       "Computer vision & LLM engineer · M.Eng. AI for Smart Sensors and Actuators at THD Deggendorf · Previously at Vodafone Türkiye and KPMG.",
-    images: ["/preview.png"],
   },
   robots: {
     index: true,

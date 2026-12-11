@@ -22,6 +22,9 @@ const sections = [
   {
     label: "Recently finished",
     entries: [
+      "Turbofan maintenance copilot: remaining-life prediction for jet engines (error 41.9 → 14.2 cycles) and an agent that drafts maintenance tickets for a person to approve",
+      "Flight deal alerts: a Telegram bot that checks about 18,000 routes every 3 hours for unusually cheap fares",
+      "A tested assistant for this site: 24 questions in three languages, published with every answer",
       "Evaluating an in-car LLM assistant: how realistic a test needs to be, and how to spend a limited test budget",
       "A question-answering system over research papers that cites the exact page, tested on a held-out set",
       "Siemens Healthineers Robotics & AI Hackathon 2026 in Erlangen: teaching a robot a box handover in simulation",

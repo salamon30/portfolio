@@ -95,7 +95,7 @@ export default function AssistantEvalPage() {
   const [open, setOpen] = useState<string | null>(null);
 
   return (
-    <main className="container-page pb-24 pt-32 md:pt-40">
+    <div className="container-page py-20 md:py-28">
       <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">{c.kicker}</p>
       <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight md:text-5xl">{c.title}</h1>
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{c.intro}</p>
@@ -159,7 +159,7 @@ export default function AssistantEvalPage() {
           <Link href="https://github.com/salamon30/portfolio/tree/main/scripts/ask-eval" target="_blank" rel="noreferrer" className="hover:text-[var(--accent)]">{c.code} ↗</Link>
         </p>
       </section>
-    </main>
+    </div>
   );
 }
 

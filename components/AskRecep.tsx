@@ -15,12 +15,13 @@ type Msg = { role: "user" | "assistant"; content: string; raw?: Source[]; source
 
 const COPY: Record<Locale, {
   open: string; title: string; sub: string; placeholder: string; send: string; close: string; sources: string;
-  disclaimer: string; suggestions: string[]; errors: Record<string, string>; thinking: string;
+  disclaimer: string; tested: string; suggestions: string[]; errors: Record<string, string>; thinking: string;
 }> = {
   en: {
     open: "Ask about Recep", title: "Ask about Recep", sub: "Answers come only from this site, with sources.",
     placeholder: "e.g. What has he built with LLMs?", send: "Send", close: "Close", sources: "Sources",
     disclaimer: "An LLM writes the answer from this site's text. It can still be wrong: check the source.",
+    tested: "How it is tested →",
     suggestions: ["What are his strongest projects?", "Where has he worked?", "Is he available as a Werkstudent?"],
     errors: { rate_limited: "Too many questions for now. Try again in a few minutes.", not_configured: "The assistant is not set up yet.", default: "Something went wrong. Please try again." },
     thinking: "Reading the site…",
@@ -29,6 +30,7 @@ const COPY: Record<Locale, {
     open: "Recep'e sor", title: "Recep hakkında sor", sub: "Cevaplar yalnızca bu siteden, kaynaklarıyla.",
     placeholder: "ör. LLM'lerle neler yaptı?", send: "Gönder", close: "Kapat", sources: "Kaynaklar",
     disclaimer: "Cevabı bu sitenin metninden bir LLM yazıyor. Yine de hata olabilir: kaynağa bak.",
+    tested: "Nasıl test edildi →",
     suggestions: ["En güçlü projeleri hangileri?", "Nerelerde çalıştı?", "Werkstudent olarak müsait mi?"],
     errors: { rate_limited: "Şimdilik çok fazla soru geldi. Birkaç dakika sonra tekrar dene.", not_configured: "Asistan henüz kurulmadı.", default: "Bir şeyler ters gitti. Tekrar dener misin?" },
     thinking: "Site okunuyor…",
@@ -37,6 +39,7 @@ const COPY: Record<Locale, {
     open: "Frag zu Recep", title: "Fragen zu Recep", sub: "Antworten nur aus dieser Website, mit Quellen.",
     placeholder: "z. B. Was hat er mit LLMs gebaut?", send: "Senden", close: "Schließen", sources: "Quellen",
     disclaimer: "Ein LLM schreibt die Antwort aus dem Text dieser Website. Sie kann trotzdem falsch sein: Quelle prüfen.",
+    tested: "Wie er getestet wird →",
     suggestions: ["Was sind seine stärksten Projekte?", "Wo hat er gearbeitet?", "Ist er als Werkstudent verfügbar?"],
     errors: { rate_limited: "Gerade zu viele Fragen. Bitte in ein paar Minuten erneut versuchen.", not_configured: "Der Assistent ist noch nicht eingerichtet.", default: "Etwas ist schiefgelaufen. Bitte erneut versuchen." },
     thinking: "Lese die Website…",
@@ -208,7 +211,7 @@ export default function AskRecep() {
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </button>
               </div>
-              <p className="mt-2 px-1 text-[10.5px] leading-snug text-faint">{copy.disclaimer}</p>
+              <p className="mt-2 px-1 text-[10.5px] leading-snug text-faint">{copy.disclaimer} <Link href="/assistant" onClick={() => setOpen(false)} className="underline decoration-dotted underline-offset-2 hover:text-[var(--accent)]">{copy.tested}</Link></p>
             </form>
           </motion.div>
         )}

@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Now · Recep Ulaş Uzun",
     description: "What Recep Ulaş Uzun is working on, reading and learning right now.",
-    images: [{ url: "/preview.png", width: 1200, height: 630 }],
   },
 };
 

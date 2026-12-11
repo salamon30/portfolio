@@ -65,7 +65,7 @@ export async function POST(req: Request) {
   if (question.length < 2 || question.length > 500) return Response.json({ error: "bad_question" }, { status: 400 });
 
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "local";
-  if (limited(ip)) return Response.json({ error: "rate_limited" }, { status: 429 });
+  if (process.env.ASK_RATE_LIMIT_OFF !== "1" && limited(ip)) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   // last two exchanges, for follow-ups like "and the second one?"
   const history = Array.isArray(body.history)
@@ -90,7 +90,8 @@ export async function POST(req: Request) {
       : {}),
   }));
 
-  const upstream = await fetch(API, {
+  // NVIDIA's endpoint sometimes answers 502/503 for a moment: try once more before giving up
+  const call = () => fetch(API, {
     method: "POST",
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -106,6 +107,11 @@ export async function POST(req: Request) {
       ],
     }),
   }).catch(() => null);
+  let upstream = await call();
+  if (!upstream || upstream.status >= 500) {
+    await new Promise((r) => setTimeout(r, 600));
+    upstream = await call();
+  }
 
   if (!upstream || !upstream.ok || !upstream.body) {
     return Response.json({ error: "upstream", status: upstream?.status ?? 0 }, { status: 502 });

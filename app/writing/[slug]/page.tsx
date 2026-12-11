@@ -20,7 +20,6 @@ export async function generateMetadata({
     openGraph: {
       title: `${post.title} · Recep Ulaş Uzun`,
       description: post.summary,
-      images: [{ url: "/preview.png", width: 1200, height: 630 }],
     },
   };
 }

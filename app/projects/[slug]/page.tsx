@@ -22,7 +22,7 @@ export async function generateMetadata({
       description: project.summaries.en,
       images: [
         {
-          url: project.cover ?? "/preview.png",
+          url: project.cover ?? "/opengraph-image",
           width: 1200,
           height: 630,
         },

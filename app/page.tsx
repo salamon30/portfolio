@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useT } from "@/lib/i18n";
+import { cvHref } from "@/lib/site";
 import { PROFILE_AVATAR, TENNIS_PHOTOS } from "@/lib/media";
 import { SOCIALS, socialHref } from "@/lib/socials";
 import FlowField from "@/components/FlowField";
@@ -32,7 +33,7 @@ export default function HomePage() {
 /* ----------------------------- HERO ----------------------------- */
 
 function Hero() {
-  const { t } = useT();
+  const { t, locale } = useT();
 
   return (
     <section className="relative overflow-hidden">
@@ -75,7 +76,7 @@ function Hero() {
                 <ArrowRight />
               </Link>
               <Link
-                href="/cv/CV_Uzun.pdf"
+                href={cvHref(locale)}
                 target="_blank"
                 rel="noreferrer"
                 prefetch={false}
@@ -522,7 +523,7 @@ function TennisIcon() {
 /* ----------------------------- FOOTER ----------------------------- */
 
 function Footer() {
-  const { t } = useT();
+  const { t, locale } = useT();
   return (
     <footer className="border-t border-default">
       <div className="container-page flex flex-col items-start justify-between gap-4 pb-24 pt-10 text-sm text-muted md:flex-row md:items-center md:pb-24">
@@ -548,7 +549,7 @@ function Footer() {
             GitHub
           </Link>
           <Link
-            href="/cv/CV_Uzun.pdf"
+            href={cvHref(locale)}
             target="_blank"
             rel="noreferrer"
             prefetch={false}

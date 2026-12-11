@@ -19,3 +19,7 @@ const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;
 export const SITE_URL = (
   fromVercel ?? fromEnv ?? "https://recepuzun.vercel.app"
 ).replace(/\/+$/, "");
+
+/** CV file for the current language: German visitors get the German CV. */
+export const cvHref = (locale: string) =>
+  locale === "de" ? "/cv/CV_Uzun_DE.pdf" : "/cv/CV_Uzun.pdf";

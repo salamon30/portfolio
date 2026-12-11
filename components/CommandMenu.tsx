@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LOCALES, LOCALE_FULL_LABELS, useT, type Locale } from "@/lib/i18n";
+import { cvHref } from "@/lib/site";
 
 type CmdItem = {
   id: string;
@@ -106,7 +107,7 @@ export function CommandMenu() {
         hint: "PDF",
         section: sectionLabels.actions,
         keywords: "cv resume lebenslauf özgeçmiş",
-        run: () => openExternal("/cv/CV_Uzun.pdf"),
+        run: () => openExternal(cvHref(locale)),
       },
       {
         id: "email",

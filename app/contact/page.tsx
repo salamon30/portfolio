@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useT } from "@/lib/i18n";
+import { cvHref } from "@/lib/site";
 import { SOCIALS, SOCIAL_DISPLAY, socialHref, type SocialKey } from "@/lib/socials";
 
 /* --------------------------- PAGE --------------------------- */
@@ -118,7 +119,7 @@ function QuickFacts() {
           <span className="mr-2 inline-block h-1.5 w-1.5 -translate-y-0.5 rounded-full bg-emerald-500" aria-hidden />
           {f.title}
         </h2>
-        <a href="/cv/CV_Uzun.pdf" target="_blank" rel="noreferrer" className="text-xs font-medium text-[var(--accent)] hover:underline">
+        <a href={cvHref(locale)} target="_blank" rel="noreferrer" className="text-xs font-medium text-[var(--accent)] hover:underline">
           {f.cv} ↗
         </a>
       </div>

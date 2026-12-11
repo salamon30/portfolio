@@ -169,6 +169,9 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                     {t.projects.linkDemo}
                   </a>
                 )}
+                {project.links.demo?.includes("onrender.com") && (
+                  <p className="w-full text-xs text-faint">{COLD_START[locale] ?? COLD_START.en}</p>
+                )}
                 {project.links.paper && (
                   <a
                     href={project.links.paper}
@@ -249,3 +252,10 @@ function ApiIcon() {
     </svg>
   );
 }
+
+/** Free Render services sleep when idle: the first visit wakes them. */
+const COLD_START: Record<string, string> = {
+  en: "The live demo runs on a free server that sleeps when idle: the first visit can take about 40 seconds to wake it.",
+  tr: "Canlı demo, boştayken uykuya geçen ücretsiz bir sunucuda çalışıyor: ilk açılışta uyanması 40 saniye kadar sürebilir.",
+  de: "Die Live-Demo läuft auf einem kostenlosen Server, der im Leerlauf schläft: Der erste Aufruf kann etwa 40 Sekunden dauern.",
+};

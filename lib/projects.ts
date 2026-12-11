@@ -136,7 +136,6 @@ export const PROJECTS: Project[] = [
     slug: "helmet-detection",
     year: "2026",
     category: "uni",
-    featured: true,
     titles: {
       en: "PPE Helmet Detection — Live Cloud Deploy",
       tr: "Baret Tespiti — Canlı Cloud Deploy",
@@ -172,6 +171,7 @@ export const PROJECTS: Project[] = [
     slug: "predictive-maintenance",
     year: "2026",
     category: "personal",
+    featured: true,
     titles: {
       en: "Turbofan Maintenance Copilot — Predictive Maintenance + LLM Agent",
       tr: "Turbofan Bakım Asistanı — Kestirimci Bakım + LLM Ajanı",

@@ -1,28 +1,30 @@
 # Travel photos
 
-Bu klasör, `/travel` sayfasındaki ülke galerileri için fotoğrafları tutar.
+Fotoğraflar `/travel` sayfasındaki ülke galerilerinde görünür.
 
-## Foto eklemek için
+## Fotoğraf eklemek
 
-1. İlgili ülke klasörünü aç (ör. `public/travel/austria/`)
-2. İçine istediğin kadar `.jpg` / `.jpeg` / `.png` / `.webp` dosyası at
-   - İsimler serbest, örnek: `vienna-1.jpg`, `salzburg-dusk.jpg`
-   - Önerilen en: 1600–2000px (tarayıcı otomatik küçültür)
-3. `lib/travel.ts` dosyasını aç, o ülkenin `photos` dizisine yollarını ekle:
+1. İlgili ülke klasörüne at: `public/travel/<ülke>/` (ör. `public/travel/japan/`)
+   - `.jpg` `.jpeg` `.png` `.webp` `.avif`, isimler serbest
+   - Önerilen genişlik 1600–2000 px (site kendisi küçültür)
+2. Proje klasöründe çalıştır:
 
-```ts
-photos: [
-  "/travel/austria/vienna-1.jpg",
-  "/travel/austria/salzburg-dusk.jpg",
-]
-```
+   ```
+   npm run sync:photos
+   ```
 
-Dikkat: yolun başı **`/travel/...`**, **`public/travel/...`** değil. `public/`
-klasörünün içeriği sitenin köküne mount'lanır.
+   Betik klasörleri tarar ve `lib/travel.ts` içindeki `photos` listelerini kendisi yazar.
+3. Commit + push: Vercel siteyi birkaç dakikada günceller.
 
-4. Kaydet. Dev server açıksa sayfa kendi kendine yenilenir.
+Galerideki ilk fotoğraf büyük kutuda görünür (dosya adına göre sıralanır: en iyisini
+`01-...jpg` gibi adlandırırsan başa gelir). Fotoğrafı olmayan ülkede "Fotoğraflar yakında"
+pasaport damgası görünür.
 
-## Notları düzenlemek
+## Yeni ülke
 
-Her ülkenin 3 dilde `notes` alanı `lib/travel.ts` içinde. EN / TR / DE ayrı
-string'ler — dilediğin kadar uzun yazabilirsin.
+`lib/travel.ts` içine ülkeyi ekle (iso = ISO 3166-1 numeric), `lib/travelGeo.ts` içine
+havalimanı kodu ve koordinatını ekle, sonra `public/travel/<slug>/` klasörünü aç.
+
+## Notlar
+
+Her ülkenin EN / TR / DE notları `lib/travel.ts` içinde.

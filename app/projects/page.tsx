@@ -98,7 +98,7 @@ export default function ProjectsPage() {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.4, delay: i * 0.04 }}
               >
-                <ProjectCard project={p} locale={locale} />
+                <ProjectCard project={p} locale={locale} priority={i < 2} />
               </motion.div>
             ))}
           </AnimatePresence>
@@ -113,9 +113,12 @@ export default function ProjectsPage() {
 function ProjectCard({
   project,
   locale,
+  priority = false,
 }: {
   project: Project;
   locale: "en" | "tr" | "de";
+  /** The first cards are on screen at load: fetch their images first. */
+  priority?: boolean;
 }) {
   const { t } = useT();
   const color = CATEGORY_COLORS[project.category];
@@ -146,7 +149,7 @@ function ProjectCard({
 
       {/* cover */}
       <div className="relative">
-        <CoverArea project={project} color={color} />
+        <CoverArea project={project} color={color} priority={priority} />
         <span
           aria-hidden
           className="absolute bottom-3 right-3 z-[2] flex items-center gap-1 rounded-full border border-white/20 bg-black/60 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0"
@@ -226,7 +229,7 @@ function ProjectCard({
   );
 }
 
-function CoverArea({ project, color }: { project: Project; color: string }) {
+function CoverArea({ project, color, priority }: { project: Project; color: string; priority?: boolean }) {
   if (project.cover) {
     return (
       <div className="relative aspect-[16/9] overflow-hidden border-b border-default bg-subtle">
@@ -234,7 +237,8 @@ function CoverArea({ project, color }: { project: Project; color: string }) {
           src={project.cover}
           alt={project.titles.en}
           fill
-          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          priority={priority}
+          sizes="(min-width: 1280px) 560px, (min-width: 768px) 50vw, 100vw"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </div>

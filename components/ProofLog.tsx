@@ -42,8 +42,10 @@ export default function ProofLog() {
   const { locale } = useT();
   const copy = COPY[locale] ?? COPY.en;
   const reduce = useReducedMotion();
-  // line being typed, and how many characters of its command are shown
-  const [line, setLine] = useState(reduce ? LINES.length : 0);
+  // line being typed, and how many characters of its command are shown.
+  // Starts at 1: the first result is already printed in the server HTML, so it is
+  // painted immediately (it is the largest text on a phone's first screen).
+  const [line, setLine] = useState(reduce ? LINES.length : 1);
   const [chars, setChars] = useState(0);
   const [result, setResult] = useState(false);
 
@@ -52,7 +54,7 @@ export default function ProofLog() {
     if (line >= LINES.length) return;
     const cmd = LINES[line].cmd;
     if (chars < cmd.length) {
-      const id = setTimeout(() => setChars((c) => c + 1), TYPE_MS + (line === 0 && chars === 0 ? 600 : 0));
+      const id = setTimeout(() => setChars((c) => c + 1), TYPE_MS + (line === 1 && chars === 0 ? 900 : 0));
       return () => clearTimeout(id);
     }
     if (!result) {

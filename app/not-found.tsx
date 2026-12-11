@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useT } from "@/lib/i18n";
+import { cvHref } from "@/lib/site";
 
 export default function NotFound() {
   const { t, locale } = useT();
@@ -82,7 +83,7 @@ export default function NotFound() {
           <QuickLink href="/travel" label={t.nav.travel} />
           <QuickLink href="/think" label={t.nav.think} />
           <QuickLink href="/contact" label={t.nav.contact} />
-          <QuickLink href="/cv/CV_Uzun.pdf" label={t.nav.cv} external />
+          <QuickLink href={cvHref(locale)} label={t.nav.cv} external />
         </motion.div>
       </div>
     </section>

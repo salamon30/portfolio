@@ -7,10 +7,11 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useT } from "@/lib/i18n";
+import { cvHref } from "@/lib/site";
 
 export function NavBar() {
   const pathname = usePathname();
-  const { t } = useT();
+  const { t, locale } = useT();
   const [open, setOpen] = useState(false);
 
   const items = [
@@ -105,7 +106,7 @@ export function NavBar() {
 
             {/* CV — only on desktop */}
             <Link
-              href="/cv/CV_Uzun.pdf"
+              href={cvHref(locale)}
               target="_blank"
               rel="noreferrer"
               prefetch={false}
@@ -197,7 +198,7 @@ export function NavBar() {
                   {t.nav.search}
                 </button>
                 <Link
-                  href="/cv/CV_Uzun.pdf"
+                  href={cvHref(locale)}
                   target="_blank"
                   rel="noreferrer"
                   prefetch={false}

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 1000 563" width="1000" height="563" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Flight deal alert: deal-site feeds and about 18,000 tracked routes are checked every 3 hours; a fare is sent to Telegram only if it is far below the route's usual price and cheap for its region</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
+    .src { fill: #ddf4ff; stroke: #54aeff; }
+    .judge { fill: #fff8c5; stroke: #d4a72c; }
+    .out { fill: #dafbe1; stroke: #4ac26b; }
+    .msg { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.2; }
+    .t { fill: #1f2328; font-size: 14px; font-weight: 600; text-anchor: middle; }
+    .s { fill: #59636e; font-size: 11.5px; text-anchor: middle; }
+    .m { fill: #1f2328; font-size: 11.5px; }
+    .mb { fill: #1f2328; font-size: 11.5px; font-weight: 700; }
+    .mm { fill: #59636e; font-size: 10.5px; }
+    .lab { fill: #59636e; font-size: 11px; font-weight: 700; letter-spacing: .8px; text-anchor: middle; }
+    .drop { fill: #ec4647; font-size: 11.5px; font-weight: 700; }
+    .flow { fill: none; stroke: #8c959f; stroke-width: 2; stroke-dasharray: 6 5; animation: flow 1s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -11; } }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; }
+      .box { fill: #161b22; stroke: #3d444d; }
+      .src { fill: #0c2d6b; stroke: #388bfd; }
+      .judge { fill: #3b2e00; stroke: #bb8009; }
+      .out { fill: #0f3d1d; stroke: #2ea043; }
+      .msg { fill: #161b22; stroke: #3d444d; }
+      .t, .m, .mb { fill: #f0f6fc; }
+      .s, .mm, .lab { fill: #9198a1; }
+      .flow { stroke: #656c76; }
+      .drop { fill: #ff7b72; }
+    }
+    @media (prefers-reduced-motion: reduce) { .flow { animation: none; } }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8c959f"/>
+    </marker>
+  </defs>
+  <rect class="bg" y="-90" width="1000" height="563"/>
+  <text class="t" x="500" y="-42" style="font-size:26px">Flight deal alert · every 3 hours</text>
+  <text class="s" x="500" y="-14" style="font-size:15px">~18,000 routes and two deal sites in, a Telegram message only when a fare is really cheap</text>
+
+  <!-- sources -->
+  <text class="lab" x="140" y="30">SOURCES</text>
+  <rect class="box src" x="40" y="45" width="200" height="110" rx="12"/>
+  <text class="t" x="140" y="78">Travelpayouts API</text>
+  <text class="s" x="140" y="100">15 airports → everywhere</text>
+  <text class="s" x="140" y="117">everywhere → 9 home airports</text>
+  <text class="s" x="140" y="134">6 months ahead</text>
+  <rect class="box src" x="40" y="180" width="200" height="90" rx="12"/>
+  <text class="t" x="140" y="213">Deal-site feeds</text>
+  <text class="s" x="140" y="235">Fly4free · Urlaubspiraten</text>
+  <text class="s" x="140" y="252">error fares, price drops</text>
+
+  <!-- judge -->
+  <text class="lab" x="465" y="30">IS IT REALLY CHEAP?</text>
+  <rect class="box judge" x="345" y="45" width="240" height="225" rx="12"/>
+  <text class="t" x="465" y="80">per route</text>
+  <text class="s" x="465" y="100">≥ 40 % under its own median price</text>
+  <text class="t" x="465" y="132">and per region</text>
+  <text class="s" x="465" y="152">cheap in absolute terms</text>
+  <text class="s" x="465" y="169">(Far East, Europe, Americas …)</text>
+  <text class="t" x="465" y="201">then</text>
+  <text class="s" x="465" y="221">one message per city,</text>
+  <text class="s" x="465" y="238">never the same deal twice</text>
+
+  <path class="flow" d="M240,100 L340,120" marker-end="url(#arr)"/>
+  <path class="flow" d="M240,225 L340,200" marker-end="url(#arr)"/>
+  <path class="flow" d="M585,158 L660,158" marker-end="url(#arr)"/>
+
+  <!-- telegram message -->
+  <text class="lab" x="810" y="30">TELEGRAM</text>
+  <rect class="box out" x="665" y="45" width="295" height="225" rx="12"/>
+  <rect class="msg" x="682" y="62" width="262" height="190" rx="12"/>
+  <text class="mb" x="696" y="88">✈️ Cheap flight · Far East</text>
+  <text class="m" x="696" y="112">Istanbul → South Korea, return</text>
+  <text class="mb" x="696" y="140" style="font-size:20px">€ 260</text>
+  <text class="drop" x="760" y="140">under the € 450 cap</text>
+  <text class="mm" x="696" y="166">full-service airline</text>
+  <text class="mm" x="696" y="184">source: Fly4free</text>
+  <text class="mm" x="696" y="208">🔗 open the deal</text>
+  <text class="mm" x="696" y="236" style="font-style:italic">a real alert from the first day</text>
+
+  <text class="t" x="500" y="400" style="font-size:17px">Tuned on live data: a first dry run flagged 60 fares; regional caps and grouping cut it to 3</text>
+  <text class="s" x="500" y="428" style="font-size:13px">Python standard library only · GitHub Actions cron + cache · 26 tests</text>
+</svg>

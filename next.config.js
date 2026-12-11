@@ -11,6 +11,23 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
   },
 
+  // Standard security headers on every response. No full Content-Security-Policy:
+  // the page relies on inline scripts (theme, JSON-LD), so only framing is restricted.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+        ],
+      },
+    ];
+  },
+
   // Polling-based file watching avoids macOS EMFILE errors on dev.
   webpack: (config, { dev }) => {
     if (dev) {

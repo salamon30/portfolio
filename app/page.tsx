@@ -8,6 +8,7 @@ import { PROFILE_AVATAR, TENNIS_PHOTOS } from "@/lib/media";
 import { SOCIALS, socialHref } from "@/lib/socials";
 import FlowField from "@/components/FlowField";
 import HowIWork from "@/components/HowIWork";
+import DigitalTwin from "@/components/DigitalTwin";
 import CountUp from "@/components/CountUp";
 import { PROJECTS } from "@/lib/projects";
 
@@ -33,6 +34,7 @@ export default function HomePage() {
     <>
       <Hero />
       <LogosStrip />
+      <DigitalTwin />
       <SelectedWork />
       <HowIWork />
       <OffCourt />

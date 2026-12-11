@@ -8,7 +8,7 @@
  *
  * Notlar üç dilde (EN/TR/DE) — istediğin kadar uzun yaz.
  *
- * `iso` alanı ISO 3166-1 numeric, react-simple-maps'in kullandığı
+ * `iso` alanı ISO 3166-1 numeric, d3-geo küresinin kullandığı
  * world-atlas topojson'daki id ile eşleşir.
  */
 

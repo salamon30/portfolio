@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TravelGallery } from "@/components/TravelGallery";
+import TravelExperience from "@/components/travel/TravelExperience";
 import { useT } from "@/lib/i18n";
 
 export default function TravelPage() {
@@ -25,7 +25,7 @@ export default function TravelPage() {
         </p>
       </motion.div>
 
-      <TravelGallery />
+      <TravelExperience />
     </div>
   );
 }

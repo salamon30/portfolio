@@ -183,6 +183,9 @@ function ContactForm() {
   const [message, setMessage] = useState("");
   const [state, setState] = useState<FormState>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  // Spam checks: a field only bots fill in, and when the form appeared (see /api/contact)
+  const [website, setWebsite] = useState("");
+  const [startedAt] = useState(() => Date.now());
 
   function validate(): string | null {
     if (!name.trim() || !email.trim() || !message.trim()) {
@@ -213,6 +216,8 @@ function ContactForm() {
           name: name.trim(),
           email: email.trim(),
           message: message.trim(),
+          website,
+          startedAt,
         }),
       });
 
@@ -292,7 +297,7 @@ function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="flex flex-col gap-5 rounded-2xl border border-default bg-[var(--bg)] p-6 md:p-8"
+      className="relative flex flex-col gap-5 rounded-2xl border border-default bg-[var(--bg)] p-6 md:p-8"
     >
       <Field
         id="name"
@@ -301,6 +306,7 @@ function ContactForm() {
         onChange={setName}
         placeholder={t.contact.form.namePlaceholder}
         autoComplete="name"
+        maxLength={100}
       />
       <Field
         id="email"
@@ -310,6 +316,7 @@ function ContactForm() {
         placeholder={t.contact.form.emailPlaceholder}
         type="email"
         autoComplete="email"
+        maxLength={200}
       />
       <Field
         id="message"
@@ -318,7 +325,22 @@ function ContactForm() {
         onChange={setMessage}
         placeholder={t.contact.form.messagePlaceholder}
         multiline
+        maxLength={5000}
       />
+
+      {/* Honeypot: hidden from people and screen readers; bots that fill every field give themselves away */}
+      <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
 
       {errorMsg && (
         <p className="text-sm text-[color:var(--accent)]" role="alert">
@@ -349,6 +371,7 @@ function Field({
   type = "text",
   multiline,
   autoComplete,
+  maxLength,
 }: {
   id: string;
   label: string;
@@ -358,6 +381,7 @@ function Field({
   type?: string;
   multiline?: boolean;
   autoComplete?: string;
+  maxLength?: number;
 }) {
   const shared =
     "w-full rounded-lg border border-default bg-subtle px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-faint transition-colors focus:border-[var(--fg)]/40 focus:bg-[var(--bg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20";
@@ -374,6 +398,7 @@ function Field({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           rows={6}
+          maxLength={maxLength}
           className={`${shared} resize-none`}
         />
       ) : (
@@ -384,6 +409,7 @@ function Field({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           autoComplete={autoComplete}
+          maxLength={maxLength}
           className={shared}
         />
       )}

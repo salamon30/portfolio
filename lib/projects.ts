@@ -235,7 +235,7 @@ export const PROJECTS: Project[] = [
       { value: "~18,000", label: { en: "Routes checked every 3 hours", tr: "Her 3 saatte bir kontrol edilen rota", de: "Routen, alle 3 Stunden geprüft" } },
       { value: "60 → 3", label: { en: "Fares flagged in the first dry run, before and after tuning", tr: "İlk deneme çalıştırmasında işaretlenen bilet, ayardan önce ve sonra", de: "Markierte Flüge im ersten Testlauf, vor und nach dem Abstimmen" } },
       { value: "0", label: { en: "Dependencies: Python standard library only", tr: "Bağımlılık: sadece Python standart kütüphanesi", de: "Abhängigkeiten: nur Python-Standardbibliothek" } },
-      { value: "26", label: { en: "Tests in CI", tr: "CI'da test", de: "Tests in CI" } },
+      { value: "62", label: { en: "Tests in CI", tr: "CI'da test", de: "Tests in CI" } },
     ],
   },
   {

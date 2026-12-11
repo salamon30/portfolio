@@ -54,12 +54,6 @@ export default function ContactPage() {
                 display={SOCIAL_DISPLAY.instagram}
                 delay={0.2}
               />
-              <SocialRow
-                kind="facebook"
-                label={t.contact.socials.facebook}
-                display={SOCIAL_DISPLAY.facebook}
-                delay={0.25}
-              />
             </ul>
           </div>
 
@@ -69,11 +63,74 @@ export default function ContactPage() {
             key={`form-${locale}`}
             style={{ animationDelay: "100ms" }}
           >
+            <QuickFacts />
             <ContactForm />
           </div>
         </div>
       </section>
     </>
+  );
+}
+
+/* ------------------------ QUICK FACTS ------------------------ */
+
+// What a recruiter checks before writing: answered up front, in their language.
+const FACTS: Record<string, { title: string; cv: string; rows: [string, string][] }> = {
+  en: {
+    title: "Werkstudent at a glance",
+    cv: "Download CV",
+    rows: [
+      ["Availability", "Now · up to 20 h/week in semester, full-time in breaks"],
+      ["Location", "Bavaria · Munich, Nuremberg/Erlangen, Regensburg · on-site, hybrid or remote"],
+      ["Languages", "English & Turkish fluent · German: taking a B1 course"],
+      ["Focus", "Computer vision, LLM & RAG systems, and testing them"],
+    ],
+  },
+  tr: {
+    title: "Kısaca Werkstudent bilgileri",
+    cv: "CV'yi indir",
+    rows: [
+      ["Uygunluk", "Hemen · dönem içinde haftada 20 saate kadar, tatillerde tam zamanlı"],
+      ["Konum", "Bavyera · Münih, Nürnberg/Erlangen, Regensburg · ofiste, hibrit ya da uzaktan"],
+      ["Diller", "İngilizce ve Türkçe akıcı · Almanca: B1 kursuna devam ediyor"],
+      ["Odak", "Bilgisayarlı görü, LLM ve RAG sistemleri ve bunların testi"],
+    ],
+  },
+  de: {
+    title: "Werkstudent auf einen Blick",
+    cv: "Lebenslauf herunterladen",
+    rows: [
+      ["Verfügbarkeit", "Sofort · bis 20 Std./Woche im Semester, Vollzeit in den Ferien"],
+      ["Standort", "Bayern · München, Nürnberg/Erlangen, Regensburg · vor Ort, hybrid oder remote"],
+      ["Sprachen", "Englisch & Türkisch fließend · Deutsch: besucht einen B1-Kurs"],
+      ["Schwerpunkt", "Computer Vision, LLM- & RAG-Systeme und deren Evaluation"],
+    ],
+  },
+};
+
+function QuickFacts() {
+  const { locale } = useT();
+  const f = FACTS[locale] ?? FACTS.en;
+  return (
+    <section aria-labelledby="quick-facts" className="mb-6 rounded-2xl border border-default bg-subtle p-5 md:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 id="quick-facts" className="font-sans text-sm font-semibold tracking-tight">
+          <span className="mr-2 inline-block h-1.5 w-1.5 -translate-y-0.5 rounded-full bg-emerald-500" aria-hidden />
+          {f.title}
+        </h2>
+        <a href="/cv/CV_Uzun.pdf" target="_blank" rel="noreferrer" className="text-xs font-medium text-[var(--accent)] hover:underline">
+          {f.cv} ↗
+        </a>
+      </div>
+      <dl className="mt-4 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[auto_1fr]">
+        {f.rows.map(([k, v]) => (
+          <div key={k} className="contents">
+            <dt className="text-xs uppercase tracking-[0.12em] text-faint sm:pt-0.5">{k}</dt>
+            <dd className="-mt-2 leading-snug sm:mt-0">{v}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 

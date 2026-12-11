@@ -2,10 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Timeline } from "@/components/Timeline";
+import JourneyMap from "@/components/JourneyMap";
 import { useT } from "@/lib/i18n";
 
 export default function JourneyPage() {
-  const { t } = useT();
+  const { t, locale } = useT();
+  const allEntries = { en: "All entries", tr: "Tüm kayıtlar", de: "Alle Einträge" }[locale] ?? "All entries";
   return (
     <div className="container-page py-20 md:py-28">
       <motion.div
@@ -25,6 +27,9 @@ export default function JourneyPage() {
         </p>
       </motion.div>
 
+      <JourneyMap />
+
+      <h2 className="mb-8 mt-20 text-2xl font-semibold tracking-tight md:text-3xl">{allEntries}</h2>
       <Timeline />
     </div>
   );

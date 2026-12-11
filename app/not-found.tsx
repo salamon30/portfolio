@@ -38,38 +38,29 @@ export default function NotFound() {
   return (
     <section className="min-h-[calc(100vh-4rem)] bg-grid">
       <div className="container-page flex min-h-[calc(100vh-4rem)] flex-col items-start justify-center py-24">
-        <motion.p
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="text-xs uppercase tracking-[0.18em] text-faint"
+        <p
+          className="rise text-xs uppercase tracking-[0.18em] text-faint"
         >
           {c.kicker}
-        </motion.p>
+        </p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.05 }}
-          className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-6xl"
+        <h1
+          style={{ animationDelay: "50ms" }}
+          className="rise mt-4 max-w-2xl text-4xl font-semibold tracking-tight md:text-6xl"
         >
           {c.title}
-        </motion.h1>
+        </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+        <p
+          style={{ animationDelay: "100ms" }}
+          className="rise mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg"
         >
           {c.body}
-        </motion.p>
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="mt-10 flex flex-wrap items-center gap-3"
+        <div
+          style={{ animationDelay: "150ms" }}
+          className="rise mt-10 flex flex-wrap items-center gap-3"
         >
           <Link href="/" className="btn-primary">
             {c.home}
@@ -78,7 +69,7 @@ export default function NotFound() {
           <Link href="/contact" className="btn-ghost">
             {c.contact}
           </Link>
-        </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0 }}

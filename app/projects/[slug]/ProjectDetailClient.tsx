@@ -1,7 +1,8 @@
 "use client";
 
+import CoverImage from "@/components/CoverImage";
+import { ink } from "@/lib/ink";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useT } from "@/lib/i18n";
 import { CATEGORY_COLORS, type Project } from "@/lib/projects";
 
@@ -19,10 +20,8 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
   return (
     <div className="container-page py-20 md:py-28">
       {/* Back link */}
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
+      <div
+        className="rise"
       >
         <Link
           href="/projects"
@@ -30,14 +29,13 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
         >
           ← {t.projects.kicker}
         </Link>
-      </motion.div>
+      </div>
 
       <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_320px]">
         {/* LEFT — main content */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.05 }}
+        <div
+          className="rise"
+          style={{ animationDelay: "50ms" }}
         >
           {/* Category + year */}
           <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-faint">
@@ -52,8 +50,8 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
               <span
                 className="ml-2 rounded-full px-2 py-0.5 text-[10px] font-medium"
                 style={{
-                  color,
-                  background: "color-mix(in srgb, currentColor 10%, transparent)",
+                  color: ink(color),
+                  background: `color-mix(in srgb, ${color} 10%, transparent)`,
                 }}
               >
                 ★ Featured
@@ -82,7 +80,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                   } ${i >= 1 ? "md:border-l" : ""}`}
                 >
                   <dt className="order-2 text-xs leading-snug text-faint">{h.label[locale]}</dt>
-                  <dd className="num order-1 whitespace-nowrap text-xl font-semibold tracking-tight" style={{ color }}>
+                  <dd className="num order-1 whitespace-nowrap text-xl font-semibold tracking-tight" style={{ color: ink(color) }}>
                     {h.value}
                   </dd>
                 </div>
@@ -93,11 +91,12 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           {/* Cover, or a demo recording when there is one */}
           {(project.media ?? project.cover) && (
             <div className="mt-8 overflow-hidden rounded-2xl border border-default bg-subtle">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={project.media ?? project.cover}
+              <CoverImage
+                src={(project.media ?? project.cover)!}
                 alt={project.titles.en}
-                className="w-full object-cover"
+                sizes="(min-width: 1280px) 820px, (min-width: 1024px) 66vw, 100vw"
+                className="h-auto w-full object-cover"
+                priority
               />
             </div>
           )}
@@ -133,14 +132,12 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
               ))}
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* RIGHT — sidebar */}
-        <motion.aside
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12 }}
-          className="flex flex-col gap-6"
+        <aside
+          style={{ animationDelay: "120ms" }}
+          className="rise flex flex-col gap-6"
         >
           {/* Links */}
           {project.links && (
@@ -214,7 +211,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
               </ul>
             </div>
           )}
-        </motion.aside>
+        </aside>
       </div>
     </div>
   );

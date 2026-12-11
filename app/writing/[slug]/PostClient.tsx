@@ -7,10 +7,8 @@ import type { Post } from "@/lib/posts";
 export default function PostClient({ post }: { post: Post }) {
   return (
     <div className="container-page py-20 md:py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
+      <div
+        className="rise"
       >
         <Link
           href="/writing"
@@ -43,7 +41,7 @@ export default function PostClient({ post }: { post: Post }) {
           {post.title}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-muted">{post.summary}</p>
-      </motion.div>
+      </div>
 
       <motion.div
         initial={{ opacity: 0 }}

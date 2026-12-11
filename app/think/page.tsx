@@ -8,11 +8,8 @@ export default function ThinkPage() {
 
   return (
     <div className="container-page py-20 md:py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-16 max-w-2xl"
+      <div
+        className="rise mb-16 max-w-2xl"
       >
         <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
           {t.think.kicker}
@@ -23,7 +20,7 @@ export default function ThinkPage() {
         <p className="mt-5 text-lg leading-relaxed text-muted">
           {t.think.description}
         </p>
-      </motion.div>
+      </div>
 
       {/* Toolbox */}
       <section className="mb-20">

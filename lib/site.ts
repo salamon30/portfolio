@@ -17,5 +17,5 @@ const fromVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const SITE_URL = (
-  fromVercel ?? fromEnv ?? "https://portfolio-lemon-nu-ba4w5tqwof.vercel.app"
+  fromVercel ?? fromEnv ?? "https://recepuzun.vercel.app"
 ).replace(/\/+$/, "");

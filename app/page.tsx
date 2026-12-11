@@ -10,6 +10,7 @@ import FlowField from "@/components/FlowField";
 import HowIWork from "@/components/HowIWork";
 import DigitalTwin from "@/components/DigitalTwin";
 import CountUp from "@/components/CountUp";
+import ProofLog from "@/components/ProofLog";
 import { PROJECTS } from "@/lib/projects";
 
 const container = {
@@ -53,100 +54,107 @@ function Hero() {
       {/* Decorative background — subtle gradient blobs + grid mask */}
       <BackgroundDecoration />
 
-      <div className="container-page relative py-24 md:py-32 lg:py-40">
+      <div className="container-page relative pb-16 pt-16 md:pb-20 md:pt-24 lg:pt-28">
         <motion.div
           key={t.hero.title1 + t.hero.title2} // re-stagger on locale change
           variants={container}
           initial="hidden"
           animate="visible"
-          className="mx-auto max-w-4xl"
+          className="grid items-center gap-12 lg:grid-cols-[1.12fr_1fr] lg:gap-14"
         >
-          {/* Avatar — only renders if a profile photo exists */}
-          {PROFILE_AVATAR && (
-            <motion.div
-              variants={item}
-              className="mb-7 flex justify-center"
-            >
-              <div className="group relative">
-                {/* glow ring */}
-                <div
-                  aria-hidden
-                  className="absolute -inset-1 rounded-full opacity-60 blur-md"
-                  style={{
-                    background:
-                      "conic-gradient(from 180deg, var(--accent), transparent 60%, var(--accent))",
-                  }}
-                />
-                <div className="relative h-24 w-24 overflow-hidden rounded-full border-2 border-[var(--bg)] shadow-lg ring-1 ring-[var(--border)]">
-                  <Image
-                    src={PROFILE_AVATAR}
-                    alt="Recep Ulaş Uzun"
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                    priority
-                  />
-                </div>
-                {/* live status dot */}
-                <span className="absolute bottom-1 right-1 flex h-3.5 w-3.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
-                  <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-[var(--bg)] bg-emerald-500" />
-                </span>
-              </div>
+          <div>
+            <motion.div variants={item} className="mb-7">
+              <span className="chip">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                {t.hero.status}
+              </span>
             </motion.div>
-          )}
 
-          <motion.div variants={item} className="mb-8 flex justify-center">
-            <span className="chip">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
-              {t.hero.status}
-            </span>
-          </motion.div>
-
-          <motion.h1
-            variants={item}
-            className="text-center text-display font-semibold tracking-tight"
-          >
-            {t.hero.title1}
-            <br />
-            <span className="text-gradient">{t.hero.title2}</span>
-          </motion.h1>
-
-          <motion.p
-            variants={item}
-            className="mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-muted md:text-xl"
-          >
-            {t.hero.description}
-          </motion.p>
-
-          <motion.div
-            variants={item}
-            className="mt-10 flex flex-wrap items-center justify-center gap-3"
-          >
-            <Link href="/journey" className="btn-primary">
-              {t.hero.ctaPrimary}
-              <ArrowRight />
-            </Link>
-            <Link
-              href="/cv/CV_Uzun.pdf"
-              target="_blank"
-              rel="noreferrer"
-              prefetch={false}
-              className="btn-ghost"
+            <motion.h1
+              variants={item}
+              className="font-display text-[clamp(2.5rem,5.3vw,4.7rem)] font-bold leading-[0.98] tracking-[-0.045em]"
             >
-              {t.hero.ctaCv}
-            </Link>
-            <Link href="/contact" className="btn-ghost">
-              {t.hero.ctaSecondary}
-            </Link>
-          </motion.div>
+              {t.hero.title1}{" "}
+              <span className="relative inline-block pb-3">
+                <span className="text-gradient">{t.hero.title2}</span>
+                <MeasureMark />
+              </span>
+            </motion.h1>
 
-          <motion.div variants={item} className="mt-14">
-            <MetricsRow />
+            <motion.p
+              variants={item}
+              className="mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+            >
+              {t.hero.description}
+            </motion.p>
+
+            <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
+              <Link href="/journey" className="btn-primary">
+                {t.hero.ctaPrimary}
+                <ArrowRight />
+              </Link>
+              <Link
+                href="/cv/CV_Uzun.pdf"
+                target="_blank"
+                rel="noreferrer"
+                prefetch={false}
+                className="btn-ghost"
+              >
+                {t.hero.ctaCv}
+              </Link>
+              <Link href="/contact" className="btn-ghost">
+                {t.hero.ctaSecondary}
+              </Link>
+            </motion.div>
+          </div>
+
+          <motion.div variants={item}>
+            <ProofLog />
           </motion.div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-16"
+        >
+          <MetricsRow />
         </motion.div>
       </div>
     </section>
+  );
+}
+
+/* A ruler drawn under "and proving it does.": the site's claim is about measuring */
+function MeasureMark() {
+  const ticks = Array.from({ length: 41 }, (_, i) => {
+    const x = (i / 40) * 100;
+    const h = i % 10 === 0 ? 9 : i % 5 === 0 ? 6 : 3.5;
+    return `M${x.toFixed(2)} 1V${h}`;
+  }).join("");
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 100 10"
+      preserveAspectRatio="none"
+      className="absolute bottom-0 left-0 h-[0.16em] min-h-[8px] w-full motion-safe:animate-[draw-ruler_1.4s_.6s_cubic-bezier(.22,1,.36,1)_both]"
+    >
+      <defs>
+        <linearGradient id="ruler" x1="0" x2="1">
+          <stop offset="0" stopColor="var(--accent)" />
+          <stop offset="1" stopColor="var(--accent-2)" />
+        </linearGradient>
+      </defs>
+      <path
+        d={`M0 1H100${ticks}`}
+        fill="none"
+        stroke="url(#ruler)"
+        strokeWidth="1.5"
+        vectorEffect="non-scaling-stroke"
+        shapeRendering="crispEdges"
+      />
+    </svg>
   );
 }
 

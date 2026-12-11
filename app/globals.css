@@ -134,6 +134,8 @@
 
   /* Blog post prose */
   .prose-custom p   { @apply text-base leading-relaxed text-muted mb-5; }
+  /* Headings use the display face; tight tracking suits its wide letterforms */
+  h1, h2 { font-family: var(--font-display), "Inter", system-ui, sans-serif; letter-spacing: -0.025em; }
   .prose-custom h2  { @apply text-xl font-semibold tracking-tight text-[var(--fg)] mt-10 mb-4; }
   .prose-custom h3  { @apply text-lg font-semibold tracking-tight text-[var(--fg)] mt-8 mb-3; }
   .prose-custom ul  { @apply list-disc pl-5 mb-5 space-y-1.5 text-muted; }
@@ -170,3 +172,6 @@
   .marquee-track [data-dup] { display: none; }
   .marquee { mask-image: none; }
 }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes draw-ruler { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }

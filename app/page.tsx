@@ -311,7 +311,7 @@ function SelectedWork() {
                   src={coverFor(p.href)!}
                   alt={p.title}
                   fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 1280px) 560px, (min-width: 640px) 50vw, 100vw"
                   className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               </div>

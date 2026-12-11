@@ -157,7 +157,8 @@ export default function FlowField() {
     }
 
     function frame() { step(true); raf = requestAnimationFrame(frame); }
-    function start() { if (running || reduce) return; running = true; frame(); }
+    let ready = false;
+    function start() { if (!ready || running || reduce) return; running = true; frame(); }
     function stop() { running = false; cancelAnimationFrame(raf); raf = 0; }
 
     function move(e: PointerEvent) {
@@ -184,7 +185,7 @@ export default function FlowField() {
     let rt: ReturnType<typeof setTimeout>;
     const resize = () => {
       clearTimeout(rt);
-      rt = setTimeout(() => { build(); if (reduce) staticFrame(); }, 150);
+      rt = setTimeout(() => { if (!ready) return; build(); if (reduce) staticFrame(); }, 150);
     };
     const vis = () => (document.hidden ? stop() : start());
 
@@ -199,10 +200,21 @@ export default function FlowField() {
     );
     io.observe(host);
 
-    build();
-    if (reduce) staticFrame(); else start();
+    // Wait until the page has finished its own work before animating, so the
+    // background never competes with the first paint (it fades in instead).
+    const begin = () => {
+      ready = true;
+      build();
+      cv.style.opacity = "1";
+      if (reduce) staticFrame(); else start();
+    };
+    const hasIdle = "requestIdleCallback" in window; // missing in Safari
+    const idle = hasIdle ? window.requestIdleCallback(begin, { timeout: 2000 }) : window.setTimeout(begin, 1200);
 
     return () => {
+      if (!ready) {
+        if (hasIdle) window.cancelIdleCallback(idle); else clearTimeout(idle);
+      }
       stop();
       io.disconnect();
       themeObs.disconnect();
@@ -215,5 +227,5 @@ export default function FlowField() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="absolute inset-0 block" />;
+  return <canvas ref={ref} aria-hidden className="absolute inset-0 block opacity-0 transition-opacity duration-700" />;
 }

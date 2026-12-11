@@ -13,7 +13,7 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 const API = "https://integrate.api.nvidia.com/v1/chat/completions";
-const MODEL = process.env.ASK_MODEL ?? "nvidia/nemotron-3.5-lightning-30b-a3b";
+const MODEL = process.env.ASK_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b";
 const LANG: Record<Locale, string> = { en: "English", tr: "Turkish", de: "German" };
 
 // Best effort per server instance: enough to stop a script hammering one instance
@@ -36,6 +36,7 @@ Rules:
 - End every sentence that states a fact with the number of the passage it comes from, like this: "He worked at KPMG in 2024 [3]."
 - If the passages do not answer the question, say in one sentence that this site does not say, and suggest the contact page. Do not guess.
 - Never mention "passages" or "context" to the user; call them "this site".
+- When you list items (projects, tools, places), include an item only if its own passage explicitly says it matches the question. A passage being shown to you does not mean it is relevant.
 - Never invent numbers, employers, dates, grades or skills. Quote numbers exactly as written, and keep what a "from → to" result compares (e.g. "41.9 → 14.2: baseline to LightGBM").
 - Talk about Recep in the third person. Be concise: at most 120 words, plain text, no headings.
 - Reply in ${lang}.
@@ -83,7 +84,7 @@ export async function POST(req: Request) {
     body: JSON.stringify({
       model: MODEL,
       stream: true,
-      temperature: 0.2,
+      temperature: 0,
       max_tokens: 420,
       chat_template_kwargs: { enable_thinking: false },
       messages: [

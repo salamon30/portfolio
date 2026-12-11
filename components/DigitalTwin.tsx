@@ -1,5 +1,6 @@
 "use client";
 
+import { ink } from "@/lib/ink";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -354,7 +355,7 @@ export default function DigitalTwin() {
               <span className="text-xs text-muted">{copy.priority}</span>
               <span
                 className="flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold"
-                style={{ color: PRIORITY_STYLE[priority].color, borderColor: `color-mix(in srgb, ${PRIORITY_STYLE[priority].color} 45%, transparent)` }}
+                style={{ color: ink(PRIORITY_STYLE[priority].color), borderColor: `color-mix(in srgb, ${PRIORITY_STYLE[priority].color} 45%, transparent)` }}
               >
                 <span aria-hidden>{PRIORITY_STYLE[priority].icon}</span>
                 {copy.priorities[priority]}

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import { Bricolage_Grotesque, Inter } from "next/font/google";
 import "./globals.css";
 import { NavBar } from "@/components/NavBar";
 import { ThemeScript } from "@/components/ThemeScript";
@@ -12,6 +12,13 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { Analytics } from "@vercel/analytics/react";
 
 import { SITE_URL } from "@/lib/site";
+
+// Body face, self-hosted by Next at build time: no render-blocking request to a font CDN
+const sans = Inter({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 // Display face for headings: the site's typographic signature (body text stays Inter)
 const display = Bricolage_Grotesque({
@@ -95,7 +102,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={display.variable} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <ThemeScript />
         <script

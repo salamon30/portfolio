@@ -18,11 +18,9 @@ export default function ContactPage() {
       <section className="border-t border-default">
         <div className="container-page grid grid-cols-1 gap-12 py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16 md:py-28">
           {/* LEFT — Let's connect + socials */}
-          <motion.div
+          <div
+            className="rise"
             key={`left-${locale}`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
           >
             <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
               {t.contact.leftHeading}
@@ -63,17 +61,16 @@ export default function ContactPage() {
                 delay={0.25}
               />
             </ul>
-          </motion.div>
+          </div>
 
           {/* RIGHT — form */}
-          <motion.div
+          <div
+            className="rise"
             key={`form-${locale}`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            style={{ animationDelay: "100ms" }}
           >
             <ContactForm />
-          </motion.div>
+          </div>
         </div>
       </section>
     </>
@@ -87,33 +84,26 @@ function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-default bg-grid">
       <div className="container-page py-20 md:py-28">
-        <motion.p
+        <p
           key={`k-${locale}`}
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
+          className="rise text-xs uppercase tracking-[0.18em] text-[var(--accent)]"
         >
           {t.contact.kicker}
-        </motion.p>
-        <motion.h1
+        </p>
+        <h1
           key={`t-${locale}`}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.05 }}
-          className="mt-4 text-4xl font-semibold tracking-tight md:text-display"
+          style={{ animationDelay: "50ms" }}
+          className="rise mt-4 text-4xl font-semibold tracking-tight md:text-display"
         >
           {t.contact.title}
-        </motion.h1>
-        <motion.p
+        </h1>
+        <p
           key={`d-${locale}`}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg"
+          style={{ animationDelay: "100ms" }}
+          className="rise mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg"
         >
           {t.contact.description}
-        </motion.p>
+        </p>
       </div>
     </section>
   );

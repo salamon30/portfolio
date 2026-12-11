@@ -54,11 +54,8 @@ const sections = [
 export default function NowPage() {
   return (
     <div className="container-page py-20 md:py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-14 max-w-2xl"
+      <div
+        className="rise mb-14 max-w-2xl"
       >
         <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">Now</p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">
@@ -67,7 +64,7 @@ export default function NowPage() {
         <p className="mt-5 text-lg leading-relaxed text-muted">
           A snapshot of what is occupying my time right now. Updated manually — last edit December 2026.
         </p>
-      </motion.div>
+      </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         {sections.map((s, si) => (

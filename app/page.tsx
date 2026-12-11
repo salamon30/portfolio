@@ -1,5 +1,7 @@
 "use client";
 
+import CoverImage from "@/components/CoverImage";
+import { ink } from "@/lib/ink";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -12,23 +14,6 @@ import DigitalTwin from "@/components/DigitalTwin";
 import CountUp from "@/components/CountUp";
 import ProofLog from "@/components/ProofLog";
 import { PROJECTS } from "@/lib/projects";
-
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08, delayChildren: 0.05 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 14 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
 
 export default function HomePage() {
   return (
@@ -55,39 +40,36 @@ function Hero() {
       <BackgroundDecoration />
 
       <div className="container-page relative pb-16 pt-16 md:pb-20 md:pt-24 lg:pt-28">
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="visible"
-          className="grid items-center gap-12 lg:grid-cols-[1.12fr_1fr] lg:gap-14"
-        >
+        {/* Entrance is pure CSS (.rise) so the text is painted from the server HTML
+            instead of waiting for JavaScript: this is what the phone sees first. */}
+        <div className="grid items-center gap-12 lg:grid-cols-[1.12fr_1fr] lg:gap-14">
           <div>
-            <motion.div variants={item} className="mb-7">
+            <div className="rise mb-7" style={{ animationDelay: "50ms" }}>
               <span className="chip">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {t.hero.status}
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              variants={item}
-              className="font-display text-[clamp(2.5rem,5.3vw,4.7rem)] font-bold leading-[0.98] tracking-[-0.045em]"
+            <h1
+              className="rise font-display text-[clamp(2.5rem,5.3vw,4.7rem)] font-bold leading-[0.98] tracking-[-0.045em]"
+              style={{ animationDelay: "120ms" }}
             >
               {t.hero.title1}{" "}
               <span className="relative inline-block pb-3">
                 <span className="text-gradient">{t.hero.title2}</span>
                 <MeasureMark />
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.p
-              variants={item}
-              className="mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+            <p
+              className="rise mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg"
+              style={{ animationDelay: "190ms" }}
             >
               {t.hero.description}
-            </motion.p>
+            </p>
 
-            <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
+            <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "260ms" }}>
               <Link href="/journey" className="btn-primary">
                 {t.hero.ctaPrimary}
                 <ArrowRight />
@@ -104,22 +86,17 @@ function Hero() {
               <Link href="/contact" className="btn-ghost">
                 {t.hero.ctaSecondary}
               </Link>
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div variants={item}>
+          <div className="rise" style={{ animationDelay: "330ms" }}>
             <ProofLog />
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16"
-        >
+        <div className="rise mt-16" style={{ animationDelay: "450ms" }}>
           <MetricsRow />
-        </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -223,7 +200,7 @@ function MetricsRow() {
         >
           <span
             className="num text-3xl font-semibold tracking-tight md:text-4xl"
-            style={{ color: m.color }}
+            style={{ color: ink(m.color) }}
           >
             <CountUp value={m.value} />
           </span>
@@ -330,11 +307,11 @@ function SelectedWork() {
             />
             {coverFor(p.href) && (
               <div className="relative z-[1] aspect-[16/8] overflow-hidden border-b border-default bg-subtle">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={coverFor(p.href)}
+                <CoverImage
+                  src={coverFor(p.href)!}
                   alt={p.title}
-                  loading="lazy"
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                 />
               </div>
@@ -405,7 +382,7 @@ function OffCourt() {
             viewport={{ once: true, margin: "-20px" }}
             transition={{ duration: 0.6 }}
           >
-            <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[#10b981]">
+            <p className="flex items-center gap-2 text-xs uppercase tracking-[0.18em]" style={{ color: ink("#10b981") }}>
               <TennisIcon />
               {t.tennis.kicker}
             </p>
@@ -424,7 +401,7 @@ function OffCourt() {
                     i > 0 ? "border-l border-default pl-4" : ""
                   }`}
                 >
-                  <span className="num text-2xl font-semibold tracking-tight text-[#10b981] md:text-3xl">
+                  <span className="num text-2xl font-semibold tracking-tight md:text-3xl" style={{ color: ink("#10b981") }}>
                     {s.value}
                   </span>
                   <span className="text-[11px] uppercase tracking-[0.14em] text-faint">

@@ -1,5 +1,7 @@
 "use client";
 
+import CoverImage from "@/components/CoverImage";
+import { ink } from "@/lib/ink";
 import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -35,11 +37,8 @@ export default function ProjectsPage() {
 
   return (
     <div className="container-page py-20 md:py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-10 max-w-2xl"
+      <div
+        className="rise mb-10 max-w-2xl"
       >
         <p className="text-xs uppercase tracking-[0.18em] text-[var(--accent)]">
           {t.projects.kicker}
@@ -50,7 +49,7 @@ export default function ProjectsPage() {
         <p className="mt-5 text-lg leading-relaxed text-muted">
           {t.projects.description}
         </p>
-      </motion.div>
+      </div>
 
       {/* filters */}
       <div className="mb-10 flex flex-wrap gap-2">
@@ -169,8 +168,8 @@ function ProjectCard({
             <span
               className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-medium tracking-wide"
               style={{
-                color,
-                background: "color-mix(in srgb, currentColor 10%, transparent)",
+                color: ink(color),
+                background: `color-mix(in srgb, ${color} 10%, transparent)`,
               }}
             >
               ★ Featured
@@ -231,12 +230,12 @@ function CoverArea({ project, color }: { project: Project; color: string }) {
   if (project.cover) {
     return (
       <div className="relative aspect-[16/9] overflow-hidden border-b border-default bg-subtle">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <CoverImage
           src={project.cover}
           alt={project.titles.en}
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-          loading="lazy"
         />
       </div>
     );

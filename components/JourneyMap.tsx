@@ -176,7 +176,7 @@ export default function JourneyMap() {
                 role="button"
                 tabIndex={0}
                 aria-pressed={on}
-                aria-label={`${item.period}: ${item.title}, ${item.org}`}
+                aria-label={`${SHORT[id]?.[locale] ?? item.org}: ${item.title}, ${item.org}, ${item.period}`}
                 onClick={() => setSelected(id)}
                 onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelected(id); } }}
                 className="cursor-pointer outline-none [&:focus-visible>circle:first-of-type]:stroke-[var(--accent)]"
@@ -221,7 +221,7 @@ export default function JourneyMap() {
                 <span>·</span>
                 <span>{copy.types[sel.type] ?? sel.type}</span>
               </div>
-              <h3 className="mt-1.5 text-xl font-semibold tracking-tight">{sel.title}</h3>
+              <h2 className="mt-1.5 font-sans text-xl font-semibold tracking-tight">{sel.title}</h2>
               <p className="mt-0.5 text-sm text-muted">
                 <span className="font-medium text-[var(--fg)]">{sel.org}</span>
                 <span className="text-faint"> · {sel.location}</span>

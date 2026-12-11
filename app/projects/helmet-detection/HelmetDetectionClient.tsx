@@ -1,7 +1,7 @@
 "use client";
 
+import { ink } from "@/lib/ink";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useT } from "@/lib/i18n";
 
 const EMERALD = "#10b981";
@@ -36,10 +36,8 @@ export default function HelmetDetectionClient() {
 
   return (
     <div className="container-page py-20 md:py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
+      <div
+        className="rise"
       >
         <Link
           href="/projects"
@@ -47,14 +45,13 @@ export default function HelmetDetectionClient() {
         >
           ← {t.projects.kicker}
         </Link>
-      </motion.div>
+      </div>
 
       <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_320px]">
         {/* LEFT */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.05 }}
+        <div
+          className="rise"
+          style={{ animationDelay: "50ms" }}
         >
           {/* Category + year */}
           <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-faint">
@@ -64,7 +61,7 @@ export default function HelmetDetectionClient() {
             <span className="num">2026</span>
             <span
               className="ml-2 rounded-full px-2 py-0.5 text-[10px] font-medium"
-              style={{ color: EMERALD, background: "color-mix(in srgb, currentColor 10%, transparent)" }}
+              style={{ color: ink(EMERALD), background: "color-mix(in srgb, currentColor 10%, transparent)" }}
             >
               ★ Featured
             </span>
@@ -91,7 +88,7 @@ export default function HelmetDetectionClient() {
                 className="rounded-xl border px-3 py-1.5 text-sm"
                 style={{ borderColor: `${EMERALD}50`, background: `${EMERALD}0d` }}
               >
-                <span className="num font-semibold" style={{ color: EMERALD }}>{label}</span>
+                <span className="num font-semibold" style={{ color: ink(EMERALD) }}>{label}</span>
                 <span className="ml-1.5 text-xs text-faint">{desc}</span>
               </div>
             ))}
@@ -153,7 +150,7 @@ export default function HelmetDetectionClient() {
                       <td className="px-4 py-3 font-medium">{row.cls}</td>
                       <td
                         className="num px-4 py-3 text-right font-semibold"
-                        style={{ color: row.highlight ? EMERALD : undefined }}
+                        style={{ color: row.highlight ? ink(EMERALD) : undefined }}
                       >
                         {row.map50}
                       </td>
@@ -178,7 +175,7 @@ export default function HelmetDetectionClient() {
                 <div key={i} className="rounded-2xl border border-default bg-[var(--bg)] p-5 shadow-card">
                   <div
                     className="num mb-2 text-xs font-medium tracking-widest"
-                    style={{ color: EMERALD }}
+                    style={{ color: ink(EMERALD) }}
                   >
                     0{i + 1}
                   </div>
@@ -204,14 +201,12 @@ export default function HelmetDetectionClient() {
               </p>
             </div>
           </section>
-        </motion.div>
+        </div>
 
         {/* RIGHT sidebar */}
-        <motion.aside
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12 }}
-          className="flex flex-col gap-6"
+        <aside
+          style={{ animationDelay: "120ms" }}
+          className="rise flex flex-col gap-6"
         >
           {/* Links */}
           <div className="rounded-2xl border border-default bg-[var(--bg)] p-5 shadow-card">
@@ -269,15 +264,13 @@ export default function HelmetDetectionClient() {
             </div>
             <p className="mt-3 text-xs text-faint">2026 · Solo project</p>
           </div>
-        </motion.aside>
+        </aside>
       </div>
 
       {/* Streamlit dashboard */}
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.18 }}
-        className="mt-16"
+      <section
+        style={{ animationDelay: "180ms" }}
+        className="rise mt-16"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold tracking-tight">Streamlit Dashboard</h2>
@@ -316,14 +309,12 @@ export default function HelmetDetectionClient() {
             </figcaption>
           </figure>
         </div>
-      </motion.section>
+      </section>
 
       {/* Sample detections */}
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="mt-16"
+      <section
+        style={{ animationDelay: "200ms" }}
+        className="rise mt-16"
       >
         <h2 className="text-lg font-semibold tracking-tight">Sample Detections</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -352,7 +343,7 @@ export default function HelmetDetectionClient() {
             </figcaption>
           </figure>
         </div>
-      </motion.section>
+      </section>
     </div>
   );
 }

@@ -114,7 +114,7 @@ export default function AssistantEvalPage() {
             <li key={k} className="card p-5">
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="text-base font-semibold">{c.kinds[k][0]}</h2>
-                <span className={`num text-sm font-semibold ${s.passed === s.total ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600"}`}>{s.passed}/{s.total}</span>
+                <span className={`num text-sm font-semibold ${s.passed === s.total ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}>{s.passed}/{s.total}</span>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-muted">{c.kinds[k][1]}</p>
             </li>
@@ -140,7 +140,7 @@ export default function AssistantEvalPage() {
           {DATA.results.map((r) => (
             <li key={r.id} className="px-5 py-4">
               <button type="button" onClick={() => setOpen(open === r.id ? null : r.id)} className="flex w-full items-start gap-3 text-left" aria-expanded={open === r.id}>
-                <span className={`num mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${r.pass ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-red-500/10 text-red-600"}`}>
+                <span className={`num mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${r.pass ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-red-500/10 text-red-700 dark:text-red-400"}`}>
                   {r.pass ? c.pass : c.fail}
                 </span>
                 <span className="flex-1 text-sm">

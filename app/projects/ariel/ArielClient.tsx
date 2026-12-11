@@ -1,7 +1,7 @@
 "use client";
 
+import { ink } from "@/lib/ink";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { useT } from "@/lib/i18n";
 
 const AMBER = "#f59e0b";
@@ -58,10 +58,8 @@ export default function ArielClient() {
 
   return (
     <div className="container-page py-20 md:py-28">
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
+      <div
+        className="rise"
       >
         <Link
           href="/projects"
@@ -69,14 +67,13 @@ export default function ArielClient() {
         >
           ← {t.projects.kicker}
         </Link>
-      </motion.div>
+      </div>
 
       <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_320px]">
         {/* LEFT */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.05 }}
+        <div
+          className="rise"
+          style={{ animationDelay: "50ms" }}
         >
           {/* Category + year */}
           <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-faint">
@@ -86,7 +83,7 @@ export default function ArielClient() {
             <span className="num">2026</span>
             <span
               className="ml-2 rounded-full px-2 py-0.5 text-[10px] font-medium"
-              style={{ color: AMBER, background: "color-mix(in srgb, currentColor 10%, transparent)" }}
+              style={{ color: ink(AMBER), background: "color-mix(in srgb, currentColor 10%, transparent)" }}
             >
               ★ Featured
             </span>
@@ -113,7 +110,7 @@ export default function ArielClient() {
                 className="rounded-xl border px-3 py-1.5 text-sm"
                 style={{ borderColor: `${AMBER}50`, background: `${AMBER}0d` }}
               >
-                <span className="num font-semibold" style={{ color: AMBER }}>{label}</span>
+                <span className="num font-semibold" style={{ color: ink(AMBER) }}>{label}</span>
                 <span className="ml-1.5 text-xs text-faint">{desc}</span>
               </div>
             ))}
@@ -154,7 +151,7 @@ export default function ArielClient() {
                 <div key={i} className="rounded-2xl border border-default bg-[var(--bg)] p-5 shadow-card">
                   <div
                     className="num mb-2 text-xs font-medium tracking-widest"
-                    style={{ color: AMBER }}
+                    style={{ color: ink(AMBER) }}
                   >
                     0{i + 1}
                   </div>
@@ -174,7 +171,7 @@ export default function ArielClient() {
                   key={label}
                   className="rounded-2xl border border-default bg-[var(--bg)] p-4 text-center shadow-card"
                 >
-                  <div className="num text-2xl font-semibold" style={{ color: AMBER }}>{value}</div>
+                  <div className="num text-2xl font-semibold" style={{ color: ink(AMBER) }}>{value}</div>
                   <div className="mt-1 text-xs text-faint">{label}</div>
                 </div>
               ))}
@@ -210,7 +207,7 @@ export default function ArielClient() {
                       <td className="num px-4 py-3 text-right text-muted">{row.recall}</td>
                       <td
                         className="num px-4 py-3 text-right font-semibold"
-                        style={{ color: row.highlight ? AMBER : undefined }}
+                        style={{ color: row.highlight ? ink(AMBER) : undefined }}
                       >
                         {row.map50}
                       </td>
@@ -280,14 +277,12 @@ export default function ArielClient() {
               )}
             </div>
           </section>
-        </motion.div>
+        </div>
 
         {/* RIGHT sidebar */}
-        <motion.aside
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.12 }}
-          className="flex flex-col gap-6"
+        <aside
+          style={{ animationDelay: "120ms" }}
+          className="rise flex flex-col gap-6"
         >
           {/* Links */}
           <div className="rounded-2xl border border-default bg-[var(--bg)] p-5 shadow-card">
@@ -350,15 +345,13 @@ export default function ArielClient() {
             </div>
             <p className="mt-3 text-xs text-faint">SS26 · April – July 2026</p>
           </div>
-        </motion.aside>
+        </aside>
       </div>
 
       {/* Sample predictions — full bleed */}
-      <motion.section
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="mt-16 -mx-6 md:-mx-8"
+      <section
+        style={{ animationDelay: "200ms" }}
+        className="rise mt-16 -mx-6 md:-mx-8"
       >
         <h2 className="text-lg font-semibold tracking-tight px-6 md:px-8">Sample Predictions</h2>
         <div className="mt-4 flex flex-col gap-4 px-6 md:px-8">
@@ -383,7 +376,7 @@ export default function ArielClient() {
             <p className="px-4 py-2.5 text-xs text-faint">Ground Truth Labels vs Model Predictions — THI_Bikepark</p>
           </div>
         </div>
-      </motion.section>
+      </section>
     </div>
   );
 }

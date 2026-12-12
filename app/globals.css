@@ -190,3 +190,7 @@
 
 /* Digital twin: the drag hint's hand swings left and right */
 @keyframes twin-drag { 0%, 100% { transform: translateX(-3px) rotate(-8deg); } 50% { transform: translateX(3px) rotate(8deg); } }
+
+/* Journey: briefly highlight the entry a logo tile jumped to */
+@keyframes j-flash { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.j-flash { animation: j-flash 1.1s ease-out 0.35s 2; }

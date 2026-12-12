@@ -249,7 +249,9 @@ function numbering(text: string, sources: Source[]): Map<number, number> {
  * passage can be the project list, which becomes one chip per project the answer names, so a
  * single [n] in the text can stand for a run of chips: it is shown as a range ("2–5").
  */
-function layout(text: string, sources: Source[]): { chips: Source[]; sup: Map<number, number[]> } {
+type Chip = Source & { keys?: string[] };
+
+function layout(text: string, sources: Source[]): { chips: Chip[]; sup: Map<number, number[]> } {
   const map = numbering(text, sources);
   if (!map.size) return { chips: sources.slice(0, 3).map((s, i) => ({ ...s, n: i + 1 })), sup: new Map() };
   const byDisplay = new Map<number, Source>();
@@ -258,17 +260,19 @@ function layout(text: string, sources: Source[]): { chips: Source[]; sup: Map<nu
     if (d && !byDisplay.has(d)) byDisplay.set(d, s);
   }
   const lower = text.toLocaleLowerCase();
-  const chips: Source[] = [];
+  const chips: Chip[] = [];
   const group = new Map<number, number[]>();
   for (const d of [...byDisplay.keys()].sort((a, b) => a - b)) {
     const s = byDisplay.get(d)!;
     const named = s.links?.filter((l) => l.keys.some((k) => k.length > 3 && lower.includes(k.toLocaleLowerCase()))) ?? [];
-    const parts = named.length ? named.map((l) => ({ title: l.title, url: l.url })) : [{ title: s.title, url: s.url }];
+    const parts = named.length
+      ? named.map((l) => ({ title: l.title, url: l.url, keys: l.keys }))
+      : [{ title: s.title, url: s.url, keys: undefined as string[] | undefined }];
     const nums: number[] = [];
     for (const part of parts) {
       const same = chips.find((c) => c.url === part.url && (part.url !== "/" || c.title === part.title));
       if (same) { nums.push(same.n); continue; }
-      const chip = { n: chips.length + 1, title: part.title, url: part.url };
+      const chip: Chip = { n: chips.length + 1, title: part.title, url: part.url, keys: part.keys };
       chips.push(chip);
       nums.push(chip.n);
     }
@@ -279,7 +283,8 @@ function layout(text: string, sources: Source[]): { chips: Source[]; sup: Map<nu
   return { chips, sup };
 }
 
-const cited = (text: string, sources: Source[]) => layout(text, sources).chips;
+const cited = (text: string, sources: Source[]): Source[] =>
+  layout(text, sources).chips.map(({ n, title, url }) => ({ n, title, url }));
 
 /** 2,3,4,5 -> "2–5"; 1,3 -> "1,3" */
 function ranges(nums: number[]): string {
@@ -294,11 +299,18 @@ function ranges(nums: number[]): string {
 }
 
 function renderCitations(text: string, sources: Source[]) {
-  const { sup } = layout(text, sources);
-  return text.split(/(\s*\[\d+(?:\s*,\s*\d+)*\])/g).map((part, i) => {
+  const { chips, sup } = layout(text, sources);
+  const parts = text.split(/(\s*\[\d+(?:\s*,\s*\d+)*\])/g);
+  return parts.map((part, i) => {
     const m = part.match(/^\s*\[(\d+(?:\s*,\s*\d+)*)\]$/);
     if (!m) return part;
-    const nums = [...new Set(m[1].split(",").flatMap((n) => sup.get(Number(n.trim())) ?? []))].sort((a, b) => a - b);
+    let nums = [...new Set(m[1].split(",").flatMap((n) => sup.get(Number(n.trim())) ?? []))].sort((a, b) => a - b);
+    // a citation of the project list: point at the project(s) this sentence actually names
+    if (nums.length > 1) {
+      const before = (parts[i - 1] ?? "").toLocaleLowerCase();
+      const named = nums.filter((n) => chips[n - 1]?.keys?.some((k) => k.length > 3 && before.includes(k.toLocaleLowerCase())));
+      if (named.length) nums = named;
+    }
     if (!nums.length) return null;
     return <sup key={i} className="num ml-0.5 text-[10px] font-semibold text-[var(--accent)]">{ranges(nums)}</sup>;
   });

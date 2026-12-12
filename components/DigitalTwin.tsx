@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useT, type Locale } from "@/lib/i18n";
-import type { EngineScene } from "@/components/twin/engineScene";
+import type { EngineScene, ModuleNames, ViewPreset } from "@/components/twin/engineScene";
 
 /**
  * Digital twin of NASA C-MAPSS test engine 34 (never seen in training). Every frame is one flight
@@ -44,6 +44,8 @@ type Copy = {
   caveat: string; play: string; pause: string; replay: string; chartPred: string; chartTrue: string;
   chartAxis: string; scrub: string; agentTitle: string; steps: string[]; approve: string; reject: string;
   approved: string; rejected: string; legend: [string, string, string]; build: string; fallback: string; loading: string;
+  explode: string; assemble: string; views: Record<ViewPreset, string>; spinPause: string; spinPlay: string;
+  speed: string; reset: string; drag: string; modules: ModuleNames;
 };
 
 const COPY: Record<Locale, Copy> = {
@@ -78,6 +80,19 @@ const COPY: Record<Locale, Copy> = {
     build: "How it was built",
     fallback: "The 3D view needs WebGL. The numbers below are the same.",
     loading: "Loading the engine…",
+    explode: "Explode view", assemble: "Reassemble",
+    views: { front: "Front", side: "Side", back: "Back" },
+    spinPause: "Stop the rotors", spinPlay: "Spin the rotors", speed: "Rotor speed", reset: "Reset view",
+    drag: "Drag to turn the engine",
+    modules: {
+      fan: { short: "Fan", full: "Fan" },
+      lpc: { short: "LPC", full: "Low-pressure compressor" },
+      hpc: { short: "HPC", full: "High-pressure compressor" },
+      comb: { short: "Combustor", full: "Combustor" },
+      hpt: { short: "HPT", full: "High-pressure turbine" },
+      lpt: { short: "LPT", full: "Low-pressure turbine" },
+      nozzle: { short: "Nozzle", full: "Exhaust cone" },
+    },
   },
   tr: {
     kicker: "Dijital ikiz · modelin gerçek çıktısı",
@@ -110,6 +125,19 @@ const COPY: Record<Locale, Copy> = {
     build: "Nasıl yapıldı",
     fallback: "3D görünüm WebGL gerektiriyor. Aşağıdaki sayılar aynı.",
     loading: "Motor yükleniyor…",
+    explode: "Parçalara ayır", assemble: "Birleştir",
+    views: { front: "Ön", side: "Yan", back: "Arka" },
+    spinPause: "Rotorları durdur", spinPlay: "Rotorları döndür", speed: "Rotor hızı", reset: "Görünümü sıfırla",
+    drag: "Motoru çevirmek için sürükle",
+    modules: {
+      fan: { short: "Fan", full: "Fan" },
+      lpc: { short: "LPC", full: "Alçak basınç kompresörü" },
+      hpc: { short: "HPC", full: "Yüksek basınç kompresörü" },
+      comb: { short: "Yanma odası", full: "Yanma odası" },
+      hpt: { short: "HPT", full: "Yüksek basınç türbini" },
+      lpt: { short: "LPT", full: "Alçak basınç türbini" },
+      nozzle: { short: "Egzoz", full: "Egzoz konisi" },
+    },
   },
   de: {
     kicker: "Digitaler Zwilling · echte Modellausgabe",
@@ -142,6 +170,19 @@ const COPY: Record<Locale, Copy> = {
     build: "Wie es gebaut wurde",
     fallback: "Die 3D-Ansicht braucht WebGL. Die Zahlen unten sind dieselben.",
     loading: "Triebwerk wird geladen…",
+    explode: "Explosionsansicht", assemble: "Zusammensetzen",
+    views: { front: "Vorne", side: "Seite", back: "Hinten" },
+    spinPause: "Rotoren anhalten", spinPlay: "Rotoren drehen", speed: "Rotordrehzahl", reset: "Ansicht zurücksetzen",
+    drag: "Ziehen, um das Triebwerk zu drehen",
+    modules: {
+      fan: { short: "Fan", full: "Fan" },
+      lpc: { short: "LPC", full: "Niederdruckverdichter" },
+      hpc: { short: "HPC", full: "Hochdruckverdichter" },
+      comb: { short: "Brennkammer", full: "Brennkammer" },
+      hpt: { short: "HPT", full: "Hochdruckturbine" },
+      lpt: { short: "LPT", full: "Niederdruckturbine" },
+      nozzle: { short: "Düse", full: "Abgaskonus" },
+    },
   },
 };
 
@@ -163,6 +204,11 @@ export default function DigitalTwin() {
   const [started, setStarted] = useState(false);
   const [webgl, setWebgl] = useState<"loading" | "ok" | "failed">("loading");
   const [decision, setDecision] = useState<"approved" | "rejected" | null>(null);
+  const [exploded, setExploded] = useState(false);
+  const [spinning, setSpinning] = useState(true);
+  const [speed, setSpeed] = useState(1);
+  const [view, setView] = useState<ViewPreset | null>("side");
+  const [touched, setTouched] = useState(false);
 
   // Load data and the 3D code only when the section comes near the viewport
   useEffect(() => {
@@ -190,6 +236,7 @@ export default function DigitalTwin() {
       try {
         sceneRef.current = createEngineScene(stageRef.current, {
           motion: !reduce,
+          onInteract: () => { setTouched(true); setView(null); },
           describe: (id) => {
             const s = data.sensors[id];
             return s ? `${s.description}${s.unit && s.unit !== "-" ? ` (${s.unit})` : ""}` : id;
@@ -206,6 +253,21 @@ export default function DigitalTwin() {
   useEffect(() => () => { sceneRef.current?.dispose(); sceneRef.current = null; }, []);
 
   useEffect(() => { sceneRef.current?.setActive(inView); }, [inView, webgl]);
+  useEffect(() => { if (webgl === "ok") sceneRef.current?.setModuleNames(copy.modules); }, [copy, webgl]);
+  useEffect(() => { sceneRef.current?.setSpin(spinning ? speed : 0); }, [spinning, speed, webgl]);
+  useEffect(() => { sceneRef.current?.setExploded(exploded); }, [exploded, webgl]);
+  // the drag hint goes away on its own after a while
+  useEffect(() => {
+    if (!inView || touched) return;
+    const id = setTimeout(() => setTouched(true), 9000);
+    return () => clearTimeout(id);
+  }, [inView, touched]);
+
+  const pickView = (p: ViewPreset) => { setView(p); setTouched(true); sceneRef.current?.view(p); };
+  const resetView = () => {
+    setExploded(false); setSpinning(true); setSpeed(1); setView("side");
+    sceneRef.current?.reset();
+  };
 
   // First time in view: play the engine's life (or jump to the end with reduced motion)
   useEffect(() => {
@@ -284,10 +346,62 @@ export default function DigitalTwin() {
                   {copy.cycle} {cur?.cycle ?? "—"}<span className="text-slate-400"> / {data ? data.cycles[last].cycle : "—"}</span>
                 </div>
               </div>
-              <div className="pointer-events-none absolute right-4 top-4 hidden items-center gap-1.5 sm:flex text-[11px] text-slate-300/80">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4" /></svg>
-                {copy.hint}
-              </div>
+              {webgl === "ok" && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => { setExploded((e) => !e); setTouched(true); }}
+                    aria-pressed={exploded}
+                    aria-label={exploded ? copy.assemble : copy.explode}
+                    className={`absolute right-3 top-3 flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-medium backdrop-blur transition ${
+                      exploded ? "border-sky-300/70 bg-sky-400/20 text-white" : "border-white/20 bg-black/40 text-slate-100 hover:border-sky-300/60"
+                    }`}
+                  >
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+                      {exploded
+                        ? <path d="M3 12h6M15 12h6M9 9l3 3-3 3M15 9l-3 3 3 3" />
+                        : <path d="M3 12h6M15 12h6M6 9l-3 3 3 3M18 9l3 3-3 3M11 6v12M13 6v12" />}
+                    </svg>
+                    <span className="hidden sm:inline">{exploded ? copy.assemble : copy.explode}</span>
+                  </button>
+
+                  <div className="absolute right-3 top-1/2 flex -translate-y-1/2 flex-col gap-1.5" role="toolbar" aria-label={copy.hint}>
+                    {(["front", "side", "back"] as const).map((p) => (
+                      <RailButton key={p} label={copy.views[p]} active={view === p} onClick={() => pickView(p)}>
+                        <span className="text-[10px] font-semibold leading-none">{copy.views[p]}</span>
+                      </RailButton>
+                    ))}
+                    <span className="mx-auto my-0.5 h-px w-5 bg-white/15" aria-hidden />
+                    <RailButton label={spinning ? copy.spinPause : copy.spinPlay} active={!spinning} onClick={() => setSpinning((v) => !v)}>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden>
+                        {spinning ? <path d="M7 5h4v14H7zM13 5h4v14h-4z" /> : <path d="M8 5v14l11-7z" />}
+                      </svg>
+                    </RailButton>
+                    <RailButton
+                      label={`${copy.speed}: ${speed}×`}
+                      onClick={() => { setSpeed((v) => (v === 1 ? 2 : v === 2 ? 0.5 : 1)); setSpinning(true); }}
+                    >
+                      <span className="num text-[10.5px] font-semibold leading-none">{speed}×</span>
+                    </RailButton>
+                    <RailButton label={copy.reset} onClick={resetView}>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+                        <path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4" />
+                      </svg>
+                    </RailButton>
+                  </div>
+
+                  {!touched && inView && (
+                    <div className="pointer-events-none absolute inset-x-0 bottom-12 flex justify-center">
+                      <div className="flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3.5 py-2 text-xs text-slate-100 backdrop-blur">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="motion-safe:animate-[twin-drag_1.8s_ease-in-out_infinite]">
+                          <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.5a6 6 0 0 1-5-2.7L4.2 14a1.6 1.6 0 0 1 2.5-2l1.3 1.3V11" />
+                        </svg>
+                        {copy.drag}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
               <div className="pointer-events-none absolute bottom-3 left-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10.5px] text-slate-300/85">
                 {(["#cbd5e1", "#f59e0b", "#ef4444"] as const).map((c, i) => (
                   <span key={c} className="flex items-center gap-1.5">
@@ -467,5 +581,24 @@ function RulChart({ data, idx, copy, onScrub }: { data: TwinData; idx: number; c
         <circle cx={x(idx)} cy={y(cur.true)} r="3" fill="var(--bg)" stroke="var(--fg-faint)" strokeWidth="1.5" />
       </svg>
     </div>
+  );
+}
+
+function RailButton({ label, active, onClick, children }: {
+  label: string; active?: boolean; onClick: () => void; children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={active}
+      title={label}
+      className={`flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur transition ${
+        active ? "border-sky-300/70 bg-sky-400/20 text-white" : "border-white/15 bg-black/40 text-slate-200 hover:border-sky-300/60 hover:text-white"
+      }`}
+    >
+      {children}
+    </button>
   );
 }

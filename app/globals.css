@@ -187,3 +187,6 @@
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; }
 }
+
+/* Digital twin: the drag hint's hand swings left and right */
+@keyframes twin-drag { 0%, 100% { transform: translateX(-3px) rotate(-8deg); } 50% { transform: translateX(3px) rotate(8deg); } }

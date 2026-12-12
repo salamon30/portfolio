@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useT, type Locale } from "@/lib/i18n";
 import { geoContains, geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import type { GeoPermissibleObjects } from "d3-geo";
 import { feature } from "topojson-client";
@@ -12,12 +13,23 @@ import { HOME, PLACES, type Place } from "@/lib/travelGeo";
 /**
  * A canvas globe: visited countries lit up, routes from Istanbul, small planes flying them,
  * and a flight to whichever country is selected. Drag to turn it, click a lit country to select it.
+ * Zoom with the buttons, Ctrl/⌘ + wheel, a two-finger pinch or a double click; zooming in swaps
+ * the 110m map for the 50m one, loaded only then.
  */
 
 type Feature = { id?: string | number; type: "Feature"; geometry: GeoPermissibleObjects; properties: unknown };
 
 const FLIGHT_MS = 1700;
 const AMBIENT_PLANES = 3;
+const ZOOM_MIN = 1;
+const ZOOM_MAX = 8;
+const HI_RES_AT = 1.6;
+
+const ZOOM_COPY: Record<Locale, { zin: string; zout: string; reset: string; tip: string }> = {
+  en: { zin: "Zoom in", zout: "Zoom out", reset: "Reset view", tip: "Ctrl/⌘ + scroll, pinch or double-click to zoom" },
+  tr: { zin: "Yakınlaştır", zout: "Uzaklaştır", reset: "Görünümü sıfırla", tip: "Yakınlaştırmak için Ctrl/⌘ + kaydır, iki parmakla sıkıştır ya da çift tıkla" },
+  de: { zin: "Vergrößern", zout: "Verkleinern", reset: "Ansicht zurücksetzen", tip: "Zoomen mit Strg/⌘ + Scrollen, Zwei-Finger-Geste oder Doppelklick" },
+};
 
 export default function TravelGlobe({ selected, onSelect, label }: {
   selected: string;
@@ -25,10 +37,13 @@ export default function TravelGlobe({ selected, onSelect, label }: {
   label: string;
 }) {
   const reduce = useReducedMotion();
+  const { locale } = useT();
+  const zc = ZOOM_COPY[locale] ?? ZOOM_COPY.en;
+  const [zoomLevel, setZoomLevel] = useState(1);
   const wrap = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const api = useRef<{ fly: (from: Place | undefined, to: Place) => void } | null>(null);
+  const api = useRef<{ fly: (from: Place | undefined, to: Place) => void; zoomBy: (f: number) => void; reset: () => void } | null>(null);
   const prev = useRef<string | null>(null);
   const onSelectRef = useRef(onSelect);
   onSelectRef.current = onSelect;
@@ -64,6 +79,12 @@ export default function TravelGlobe({ selected, onSelect, label }: {
     let visible = false;
     let dragging: { x: number; y: number; rot: [number, number]; moved: boolean } | null = null;
     let last = performance.now();
+    let zoom = 1;
+    let zoomGoal = 1;
+    let hiRes: "no" | "loading" | "yes" = "no";
+    const pointers = new Map<number, { x: number; y: number }>();
+    let pinch: { d: number; z: number } | null = null;
+    const baseScale = () => size / 2 - 14;
 
     function readColors() {
       const cs = getComputedStyle(document.documentElement);
@@ -89,7 +110,7 @@ export default function TravelGlobe({ selected, onSelect, label }: {
       el.height = size * dpr;
       el.style.width = `${size}px`;
       el.style.height = `${size}px`;
-      projection.translate([size / 2, size / 2]).scale(size / 2 - 14);
+      projection.translate([size / 2, size / 2]).scale(baseScale() * zoom);
       draw();
     };
 
@@ -107,7 +128,33 @@ export default function TravelGlobe({ selected, onSelect, label }: {
       if (reduce) rot = [...target];
       start();
     }
-    api.current = { fly };
+    function setZoom(z: number) {
+      zoomGoal = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, z));
+      setZoomLevel(zoomGoal);
+      // zoomed in, a vertical swipe turns the globe instead of scrolling the page
+      el!.style.touchAction = zoomGoal > 1.01 ? "none" : "pan-y";
+      if (zoomGoal >= HI_RES_AT && hiRes === "no") {
+        hiRes = "loading";
+        fetch("/data/countries-50m.json")
+          .then((r) => r.json())
+          .then((topo: Topology) => {
+            land = (feature(topo, topo.objects.countries as GeometryCollection) as unknown as { features: Feature[] }).features;
+            hiRes = "yes";
+            draw();
+          })
+          .catch(() => { hiRes = "no"; });
+      }
+      if (reduce) { zoom = zoomGoal; projection.scale(baseScale() * zoom); draw(); }
+      else start();
+    }
+    const zoomBy = (f: number) => setZoom(zoomGoal * f);
+    const reset = () => {
+      setZoom(1);
+      const p = PLACES[selectedRef.current];
+      if (p) target = centerOf(p);
+      if (reduce) { rot = [...target]; draw(); } else start();
+    };
+    api.current = { fly, zoomBy, reset };
 
     function arc(a: Place, b: Place, t0: number, t1: number) {
       const ip = geoInterpolate([a.lon, a.lat], [b.lon, b.lat]);
@@ -260,7 +307,7 @@ export default function TravelGlobe({ selected, onSelect, label }: {
         ctx!.strokeStyle = c.border;
         ctx!.lineWidth = 1.5;
         ctx!.stroke();
-        if (isSel || isHome) {
+        if (isSel || isHome || zoom >= 2.2) {
           ctx!.font = "600 11px ui-monospace, SFMono-Regular, Menlo, monospace";
           ctx!.fillStyle = c.text;
           ctx!.fillText(p.code, P[0] + 7, P[1] - 6);
@@ -285,6 +332,11 @@ export default function TravelGlobe({ selected, onSelect, label }: {
       raf = 0;
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
+      if (Math.abs(zoom - zoomGoal) > 0.001) {
+        zoom += (zoomGoal - zoom) * (1 - Math.exp(-dt * 9));
+        if (Math.abs(zoom - zoomGoal) < 0.002) zoom = zoomGoal;
+        projection.scale(baseScale() * zoom);
+      }
       if (!dragging) {
         const k = 1 - Math.exp(-dt * 3.2);
         rot = [rot[0] + shortest(rot[0], target[0]) * k, rot[1] + (target[1] - rot[1]) * k];
@@ -317,17 +369,33 @@ export default function TravelGlobe({ selected, onSelect, label }: {
       const f = land.find((x) => visitedIso.has(String(x.id)) && geoContains(x.geometry, ll));
       return f ? visitedIso.get(String(f.id)) ?? null : null;
     };
+    const spread = () => {
+      const [a, b] = [...pointers.values()];
+      return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    };
     const down = (e: PointerEvent) => {
-      dragging = { x: e.clientX, y: e.clientY, rot: [...rot], moved: false };
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       el.setPointerCapture(e.pointerId);
+      if (pointers.size === 2) {
+        pinch = { d: spread(), z: zoomGoal };
+        dragging = null;
+        return;
+      }
+      dragging = { x: e.clientX, y: e.clientY, rot: [...rot], moved: false };
     };
     const move = (e: PointerEvent) => {
+      if (pointers.has(e.pointerId)) pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && pointers.size === 2) {
+        setZoom(pinch.z * (spread() / pinch.d));
+        return;
+      }
       if (dragging) {
         const dx = e.clientX - dragging.x;
         const dy = e.clientY - dragging.y;
         if (Math.abs(dx) + Math.abs(dy) > 4) dragging.moved = true;
         const k = 180 / (projection.scale() * Math.PI);
-        rot = [dragging.rot[0] + dx * k, Math.max(-70, Math.min(70, dragging.rot[1] - dy * k))];
+        const lim = zoom > 1.5 ? 85 : 70;
+        rot = [dragging.rot[0] + dx * k, Math.max(-lim, Math.min(lim, dragging.rot[1] - dy * k))];
         target = [...rot];
         if (reduce) draw();
         return;
@@ -335,6 +403,12 @@ export default function TravelGlobe({ selected, onSelect, label }: {
       el.style.cursor = hit(e) ? "pointer" : "grab";
     };
     const up = (e: PointerEvent) => {
+      pointers.delete(e.pointerId);
+      if (pinch) {
+        if (pointers.size < 2) pinch = null;
+        dragging = null;
+        return;
+      }
       const d = dragging;
       dragging = null;
       if (d && !d.moved) {
@@ -345,7 +419,23 @@ export default function TravelGlobe({ selected, onSelect, label }: {
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
     el.addEventListener("pointerup", up);
-    el.addEventListener("pointercancel", () => { dragging = null; });
+    const cancel = (e: PointerEvent) => { pointers.delete(e.pointerId); pinch = null; dragging = null; };
+    // Ctrl/⌘ + wheel (and a trackpad pinch, which browsers report as one) zooms; a plain wheel
+    // still scrolls the page
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      setZoom(zoomGoal * Math.exp(-e.deltaY * 0.006));
+    };
+    const dbl = (e: MouseEvent) => {
+      const rect = el.getBoundingClientRect();
+      const ll = projection.invert?.([e.clientX - rect.left, e.clientY - rect.top]);
+      if (ll) target = [-ll[0], Math.max(-70, Math.min(70, -ll[1]))];
+      setZoom(zoomGoal * 2);
+    };
+    el.addEventListener("pointercancel", cancel);
+    el.addEventListener("wheel", wheel, { passive: false });
+    el.addEventListener("dblclick", dbl);
 
     const ro = new ResizeObserver(resize);
     ro.observe(box);
@@ -376,6 +466,9 @@ export default function TravelGlobe({ selected, onSelect, label }: {
       el.removeEventListener("pointerdown", down);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerup", up);
+      el.removeEventListener("pointercancel", cancel);
+      el.removeEventListener("wheel", wheel);
+      el.removeEventListener("dblclick", dbl);
       api.current = null;
     };
     // the globe is built once; selection changes go through api.fly
@@ -397,7 +490,39 @@ export default function TravelGlobe({ selected, onSelect, label }: {
           <div className="aspect-square w-[78%] max-w-[460px] animate-pulse rounded-full border border-default" style={{ background: "radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%)" }} />
         </div>
       )}
-      <canvas ref={canvas} role="img" aria-label={label} className="select-none" style={{ cursor: "grab", touchAction: "pan-y" }} />
+      <canvas ref={canvas} role="img" aria-label={label} title={zc.tip} className="select-none" style={{ cursor: "grab", touchAction: "pan-y" }} />
+      <div className="absolute right-2 top-2 flex flex-col gap-1.5">
+        <ZoomButton label={zc.zin} onClick={() => api.current?.zoomBy(1.6)} disabled={zoomLevel >= ZOOM_MAX}>
+          <path d="M12 5v14M5 12h14" />
+        </ZoomButton>
+        <ZoomButton label={zc.zout} onClick={() => api.current?.zoomBy(1 / 1.6)} disabled={zoomLevel <= ZOOM_MIN}>
+          <path d="M5 12h14" />
+        </ZoomButton>
+        {zoomLevel > 1.01 && (
+          <ZoomButton label={zc.reset} onClick={() => api.current?.reset()}>
+            <path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4" />
+          </ZoomButton>
+        )}
+      </div>
     </div>
+  );
+}
+
+function ZoomButton({ label, onClick, disabled, children }: {
+  label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-default bg-[var(--bg)]/85 text-[var(--fg)] shadow-sm backdrop-blur transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-35 disabled:hover:border-default disabled:hover:text-[var(--fg)]"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+        {children}
+      </svg>
+    </button>
   );
 }

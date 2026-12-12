@@ -44,7 +44,7 @@ export function NavBar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-default bg-[var(--bg)]/90 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-default bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] backdrop-blur-md">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           {/* Logo */}
           <Link
@@ -144,7 +144,7 @@ export function NavBar() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 top-16 z-30 bg-[var(--bg)]/60 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 top-16 z-30 bg-[color-mix(in_srgb,var(--bg)_60%,transparent)] backdrop-blur-sm lg:hidden"
             />
             <motion.div
               initial={{ opacity: 0, y: -8 }}

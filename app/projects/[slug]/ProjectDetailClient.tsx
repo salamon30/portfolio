@@ -1,5 +1,6 @@
 "use client";
 
+import { COLD_START } from "@/lib/site";
 import CoverImage from "@/components/CoverImage";
 import { ink } from "@/lib/ink";
 import Link from "next/link";
@@ -149,7 +150,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                     href={project.links.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
                   >
                     <GitHubIcon />
                     {t.projects.linkGithub}
@@ -160,7 +161,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                     href={project.links.demo}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
                   >
                     <ExternalIcon />
                     {t.projects.linkDemo}
@@ -174,7 +175,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                     href={project.links.paper}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
                   >
                     <PaperIcon />
                     {t.projects.linkPaper}
@@ -185,7 +186,7 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
                     href={project.links.api}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                    className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
                   >
                     <ApiIcon />
                     {t.projects.linkApi}
@@ -250,9 +251,3 @@ function ApiIcon() {
   );
 }
 
-/** Free Render services sleep when idle: the first visit wakes them. */
-const COLD_START: Record<string, string> = {
-  en: "The live demo runs on a free server that sleeps when idle: the first visit can take about 40 seconds to wake it.",
-  tr: "Canlı demo, boştayken uykuya geçen ücretsiz bir sunucuda çalışıyor: ilk açılışta uyanması 40 saniye kadar sürebilir.",
-  de: "Die Live-Demo läuft auf einem kostenlosen Server, der im Leerlauf schläft: Der erste Aufruf kann etwa 40 Sekunden dauern.",
-};

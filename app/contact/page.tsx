@@ -201,7 +201,7 @@ function SocialRow({
         href={socialHref(kind)}
         target={kind === "email" ? undefined : "_blank"}
         rel={kind === "email" ? undefined : "noreferrer"}
-        className="group flex items-center gap-4 rounded-xl border border-default bg-[var(--bg)] px-4 py-3.5 transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+        className="group flex items-center gap-4 rounded-xl border border-default bg-[var(--bg)] px-4 py-3.5 transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-default text-[var(--fg-muted)] transition-colors group-hover:text-[var(--fg)]">
           <SocialIcon kind={kind} />
@@ -214,7 +214,7 @@ function SocialRow({
           {kind === "email" && (
             <button
               onClick={handleCopy}
-              className="relative z-10 rounded-md border border-default p-1.5 text-[var(--fg-muted)] opacity-0 transition-all hover:border-[var(--fg)]/30 hover:text-[var(--fg)] group-hover:opacity-100"
+              className="relative z-10 rounded-md border border-default p-1.5 text-[var(--fg-muted)] opacity-0 transition-all hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:text-[var(--fg)] group-hover:opacity-100"
               aria-label="Copy email address"
             >
               {copied ? <CheckIcon /> : <CopyIcon />}
@@ -442,7 +442,7 @@ function Field({
   maxLength?: number;
 }) {
   const shared =
-    "w-full rounded-lg border border-default bg-subtle px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-faint transition-colors focus:border-[var(--fg)]/40 focus:bg-[var(--bg)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20";
+    "w-full rounded-lg border border-default bg-subtle px-3.5 py-2.5 text-sm text-[var(--fg)] placeholder:text-faint transition-colors focus:border-[color-mix(in_srgb,var(--fg)_40%,transparent)] focus:bg-[var(--bg)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_20%,transparent)]";
 
   return (
     <div className="flex flex-col gap-2">

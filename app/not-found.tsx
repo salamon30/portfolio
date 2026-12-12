@@ -105,7 +105,7 @@ function QuickLink({
       target={external ? "_blank" : undefined}
       rel={external ? "noreferrer" : undefined}
       prefetch={external ? false : undefined}
-      className="group flex items-center justify-between rounded-xl border border-default bg-[var(--bg)] px-4 py-3 text-sm text-[var(--fg-muted)] transition-colors hover:border-[var(--fg)]/30 hover:text-[var(--fg)]"
+      className="group flex items-center justify-between rounded-xl border border-default bg-[var(--bg)] px-4 py-3 text-sm text-[var(--fg-muted)] transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:text-[var(--fg)]"
     >
       {label}
       <span className="opacity-0 transition-opacity group-hover:opacity-100">

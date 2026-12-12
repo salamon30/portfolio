@@ -39,21 +39,21 @@ const COPY: Record<Locale, {
   move: string; types: Record<string, string>; jump: string;
 }> = {
   en: {
-    schools: "Where I studied", companies: "Where I worked",
+    schools: "Education & programmes", companies: "Where I worked",
     stats: [["2", "countries"], ["2", "universities"], ["3", "companies"], ["1", "national title"]],
     chapters: { now: ["Bavaria", "2025 — today"], ist: ["Istanbul", "2020 — 2025"], start: ["Where it started", "2014"] },
     move: "Moved to Germany for the master's", types: { education: "Education", work: "Work", achievement: "Recognition" },
     jump: "Show in the timeline",
   },
   tr: {
-    schools: "Okuduğum yerler", companies: "Çalıştığım yerler",
+    schools: "Eğitim & programlar", companies: "Çalıştığım yerler",
     stats: [["2", "ülke"], ["2", "üniversite"], ["3", "şirket"], ["1", "ulusal şampiyonluk"]],
     chapters: { now: ["Bavyera", "2025 — bugün"], ist: ["İstanbul", "2020 — 2025"], start: ["Her şeyin başladığı yer", "2014"] },
     move: "Yüksek lisans için Almanya'ya taşındım", types: { education: "Eğitim", work: "İş", achievement: "Başarı" },
     jump: "Zaman çizelgesinde göster",
   },
   de: {
-    schools: "Wo ich studiert habe", companies: "Wo ich gearbeitet habe",
+    schools: "Studium & Programme", companies: "Wo ich gearbeitet habe",
     stats: [["2", "Länder"], ["2", "Hochschulen"], ["3", "Unternehmen"], ["1", "nationaler Titel"]],
     chapters: { now: ["Bayern", "2025 — heute"], ist: ["Istanbul", "2020 — 2025"], start: ["Wo alles begann", "2014"] },
     move: "Für den Master nach Deutschland gezogen", types: { education: "Ausbildung", work: "Arbeit", achievement: "Auszeichnung" },
@@ -73,10 +73,10 @@ const WALL: { group: "schools" | "companies"; id: string; logo: Logo | "astay" }
   { group: "schools", id: "khas-cs", logo: { src: "", alt: "Kadir Has University", h: 34 } },
   { group: "companies", id: "vodafone", logo: { src: "/logos/vodafone.svg", alt: "Vodafone", h: 26 } },
   { group: "companies", id: "kpmg", logo: { src: "/logos/kpmg.svg", alt: "KPMG", h: 26 } },
-  { group: "companies", id: "mckinsey", logo: { src: "/logos/mckinsey.svg", alt: "McKinsey & Company", h: 30 } },
+  { group: "schools", id: "mckinsey", logo: { src: "/logos/mckinsey.svg", alt: "McKinsey & Company", h: 30 } },
   { group: "companies", id: "astay", logo: "astay" },
-  { group: "companies", id: "tennis-coach", logo: { src: "/logos/ur.svg", alt: "Universität Regensburg", h: 56 } },
-  { group: "companies", id: "tennis-coach", logo: { src: "/logos/fau.svg", alt: "FAU Erlangen-Nürnberg", h: 22 } },
+  { group: "companies", id: "tennis-coach", logo: { src: "/logos/ur.svg", alt: "Universität Regensburg", h: 40 } },
+  { group: "companies", id: "tennis-coach", logo: { src: "/logos/fau.svg", alt: "FAU Erlangen-Nürnberg", h: 26 } },
 ];
 
 export function JourneyBackground() {
@@ -179,7 +179,7 @@ export default function JourneyStory() {
         {(["schools", "companies"] as const).map((g) => (
           <div key={g}>
             <p className="mb-3 text-xs uppercase tracking-[0.16em] text-faint">{copy[g]}</p>
-            <div className={`grid gap-3 ${g === "schools" ? "grid-cols-2 md:grid-cols-1" : "grid-cols-2 sm:grid-cols-3"}`}>
+            <div className={`grid gap-3 ${g === "schools" ? "grid-cols-2 md:grid-cols-1 [&>*:last-child:nth-child(odd)]:col-span-2 md:[&>*:last-child:nth-child(odd)]:col-span-1" : "grid-cols-2 sm:grid-cols-3"}`}>
               {WALL.filter((w) => w.group === g).map((w, i) => {
                 const item = byId(w.id);
                 const alt = w.logo === "astay" ? "Astay Holding" : w.logo.alt;
@@ -260,7 +260,7 @@ function Entry({ it, index, typeLabel, locale }: { it: Item; index: number; type
         <div className={`flex min-h-16 w-full shrink-0 items-center justify-center rounded-lg border border-black/5 bg-white px-3 py-2 sm:w-36 dark:border-white/10 ${
           logos.length > 1 ? "flex-row gap-4 sm:flex-col sm:gap-1.5" : "gap-3"}`}>
           {logos.length
-            ? logos.map((l) => <LogoImg key={l.src} logo={{ ...l, h: logos.length > 1 ? (l.src.includes("ur.svg") ? 40 : 15) : Math.min(l.h ?? 26, 30) }} />)
+            ? logos.map((l) => <LogoImg key={l.src} logo={{ ...l, h: logos.length > 1 ? (l.src.includes("ur.svg") ? 32 : 18) : Math.min(l.h ?? 26, 30) }} />)
             : <Badge kind={it.id === "tennis" ? "tennis" : "astay"} />}
         </div>
         <div className="min-w-0 flex-1">

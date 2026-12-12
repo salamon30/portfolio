@@ -366,16 +366,12 @@ export function createEngineScene(
   // leader lengths per lane; phones get shorter ones so tags stay clear of the stage's header
   const LANE_WIDE = [0, 16, 64, 108];
   const LANE_NARROW = [0, 10, 36, 60];
-  let laneNarrow: boolean | null = null;
-  const setLanes = (narrow: boolean) => {
-    if (laneNarrow === narrow) return;
-    laneNarrow = narrow;
-    for (const l of modLabels) {
-      const len = (narrow ? LANE_NARROW : LANE_WIDE)[l.m.lane];
-      l.line.style.height = `${len}px`;
-      if (l.m.side < 0) { l.line.style.top = `${-len - 3}px`; l.tag.style.bottom = `${len + 3}px`; }
-      else { l.line.style.top = "3px"; l.tag.style.top = `${len + 3}px`; }
-    }
+  // set one label's leader length (the line from the part to its tag)
+  const setLeader = (l: { line: HTMLElement; tag: HTMLElement }, len: number, side: number) => {
+    l.line.style.height = `${len}px`;
+    l.line.style.background = `linear-gradient(${side < 0 ? "0deg" : "180deg"},#7cc4ff,transparent)`;
+    if (side < 0) { l.line.style.top = `${-len - 3}px`; l.tag.style.top = ""; l.tag.style.bottom = `${len + 3}px`; }
+    else { l.line.style.top = "3px"; l.tag.style.bottom = ""; l.tag.style.top = `${len + 3}px`; }
   };
   const modLabels = MODULES.map((m) => {
     const len = LANE_WIDE[m.lane];
@@ -427,7 +423,7 @@ export function createEngineScene(
   const sph = new THREE.Spherical();
   const offset = new THREE.Vector3();
   const base = new THREE.Spherical().setFromVector3(baseCam.clone().sub(target));
-  const PRESET: Record<ViewPreset, number> = { front: -1.2, side: base.theta, back: 1.25 };
+  const PRESET: Record<ViewPreset, number> = { front: -0.8, side: base.theta, back: 1.0 };
   const SWAY = 0.6; // radians either side of the chosen view
   let fit = 1;
   let interacting = false;
@@ -440,7 +436,7 @@ export function createEngineScene(
   let explodeNow = 0;
   let spinGoal = 1;
   let spinNow = 1;
-  const goalRadius = () => base.radius * fit * (1 + 0.42 * explodeNow);
+  const goalRadius = () => base.radius * fit * (1 + 0.62 * explodeNow);
   camera.position.copy(target).add(offset.setFromSpherical(base));
   const ease = (dt: number, rate: number) => 1 - Math.exp(-dt * rate);
   const angle = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
@@ -474,8 +470,11 @@ export function createEngineScene(
       if (swayOn) {
         swayPhase += dt * 0.2;
         const k = ease(dt, 2.2);
-        sph.theta += angle(swayBase + SWAY * Math.sin(swayPhase), sph.theta) * k;
-        sph.phi += (swayPhi - sph.phi) * k;
+        // the swing builds up slowly, so a chosen view holds for a few seconds; smaller when exploded
+        const amp = SWAY * (1 - 0.6 * explodeNow) * Math.min(1, Math.max(0, swayPhase - 1.2) / 2);
+        sph.theta += angle(swayBase + amp * Math.sin(swayPhase - 1.2), sph.theta) * k;
+        // exploded: look from a little higher so the labels above and below the parts fit
+        sph.phi += (swayPhi - 0.2 * explodeNow - sph.phi) * k;
       }
     }
     camera.position.copy(target).add(offset.setFromSpherical(sph));
@@ -547,7 +546,7 @@ export function createEngineScene(
     }
     const showMods = explodeNow > 0.6;
     const narrow = width < 560;
-    setLanes(narrow);
+    const box = overlay.getBoundingClientRect();
     for (const l of modLabels) {
       v.set(l.pos.x + l.m.dx * explodeNow, l.pos.y, 0).applyMatrix4(engine.matrixWorld).project(camera);
       const x = (v.x * 0.5 + 0.5) * width;
@@ -557,10 +556,29 @@ export function createEngineScene(
       l.tag.style.transform = `translateX(${shift}%)`;
       l.full.style.display = narrow || !l.full.textContent ? "none" : "block";
       if (!showMods || v.z >= 1) { l.el.style.opacity = "0"; continue; }
-      const r = l.tag.getBoundingClientRect();
-      const hit = taken.some((t) => r.left < t.right + 2 && r.right > t.left - 2 && r.top < t.bottom + 2 && r.bottom > t.top - 2);
-      l.el.style.opacity = hit ? "0" : "1";
-      if (!hit) taken.push(r);
+      // try the lane's leader first, then longer ones, until the tag is clear of the others and
+      // inside the stage (above the legend); only if nothing fits is the label hidden
+      const w = l.tag.offsetWidth;
+      const h = l.tag.offsetHeight;
+      // slide the tag sideways to stay inside the stage and clear of the button rail
+      const left = Math.max(box.left + 4, Math.min(box.left + x + (shift / 100) * w, box.right - 52 - w));
+      l.tag.style.transform = `translateX(${(left - box.left - x).toFixed(1)}px)`;
+      const base = (narrow ? LANE_NARROW : LANE_WIDE)[l.m.lane];
+      let placed: DOMRect | null = null;
+      // preferred side first; the other side of the part if nothing fits there
+      for (let k = 0; k < 12 && !placed; k++) {
+        const side = k < 6 ? l.m.side : -l.m.side;
+        const len = base + (k % 6) * (narrow ? 16 : 24);
+        const top = side < 0 ? box.top + y - len - 3 - h : box.top + y + len + 3;
+        const r = new DOMRect(left, top, w, h);
+        if (r.top < box.top + 4 || r.bottom > box.bottom - 30) continue;
+        if (r.top < box.top + 70 && r.left < box.left + (narrow ? 200 : 240)) continue; // the cycle readout
+        if (taken.some((t) => r.left < t.right + 3 && r.right > t.left - 3 && r.top < t.bottom + 3 && r.bottom > t.top - 3)) continue;
+        setLeader(l, len, side);
+        placed = r;
+      }
+      l.el.style.opacity = placed ? "1" : "0";
+      if (placed) taken.push(placed);
     }
   };
 
@@ -623,6 +641,14 @@ export function createEngineScene(
     },
     setExploded(on) {
       explodeGoal = on ? 1 : 0;
+      if (opts.motion && !interacting) {
+        // ease into the exploded framing from wherever the user left the camera
+        sph.setFromVector3(offset.copy(camera.position).sub(target));
+        swayBase = sph.theta;
+        swayPhi = base.phi;
+        swayPhase = 0;
+        swayOn = true;
+      }
       if (!opts.motion) { explodeNow = explodeGoal; applyExplode(); requestRender(); }
     },
     view(preset) {

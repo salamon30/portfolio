@@ -103,6 +103,15 @@ export default function TravelGlobe({ selected, onSelect, label }: {
       };
     }
 
+    // Resizing the canvas changes the observed box's height; doing it in the next frame (and only
+    // when the width really changed) avoids the "ResizeObserver loop" warning.
+    let resizeFrame = 0;
+    const onResize = () => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(() => {
+        if (Math.min(box.clientWidth, 620) !== size) resize();
+      });
+    };
     const resize = () => {
       size = Math.min(box.clientWidth, 620);
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -437,7 +446,7 @@ export default function TravelGlobe({ selected, onSelect, label }: {
     el.addEventListener("wheel", wheel, { passive: false });
     el.addEventListener("dblclick", dbl);
 
-    const ro = new ResizeObserver(resize);
+    const ro = new ResizeObserver(onResize);
     ro.observe(box);
     const io = new IntersectionObserver(([en]) => {
       visible = en.isIntersecting;
@@ -461,6 +470,7 @@ export default function TravelGlobe({ selected, onSelect, label }: {
     return () => {
       if (raf) cancelAnimationFrame(raf);
       ro.disconnect();
+      cancelAnimationFrame(resizeFrame);
       io.disconnect();
       mo.disconnect();
       el.removeEventListener("pointerdown", down);
@@ -490,7 +500,14 @@ export default function TravelGlobe({ selected, onSelect, label }: {
           <div className="aspect-square w-[78%] max-w-[460px] animate-pulse rounded-full border border-default" style={{ background: "radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%)" }} />
         </div>
       )}
-      <canvas ref={canvas} role="img" aria-label={label} title={zc.tip} className="select-none" style={{ cursor: "grab", touchAction: "pan-y" }} />
+      <canvas
+        ref={canvas}
+        role="img"
+        aria-label={label}
+        title={zc.tip}
+        className={`select-none rounded-full transition-shadow duration-300 ${zoomLevel > 1.05 ? "shadow-[0_0_0_1px_var(--border),0_18px_50px_-20px_rgba(15,23,42,.35)]" : ""}`}
+        style={{ cursor: "grab", touchAction: "pan-y" }}
+      />
       <div className="absolute right-2 top-2 flex flex-col gap-1.5">
         <ZoomButton label={zc.zin} onClick={() => api.current?.zoomBy(1.6)} disabled={zoomLevel >= ZOOM_MAX}>
           <path d="M12 5v14M5 12h14" />
@@ -518,7 +535,7 @@ function ZoomButton({ label, onClick, disabled, children }: {
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="flex h-9 w-9 items-center justify-center rounded-full border border-default bg-[var(--bg)]/85 text-[var(--fg)] shadow-sm backdrop-blur transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-35 disabled:hover:border-default disabled:hover:text-[var(--fg)]"
+      className="flex h-9 w-9 items-center justify-center rounded-full border border-default bg-[color-mix(in_srgb,var(--bg)_85%,transparent)] text-[var(--fg)] shadow-sm backdrop-blur transition hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-35 disabled:hover:border-default disabled:hover:text-[var(--fg)]"
     >
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
         {children}

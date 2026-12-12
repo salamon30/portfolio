@@ -4,6 +4,10 @@
  *
  * Axis: the engine runs along +x (intake at -x). The nacelle and core casing are cut open on the
  * side that faces the camera, so the fan, compressor, combustor and turbine stages are visible.
+ *
+ * Interaction: drag to orbit; while idle the camera sways slowly around the view. An exploded view
+ * slides the modules apart along the axis and fades the casings; preset views, rotor pause/speed
+ * and a reset are driven from the page through the returned API.
  */
 
 import * as THREE from "three";
@@ -32,8 +36,29 @@ export type TwinState = {
   critical: boolean;
 };
 
+export type ModuleId = "fan" | "lpc" | "hpc" | "comb" | "hpt" | "lpt" | "nozzle";
+export type ModuleNames = Record<ModuleId, { short: string; full: string }>;
+export type ViewPreset = "front" | "side" | "back";
+
+/** Exploded-view layout: axial centre x, label radius r, slide dx, label above (-1) or below (1). */
+const MODULES: { id: ModuleId; x: number; r: number; dx: number; side: 1 | -1; lane: 1 | 2 | 3 }[] = [
+  { id: "fan", x: -2.45, r: 1.22, dx: -1.5, side: -1, lane: 1 },
+  { id: "lpc", x: -1.92, r: 0.6, dx: -0.95, side: 1, lane: 1 },
+  { id: "hpc", x: -0.95, r: 0.56, dx: -0.4, side: -1, lane: 3 },
+  { id: "comb", x: -0.04, r: 0.5, dx: 0.2, side: 1, lane: 2 },
+  { id: "hpt", x: 0.41, r: 0.5, dx: 0.75, side: -1, lane: 1 },
+  { id: "lpt", x: 1.08, r: 0.68, dx: 1.35, side: 1, lane: 3 },
+  { id: "nozzle", x: 2.1, r: 0.3, dx: 2.0, side: -1, lane: 2 },
+];
+
 export type EngineScene = {
   update(s: TwinState): void;
+  /** Rotor speed multiplier; 0 pauses (the spools coast down). */
+  setSpin(mult: number): void;
+  setExploded(on: boolean): void;
+  view(preset: ViewPreset): void;
+  reset(): void;
+  setModuleNames(names: ModuleNames): void;
   setActive(on: boolean): void;
   dispose(): void;
 };
@@ -119,7 +144,7 @@ function anchorPosition(a: Anchor): THREE.Vector3 {
 
 export function createEngineScene(
   host: HTMLElement,
-  opts: { motion: boolean; describe: (id: string) => string },
+  opts: { motion: boolean; describe: (id: string) => string; onInteract?: () => void },
 ): EngineScene {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -181,49 +206,71 @@ export function createEngineScene(
   engine.add(low, high);
   scene.add(engine);
 
+  // Each module is one group per parent (spinning spool or static frame); the exploded view slides
+  // them along x, which a spool's rotation about x leaves untouched.
+  const parts: { id: ModuleId; g: THREE.Group }[] = [];
+  const mod = (parent: THREE.Object3D, id: ModuleId) => {
+    const g = new THREE.Group();
+    parent.add(g);
+    parts.push({ id, g });
+    return g;
+  };
+  const fanRot = mod(low, "fan");
+  const fanStatic = mod(engine, "fan");
+  const lpcRot = mod(low, "lpc");
+  const hpcRot = mod(high, "hpc");
+  const hpcStatic = mod(engine, "hpc");
+  const combStatic = mod(engine, "comb");
+  const hptRot = mod(high, "hpt");
+  const lptRot = mod(low, "lpt");
+  const nozzleStatic = mod(engine, "nozzle");
+  const DX = Object.fromEntries(MODULES.map((m) => [m.id, m.dx])) as Record<ModuleId, number>;
+
   // ---------- static structure ----------
   // Nacelle: intake lip -> bypass duct -> exit, back over the outer cowl
-  engine.add(lathe([
+  const shells: THREE.Mesh[] = [];
+  const shell = (m: THREE.Mesh) => { shells.push(m); engine.add(m); };
+  shell(lathe([
     [-2.95, 1.25], [-2.75, 1.2], [-1.3, 1.2], [-0.42, 1.15], [-0.28, 1.19],
     [-0.9, 1.37], [-2.0, 1.42], [-2.78, 1.39], [-2.97, 1.31], [-2.95, 1.25],
   ], cowl));
   // Core casing: splitter -> booster -> HPC (converging) -> combustor -> turbines -> nozzle
-  engine.add(lathe([
+  shell(lathe([
     [-2.24, 0.6], [-2.0, 0.6], [-1.62, 0.6], [-1.5, 0.57], [-1.0, 0.5], [-0.46, 0.43], [-0.34, 0.5],
     [0.22, 0.52], [0.58, 0.52], [0.66, 0.56], [1.5, 0.71], [1.78, 0.71], [2.3, 0.56],
   ], casing));
   // Inner flow-path wall of the bypass duct (core cowl), shorter, painted like the nacelle
-  engine.add(lathe([[-2.24, 0.61], [-1.6, 0.66], [-0.6, 0.62], [-0.3, 0.6]], cowl));
+  shell(lathe([[-2.24, 0.61], [-1.6, 0.66], [-0.6, 0.62], [-0.3, 0.6]], cowl));
   // Tail plug
-  engine.add(lathe([[1.6, 0.33], [1.95, 0.3], [2.25, 0.19], [2.58, 0.0]], dark, false, 48));
+  nozzleStatic.add(lathe([[1.6, 0.33], [1.95, 0.3], [2.25, 0.19], [2.58, 0.0]], dark, false, 48));
   // Fan outlet guide vanes (bypass) and HPC stators
-  engine.add(bladeRing(bladeGeometry(0.66, 1.19, 0.16, 0.2, 0.012, 1.4, 1.35, 3), 40, stator, -1.72));
+  fanStatic.add(bladeRing(bladeGeometry(0.66, 1.19, 0.16, 0.2, 0.012, 1.4, 1.35, 3), 40, stator, -1.72));
   // Combustor: an annular liner with the flame inside
   const combustor = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.075, 20, 96), flame);
   combustor.rotation.y = Math.PI / 2;
   combustor.position.x = -0.04;
-  engine.add(combustor);
+  combStatic.add(combustor);
   const liner = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.095, 20, 96, PHI_LEN), dark);
   liner.rotation.set(0, Math.PI / 2, 0);
   liner.rotateZ(PHI_START + Math.PI); // torus angle θ maps to lathe angle φ = θ - π after the y turn
   liner.position.x = -0.04;
-  engine.add(liner);
+  combStatic.add(liner);
   const flameLight = new THREE.PointLight(0xff7a2a, 2.2, 2.2, 2);
   flameLight.position.set(-0.04, 0, 0);
-  engine.add(flameLight);
+  combStatic.add(flameLight);
 
   // ---------- low-pressure spool ----------
-  low.add(lathe([[-3.02, 0], [-2.88, 0.12], [-2.68, 0.24], [-2.48, 0.31], [-2.3, 0.33]], spinnerMat, false, 64));
-  low.add(bladeRing(bladeGeometry(0.31, 1.165, 0.3, 0.46, 0.028, 1.15, 0.52, 10), 22, titanium, -2.42));
-  low.add(disk(0.33, 0.22, -2.4, steel));
+  fanRot.add(lathe([[-3.02, 0], [-2.88, 0.12], [-2.68, 0.24], [-2.48, 0.31], [-2.3, 0.33]], spinnerMat, false, 64));
+  fanRot.add(bladeRing(bladeGeometry(0.31, 1.165, 0.3, 0.46, 0.028, 1.15, 0.52, 10), 22, titanium, -2.42));
+  fanRot.add(disk(0.33, 0.22, -2.4, steel));
   [-2.06, -1.92, -1.78].forEach((x, i) => {
-    low.add(bladeRing(bladeGeometry(0.36, 0.565, 0.09, 0.1, 0.012, 0.95, 0.72, 3), 34, steel, x, i * 0.05));
-    low.add(disk(0.36, 0.07, x, dark));
+    lpcRot.add(bladeRing(bladeGeometry(0.36, 0.565, 0.09, 0.1, 0.012, 0.95, 0.72, 3), 34, steel, x, i * 0.05));
+    lpcRot.add(disk(0.36, 0.07, x, dark));
   });
   [0.72, 0.9, 1.08, 1.26, 1.44].forEach((x, i) => {
     const tip = 0.53 + i * 0.035;
-    low.add(bladeRing(bladeGeometry(0.33, tip, 0.1, 0.11, 0.014, 0.75, 0.55, 3), 52, turbine, x, i * 0.04));
-    low.add(disk(0.33, 0.08, x, dark));
+    lptRot.add(bladeRing(bladeGeometry(0.33, tip, 0.1, 0.11, 0.014, 0.75, 0.55, 3), 52, turbine, x, i * 0.04));
+    lptRot.add(disk(0.33, 0.08, x, dark));
   });
   const shaft = new THREE.CylinderGeometry(0.05, 0.05, 3.9, 20);
   shaft.rotateZ(Math.PI / 2);
@@ -236,13 +283,13 @@ export function createEngineScene(
     const x = -1.44 + i * 0.122;
     const tip = 0.545 - i * 0.017;
     const hub = 0.3 + i * 0.005;
-    high.add(bladeRing(bladeGeometry(hub, tip, 0.068, 0.072, 0.01, 0.82, 0.64, 3), 42, steel, x, i * 0.03));
-    high.add(disk(hub, 0.05, x, dark));
-    engine.add(bladeRing(bladeGeometry(hub + 0.02, tip + 0.01, 0.05, 0.05, 0.008, 2.3, 2.2, 2), 48, stator, x + 0.06));
+    hpcRot.add(bladeRing(bladeGeometry(hub, tip, 0.068, 0.072, 0.01, 0.82, 0.64, 3), 42, steel, x, i * 0.03));
+    hpcRot.add(disk(hub, 0.05, x, dark));
+    hpcStatic.add(bladeRing(bladeGeometry(hub + 0.02, tip + 0.01, 0.05, 0.05, 0.008, 2.3, 2.2, 2), 48, stator, x + 0.06));
   }
   [0.34, 0.48].forEach((x, i) => {
-    high.add(bladeRing(bladeGeometry(0.3, 0.49, 0.085, 0.09, 0.016, 0.7, 0.6, 3), 46, turbine, x, i * 0.05));
-    high.add(disk(0.3, 0.08, x, dark));
+    hptRot.add(bladeRing(bladeGeometry(0.3, 0.49, 0.085, 0.09, 0.016, 0.7, 0.6, 3), 46, turbine, x, i * 0.05));
+    hptRot.add(disk(0.3, 0.08, x, dark));
   });
   const hpShaft = new THREE.CylinderGeometry(0.09, 0.09, 2.0, 24);
   hpShaft.rotateZ(Math.PI / 2);
@@ -315,6 +362,47 @@ export function createEngineScene(
     };
   });
 
+  // ---------- module labels (exploded view) ----------
+  // leader lengths per lane; phones get shorter ones so tags stay clear of the stage's header
+  const LANE_WIDE = [0, 16, 64, 108];
+  const LANE_NARROW = [0, 10, 36, 60];
+  let laneNarrow: boolean | null = null;
+  const setLanes = (narrow: boolean) => {
+    if (laneNarrow === narrow) return;
+    laneNarrow = narrow;
+    for (const l of modLabels) {
+      const len = (narrow ? LANE_NARROW : LANE_WIDE)[l.m.lane];
+      l.line.style.height = `${len}px`;
+      if (l.m.side < 0) { l.line.style.top = `${-len - 3}px`; l.tag.style.bottom = `${len + 3}px`; }
+      else { l.line.style.top = "3px"; l.tag.style.top = `${len + 3}px`; }
+    }
+  };
+  const modLabels = MODULES.map((m) => {
+    const len = LANE_WIDE[m.lane];
+    const el = document.createElement("div");
+    el.style.cssText = "position:absolute;left:0;top:0;will-change:transform;opacity:0;transition:opacity .25s";
+    el.innerHTML =
+      `<span style="position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:9999px;background:#7cc4ff;` +
+      `box-shadow:0 0 0 2px rgba(5,8,14,.85)"></span>` +
+      `<span style="position:absolute;left:-0.5px;width:1px;height:${len}px;${m.side < 0 ? `top:${-len - 3}px` : "top:3px"};` +
+      `background:linear-gradient(${m.side < 0 ? "0deg" : "180deg"},#7cc4ff,transparent)"></span>` +
+      `<span data-tag style="position:absolute;left:0;${m.side < 0 ? "bottom:" + (len + 3) + "px" : "top:" + (len + 3) + "px"};` +
+      `transform:translateX(-50%);white-space:nowrap;text-align:center;padding:5px 8px;border-radius:8px;` +
+      `background:rgba(8,14,26,.82);backdrop-filter:blur(6px);border:1px solid rgba(124,196,255,.45);color:#e6f2ff">` +
+      `<b data-short style="display:block;font:600 11.5px/1.15 ui-sans-serif,system-ui,sans-serif"></b>` +
+      `<span data-full style="display:block;margin-top:2px;font:400 10px/1.15 ui-sans-serif,system-ui,sans-serif;color:#9fb3c8"></span></span>`;
+    overlay.appendChild(el);
+    return {
+      m,
+      el,
+      line: el.children[1] as HTMLElement,
+      tag: el.querySelector("[data-tag]") as HTMLElement,
+      short: el.querySelector("[data-short]") as HTMLElement,
+      full: el.querySelector("[data-full]") as HTMLElement,
+      pos: new THREE.Vector3(m.x, -m.side * m.r, 0),
+    };
+  });
+
   // ---------- controls ----------
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target);
@@ -325,6 +413,74 @@ export function createEngineScene(
   controls.rotateSpeed = 0.6;
   controls.minPolarAngle = 0.45;
   controls.maxPolarAngle = 1.62;
+  controls.addEventListener("start", () => {
+    interacting = true;
+    swayOn = false;
+    opts.onInteract?.();
+  });
+  controls.addEventListener("end", () => {
+    interacting = false;
+    idleSince = clock.elapsedTime;
+  });
+
+  // ---------- camera steering (presets, idle sway, exploded framing) ----------
+  const sph = new THREE.Spherical();
+  const offset = new THREE.Vector3();
+  const base = new THREE.Spherical().setFromVector3(baseCam.clone().sub(target));
+  const PRESET: Record<ViewPreset, number> = { front: -1.2, side: base.theta, back: 1.25 };
+  const SWAY = 0.6; // radians either side of the chosen view
+  let fit = 1;
+  let interacting = false;
+  let idleSince = 0;
+  let swayOn = opts.motion;
+  let swayBase = base.theta;
+  let swayPhi = base.phi;
+  let swayPhase = 0;
+  let explodeGoal = 0;
+  let explodeNow = 0;
+  let spinGoal = 1;
+  let spinNow = 1;
+  const goalRadius = () => base.radius * fit * (1 + 0.42 * explodeNow);
+  camera.position.copy(target).add(offset.setFromSpherical(base));
+  const ease = (dt: number, rate: number) => 1 - Math.exp(-dt * rate);
+  const angle = (a: number, b: number) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+
+  const applyExplode = () => {
+    for (const p of parts) p.g.position.x = DX[p.id] * explodeNow;
+    // the exploded engine is centred further aft; move the orbit point with it
+    target.x = -0.25 + 0.35 * explodeNow;
+    controls.target.copy(target);
+    const fade = explodeNow;
+    for (const m of shells) {
+      const mat = m.material as THREE.MeshStandardMaterial;
+      const transparent = fade > 0.001;
+      if (mat.transparent !== transparent) { mat.transparent = transparent; mat.needsUpdate = true; }
+      mat.opacity = 1 - 0.9 * fade;
+      mat.depthWrite = fade < 0.5;
+      m.castShadow = fade < 0.5;
+    }
+  };
+
+  const steer = (dt: number) => {
+    sph.setFromVector3(offset.copy(camera.position).sub(target));
+    sph.radius += (goalRadius() - sph.radius) * ease(dt, 5);
+    if (!interacting) {
+      if (!swayOn && opts.motion && clock.elapsedTime - idleSince > 6) {
+        swayOn = true;
+        swayBase = sph.theta;
+        swayPhi = sph.phi;
+        swayPhase = 0;
+      }
+      if (swayOn) {
+        swayPhase += dt * 0.2;
+        const k = ease(dt, 2.2);
+        sph.theta += angle(swayBase + SWAY * Math.sin(swayPhase), sph.theta) * k;
+        sph.phi += (swayPhi - sph.phi) * k;
+      }
+    }
+    camera.position.copy(target).add(offset.setFromSpherical(sph));
+    camera.lookAt(target);
+  };
 
   let width = 1;
   let height = 1;
@@ -336,8 +492,10 @@ export function createEngineScene(
     renderer.domElement.style.height = `${height}px`;
     camera.aspect = width / height;
     // keep the whole engine in frame on narrow screens
-    const fit = Math.max(1, 1.85 / camera.aspect);
-    camera.position.copy(target).add(baseCam.clone().sub(target).multiplyScalar(fit));
+    fit = Math.max(1, 1.85 / camera.aspect);
+    sph.setFromVector3(offset.copy(camera.position).sub(target));
+    sph.radius = goalRadius();
+    camera.position.copy(target).add(offset.setFromSpherical(sph));
     camera.updateProjectionMatrix();
     controls.update();
     requestRender();
@@ -373,7 +531,7 @@ export function createEngineScene(
       // keep the tag inside the stage near its edges
       const shift = x < 70 ? -8 : x > width - 70 ? -92 : -50;
       l.tag.style.transform = `translateX(${shift}%)`;
-      if (v.z < 1 && shown.has(l.anchor.id)) candidates.push(l);
+      if (v.z < 1 && shown.has(l.anchor.id) && explodeNow < 0.2) candidates.push(l);
       else l.el.style.opacity = "0";
     }
     // Where tags would overlap (late in life, or after the user turns the engine), the sensor
@@ -384,6 +542,23 @@ export function createEngineScene(
     for (const l of candidates) {
       const r = l.tag.getBoundingClientRect();
       const hit = taken.some((t) => r.left < t.right + pad && r.right > t.left - pad && r.top < t.bottom + pad && r.bottom > t.top - pad);
+      l.el.style.opacity = hit ? "0" : "1";
+      if (!hit) taken.push(r);
+    }
+    const showMods = explodeNow > 0.6;
+    const narrow = width < 560;
+    setLanes(narrow);
+    for (const l of modLabels) {
+      v.set(l.pos.x + l.m.dx * explodeNow, l.pos.y, 0).applyMatrix4(engine.matrixWorld).project(camera);
+      const x = (v.x * 0.5 + 0.5) * width;
+      const y = (-v.y * 0.5 + 0.5) * height;
+      l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      const shift = x < 80 ? -10 : x > width - 80 ? -90 : -50;
+      l.tag.style.transform = `translateX(${shift}%)`;
+      l.full.style.display = narrow || !l.full.textContent ? "none" : "block";
+      if (!showMods || v.z >= 1) { l.el.style.opacity = "0"; continue; }
+      const r = l.tag.getBoundingClientRect();
+      const hit = taken.some((t) => r.left < t.right + 2 && r.right > t.left - 2 && r.top < t.bottom + 2 && r.bottom > t.top - 2);
       l.el.style.opacity = hit ? "0" : "1";
       if (!hit) taken.push(r);
     }
@@ -411,12 +586,18 @@ export function createEngineScene(
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
     if (opts.motion) {
-      low.rotation.x += dt * 4.2;
-      high.rotation.x += dt * 7.5;
+      spinNow += (spinGoal - spinNow) * ease(dt, 1.6);
+      low.rotation.x += dt * 4.2 * spinNow;
+      high.rotation.x += dt * 7.5 * spinNow;
+      if (Math.abs(explodeGoal - explodeNow) > 0.0005) {
+        explodeNow += (explodeGoal - explodeNow) * ease(dt, 3.2);
+        applyExplode();
+      }
       flame.emissiveIntensity = 1.5 + Math.sin(t * 23) * 0.12 + Math.sin(t * 37) * 0.08;
       engine.position.y = state.critical ? Math.sin(t * 55) * 0.0035 : 0;
     }
     controls.update();
+    steer(opts.motion ? dt : 1);
     renderer.render(scene, camera);
     placeLabels();
     if (active && opts.motion) raf = requestAnimationFrame(frame);
@@ -435,6 +616,41 @@ export function createEngineScene(
       state = s;
       applyState();
       if (!opts.motion || !active) requestRender();
+    },
+    setSpin(mult) {
+      spinGoal = mult;
+      if (!opts.motion) spinNow = mult;
+    },
+    setExploded(on) {
+      explodeGoal = on ? 1 : 0;
+      if (!opts.motion) { explodeNow = explodeGoal; applyExplode(); requestRender(); }
+    },
+    view(preset) {
+      const theta = PRESET[preset];
+      interacting = false;
+      swayBase = theta;
+      swayPhi = base.phi;
+      if (opts.motion) {
+        swayOn = true;
+        swayPhase = 0;
+      } else {
+        sph.set(goalRadius(), base.phi, theta);
+        camera.position.copy(target).add(offset.setFromSpherical(sph));
+        requestRender();
+      }
+    },
+    reset() {
+      this.setSpin(1);
+      this.setExploded(false);
+      this.view("side");
+    },
+    setModuleNames(names) {
+      for (const l of modLabels) {
+        const n = names[l.m.id];
+        l.short.textContent = n.short;
+        l.full.textContent = n.full === n.short ? "" : n.full;
+      }
+      requestRender();
     },
     setActive(on) {
       active = on;

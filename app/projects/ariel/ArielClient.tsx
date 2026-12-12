@@ -262,7 +262,7 @@ export default function ArielClient() {
                     href={github}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-xl border border-default px-3 py-1.5 text-sm transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                    className="rounded-xl border border-default px-3 py-1.5 text-sm transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
                   >
                     {name}
                   </a>
@@ -292,7 +292,7 @@ export default function ArielClient() {
                 href="https://github.com/BUAksakal/low-altitude-aerial-detection"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
               >
                 <GitHubIcon /> {t.projects.linkGithub}
               </a>
@@ -306,14 +306,14 @@ export default function ArielClient() {
               <a
                 href="/projects/ariel/report.pdf"
                 download
-                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
               >
                 <PaperIcon /> Research Paper (PDF)
               </a>
               <a
                 href="/projects/ariel/presentation.pptx"
                 download
-                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
               >
                 <SlidesIcon /> Presentation (PPTX)
               </a>

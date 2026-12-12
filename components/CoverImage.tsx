@@ -4,6 +4,13 @@ import { COVER_SIZES } from "@/lib/coverSizes";
 /** PNG/JPG go through Next's optimizer (AVIF/WebP, sized per screen); SVG and GIF are served as-is. */
 const isRaster = (src: string) => /\.(png|jpe?g|webp)$/i.test(src);
 
+/** Screenshots of white app UIs: dimmed a little in dark mode so they don't glare next to dark covers. */
+const LIGHT_COVERS = new Set([
+  "/projects/predictive-maintenance.png",
+  "/projects/medical-ai-paper-qa.png",
+  "/projects/sensor-anomaly-detection.png",
+]);
+
 type Props = {
   src: string;
   alt: string;
@@ -16,8 +23,9 @@ type Props = {
   priority?: boolean;
 };
 
-export default function CoverImage({ src, alt, className, sizes, fill, priority }: Props) {
+export default function CoverImage({ src, alt, className: cls, sizes, fill, priority }: Props) {
   const [width, height] = COVER_SIZES[src] ?? [1600, 900];
+  const className = LIGHT_COVERS.has(src) ? `${cls ?? ""} cover-dim` : cls;
   if (!isRaster(src)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element

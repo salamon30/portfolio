@@ -3,6 +3,7 @@
 import { ink } from "@/lib/ink";
 import Link from "next/link";
 import { useT } from "@/lib/i18n";
+import { COLD_START } from "@/lib/site";
 
 const EMERALD = "#10b981";
 
@@ -32,7 +33,7 @@ const DEPLOY_STEPS = [
 ];
 
 export default function HelmetDetectionClient() {
-  const { t } = useT();
+  const { t, locale } = useT();
 
   return (
     <div className="container-page py-20 md:py-28">
@@ -216,7 +217,7 @@ export default function HelmetDetectionClient() {
                 href="https://github.com/salamon30/helmet-detection"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
               >
                 <GitHubIcon /> {t.projects.linkGithub}
               </a>
@@ -224,7 +225,7 @@ export default function HelmetDetectionClient() {
                 href="https://helmet-streamlit.onrender.com"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
               >
                 <ExternalIcon /> {t.projects.linkDemo}
               </a>
@@ -232,10 +233,11 @@ export default function HelmetDetectionClient() {
                 href="https://helmet-detection-6kf7.onrender.com/docs"
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[var(--fg)]/30 hover:bg-subtle"
+                className="flex items-center gap-2 rounded-xl border border-default px-4 py-2.5 text-sm font-medium transition-colors hover:border-[color-mix(in_srgb,var(--fg)_30%,transparent)] hover:bg-subtle"
               >
                 <ApiIcon /> {t.projects.linkApi}
               </a>
+              <p className="mt-1 text-xs leading-relaxed text-faint">{COLD_START[locale] ?? COLD_START.en}</p>
             </div>
           </div>
 

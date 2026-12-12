@@ -244,32 +244,63 @@ function numbering(text: string, sources: Source[]): Map<number, number> {
   return map;
 }
 
-/** The sources the answer cites, renumbered; if it cites none, the top three it was given. */
-function cited(text: string, sources: Source[]): Source[] {
+/**
+ * The chips under an answer and the superscripts in its text, numbered to match. One cited
+ * passage can be the project list, which becomes one chip per project the answer names, so a
+ * single [n] in the text can stand for a run of chips: it is shown as a range ("2–5").
+ */
+function layout(text: string, sources: Source[]): { chips: Source[]; sup: Map<number, number[]> } {
   const map = numbering(text, sources);
-  if (!map.size) return sources.slice(0, 3).map((s, i) => ({ ...s, n: i + 1 }));
-  const out = new Map<number, Source>();
+  if (!map.size) return { chips: sources.slice(0, 3).map((s, i) => ({ ...s, n: i + 1 })), sup: new Map() };
+  const byDisplay = new Map<number, Source>();
   for (const s of sources) {
     const d = map.get(s.n);
-    if (d && !out.has(d)) out.set(d, { ...s, n: d });
+    if (d && !byDisplay.has(d)) byDisplay.set(d, s);
   }
-  // the project list stands in for the projects the answer names, each with its own page
   const lower = text.toLocaleLowerCase();
-  return [...out.values()].sort((a, b) => a.n - b.n).flatMap((s) => {
-    if (!s.links) return [s];
-    const named = s.links.filter((l) => l.keys.some((k) => k.length > 3 && lower.includes(k.toLocaleLowerCase())));
-    return named.length ? named.map((l) => ({ n: s.n, title: l.title, url: l.url })) : [s];
-  }).filter((s, i, all) => all.findIndex((o) => o.url === s.url && (s.url !== "/" || o.title === s.title)) === i);
+  const chips: Source[] = [];
+  const group = new Map<number, number[]>();
+  for (const d of [...byDisplay.keys()].sort((a, b) => a - b)) {
+    const s = byDisplay.get(d)!;
+    const named = s.links?.filter((l) => l.keys.some((k) => k.length > 3 && lower.includes(k.toLocaleLowerCase()))) ?? [];
+    const parts = named.length ? named.map((l) => ({ title: l.title, url: l.url })) : [{ title: s.title, url: s.url }];
+    const nums: number[] = [];
+    for (const part of parts) {
+      const same = chips.find((c) => c.url === part.url && (part.url !== "/" || c.title === part.title));
+      if (same) { nums.push(same.n); continue; }
+      const chip = { n: chips.length + 1, title: part.title, url: part.url };
+      chips.push(chip);
+      nums.push(chip.n);
+    }
+    group.set(d, [...new Set(nums)].sort((a, b) => a - b));
+  }
+  const sup = new Map<number, number[]>();
+  for (const [raw, d] of map) sup.set(raw, group.get(d) ?? []);
+  return { chips, sup };
+}
+
+const cited = (text: string, sources: Source[]) => layout(text, sources).chips;
+
+/** 2,3,4,5 -> "2–5"; 1,3 -> "1,3" */
+function ranges(nums: number[]): string {
+  const out: string[] = [];
+  for (let i = 0; i < nums.length; i++) {
+    let j = i;
+    while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++;
+    out.push(j - i >= 2 ? `${nums[i]}–${nums[j]}` : nums.slice(i, j + 1).join(","));
+    i = j;
+  }
+  return out.join(",");
 }
 
 function renderCitations(text: string, sources: Source[]) {
-  const map = numbering(text, sources);
+  const { sup } = layout(text, sources);
   return text.split(/(\s*\[\d+(?:\s*,\s*\d+)*\])/g).map((part, i) => {
     const m = part.match(/^\s*\[(\d+(?:\s*,\s*\d+)*)\]$/);
     if (!m) return part;
-    const nums = [...new Set(m[1].split(",").map((n) => map.get(Number(n.trim()))).filter((n): n is number => !!n))];
+    const nums = [...new Set(m[1].split(",").flatMap((n) => sup.get(Number(n.trim())) ?? []))].sort((a, b) => a - b);
     if (!nums.length) return null;
-    return <sup key={i} className="num ml-0.5 text-[10px] font-semibold text-[var(--accent)]">{nums.join(",")}</sup>;
+    return <sup key={i} className="num ml-0.5 text-[10px] font-semibold text-[var(--accent)]">{ranges(nums)}</sup>;
   });
 }
 

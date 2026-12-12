@@ -528,7 +528,7 @@ function Footer() {
     <footer className="border-t border-default">
       <div className="container-page flex flex-col items-start justify-between gap-4 pb-24 pt-10 text-sm text-muted md:flex-row md:items-center md:pb-24">
         <p>© {new Date().getFullYear()} Recep Ulaş Uzun · {t.footer.built}</p>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <Link href={socialHref("email")} className="hover:text-[var(--fg)]">
             Email
           </Link>

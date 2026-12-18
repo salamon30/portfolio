@@ -26,7 +26,7 @@ const LINES: Line[] = [
   { cmd: "eval car-assistant", out: "270 runs · 3 test levels", href: "/projects/car-assistant-eval",
     note: { en: "speech + cabin noise", tr: "konuşma + kabin gürültüsü", de: "Sprache + Kabinenlärm" } },
   { cmd: "eval flight-alerts", out: "60 → 3 alerts · 62 tests", href: "/projects/flight-deal-alert",
-    note: { en: "18k routes / 3 h", tr: "3 saatte 18 bin rota", de: "18 Tsd. Routen / 3 h" } },
+    note: { en: "18k routes / hour", tr: "saatte 18 bin rota", de: "18 Tsd. Routen / Stunde" } },
 ];
 
 const COPY: Record<Locale, { footer: string; label: string }> = {

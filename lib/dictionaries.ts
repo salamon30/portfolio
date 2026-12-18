@@ -190,7 +190,7 @@ const en: Dict = {
         kicker: "LLM · Speech · Evaluation",
         title: "In-Car Voice Assistant · Multi-Fidelity Evaluation",
         summary:
-          "An LLM car assistant tested with clean text, simulated speech-recognition errors and real speech with cabin noise. 270 recorded runs and a budget simulation show which bugs each level finds and when cheap screening pays off.",
+          "An LLM car assistant tested with clean text, simulated speech-recognition errors and synthesised speech with added noise. 270 recorded runs and a budget simulation show which bugs each level finds and when cheap screening pays off.",
         metric: "Text tests catch 1 of 20 real bugs · 2.2× more found by screening",
         href: "/projects/car-assistant-eval",
       },
@@ -525,7 +525,7 @@ const tr: Dict = {
         kicker: "LLM · Ses · Değerlendirme",
         title: "Araç İçi Sesli Asistan · Çok Seviyeli Değerlendirme",
         summary:
-          "Bir LLM araç asistanı temiz metin, taklit ses tanıma hataları ve araç içi gürültülü gerçek konuşmayla test edildi. 270 kayıtlı çalıştırma ve bir bütçe simülasyonu, her seviyenin hangi hataları bulduğunu ve ucuz ön elemenin ne zaman işe yaradığını gösteriyor.",
+          "Bir LLM araç asistanı temiz metin, taklit ses tanıma hataları ve gürültü eklenmiş sentetik konuşmayla test edildi. 270 kayıtlı çalıştırma ve bir bütçe simülasyonu, her seviyenin hangi hataları bulduğunu ve ucuz ön elemenin ne zaman işe yaradığını gösteriyor.",
         metric: "Metin testleri 20 hatanın 1'ini buluyor · ön elemeyle 2,2× fazla",
         href: "/projects/car-assistant-eval",
       },
@@ -860,7 +860,7 @@ const de: Dict = {
         kicker: "LLM · Sprache · Evaluation",
         title: "Sprachassistent im Auto · Multi-Fidelity-Evaluation",
         summary:
-          "Ein LLM-Autoassistent, getestet mit sauberem Text, simulierten Spracherkennungsfehlern und echter Sprache mit Innenraumgeräusch. 270 aufgezeichnete Läufe und eine Budget-Simulation zeigen, welche Fehler jede Stufe findet und wann günstiges Vorfiltern sich lohnt.",
+          "Ein LLM-Autoassistent, getestet mit sauberem Text, simulierten Spracherkennungsfehlern und synthetischer Sprache mit zugemischtem Rauschen. 270 aufgezeichnete Läufe und eine Budget-Simulation zeigen, welche Fehler jede Stufe findet und wann günstiges Vorfiltern sich lohnt.",
         metric: "Texttests finden 1 von 20 echten Fehlern · 2,2× mehr mit Vorfiltern",
         href: "/projects/car-assistant-eval",
       },

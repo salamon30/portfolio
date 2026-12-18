@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 1000 563" width="1000" height="563" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Three test levels: the same command reaches the in-car assistant as clean text, with simulated speech-recognition errors, or as real speech with cabin noise transcribed by Whisper</title>
+  <title>Three test levels: the same command reaches the in-car assistant as clean text, with simulated speech-recognition errors, or as synthesised speech with added noise transcribed by Whisper</title>
   <style>
     .bg { fill: #ffffff; }
     .box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
@@ -36,13 +36,13 @@
   </defs>
   <rect class="bg" y="-90" width="1000" height="563"/>
   <text class="t" x="500" y="-42" style="font-size:26px">In-car voice assistant · three test levels</text>
-  <text class="s" x="500" y="-14" style="font-size:15px">same command, same assistant: clean text, simulated ASR errors, real speech + cabin noise</text>
+  <text class="s" x="500" y="-14" style="font-size:15px">same command, same assistant: clean text, simulated ASR errors, synthesised speech + noise</text>
   <text class="t" x="500" y="440" style="font-size:17px">Text tests catch 1 of 20 real bugs · screening finds 2.2× more on a tight budget</text>
 
   <!-- lane labels -->
   <text class="lab l0" x="200" y="48">LEVEL 0 · CLEAN TEXT · cost 1</text>
   <text class="lab l1" x="200" y="158">LEVEL 1 · SIMULATED ASR ERRORS · cost 1</text>
-  <text class="lab l2" x="200" y="278">LEVEL 2 · REAL SPEECH + CABIN NOISE · cost 3 (≈20 in a real car)</text>
+  <text class="lab l2" x="200" y="278">LEVEL 2 · SYNTHESISED SPEECH + CABIN NOISE · cost 3 (≈20 in a real car)</text>
 
   <!-- connectors -->
   <g class="flow" marker-end="url(#arr)">

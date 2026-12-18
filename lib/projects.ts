@@ -442,16 +442,16 @@ export const PROJECTS: Project[] = [
       de: "Digitaler Zwilling eines Kühlsystems — Bachelorarbeit",
     },
     summaries: {
-      en: "Bachelor graduation thesis: a Python-based digital twin of a cooling system — parameterised design, steady-state and transient simulation, and performance analysis.",
-      tr: "Lisans bitirme tezi: Python tabanlı bir soğutma sistemi dijital ikizi — parametrik tasarım, kararlı durum ve geçici rejim simülasyonu, performans analizi.",
-      de: "Bachelor-Abschlussarbeit: ein Python-basierter digitaler Zwilling eines Kühlsystems — parametrisierter Entwurf, stationäre und transiente Simulation, Performance-Analyse.",
+      en: "Bachelor graduation thesis: a digital twin of a coil cooling system in MATLAB/Simulink and Python — parameterised design, steady-state and transient simulation, and performance analysis.",
+      tr: "Lisans bitirme tezi: MATLAB/Simulink ve Python ile bir bobin soğutma sistemi dijital ikizi — parametrik tasarım, kararlı durum ve geçici rejim simülasyonu, performans analizi.",
+      de: "Bachelor-Abschlussarbeit: ein digitaler Zwilling eines Coil-Kühlsystems in MATLAB/Simulink und Python — parametrisierter Entwurf, stationäre und transiente Simulation, Performance-Analyse.",
     },
     descriptions: {
-      en: "Bachelor thesis at Kadir Has University (defended 2025). Built a digital twin of the cooling system in Python: parameterised the physical design, simulated steady-state and transient behaviour, and visualised the resulting performance trade-offs. The thesis combined applied thermodynamics with computational analysis and shaped my move toward data-driven engineering.",
-      tr: "Kadir Has Üniversitesi'nde lisans bitirme tezi (2025'te savundum). Soğutma sisteminin Python ile dijital ikizini kurdum: fiziksel tasarımı parametrize ettim, kararlı durum ve geçici davranışı simüle ettim ve ortaya çıkan performans ödünleşimlerini görselleştirdim. Tez, uygulamalı termodinamik ile hesaplamalı analizi birleştirdi ve veri odaklı mühendisliğe geçişimi şekillendirdi.",
-      de: "Bachelor-Abschlussarbeit an der Kadir-Has-Universität (verteidigt 2025). Digitalen Zwilling des Kühlsystems in Python aufgebaut: physischen Entwurf parametrisiert, stationäres und transientes Verhalten simuliert und die resultierenden Performance-Trade-offs visualisiert. Die Arbeit verband angewandte Thermodynamik mit rechnergestützter Analyse und prägte meinen Übergang in die datenorientierte Ingenieurspraxis.",
+      en: "Bachelor thesis at Kadir Has University (defended 2025). Built a digital twin of the coil cooling system in MATLAB/Simulink, with Python for analysis and MPC control: parameterised the physical design, simulated steady-state and transient behaviour, and visualised the resulting performance trade-offs. The thesis combined applied thermodynamics with computational analysis and shaped my move toward data-driven engineering.",
+      tr: "Kadir Has Üniversitesi'nde lisans bitirme tezi (2025'te savundum). Soğutma sisteminin dijital ikizini MATLAB/Simulink'te kurdum; analiz için Python, kontrol için MPC kullandım: fiziksel tasarımı parametrize ettim, kararlı durum ve geçici davranışı simüle ettim ve ortaya çıkan performans ödünleşimlerini görselleştirdim. Tez, uygulamalı termodinamik ile hesaplamalı analizi birleştirdi ve veri odaklı mühendisliğe geçişimi şekillendirdi.",
+      de: "Bachelor-Abschlussarbeit an der Kadir-Has-Universität (verteidigt 2025). Digitalen Zwilling des Coil-Kühlsystems in MATLAB/Simulink aufgebaut, mit Python für die Analyse und MPC-Regelung: physischen Entwurf parametrisiert, stationäres und transientes Verhalten simuliert und die resultierenden Performance-Trade-offs visualisiert. Die Arbeit verband angewandte Thermodynamik mit rechnergestützter Analyse und prägte meinen Übergang in die datenorientierte Ingenieurspraxis.",
     },
-    tech: ["Python", "NumPy", "Matplotlib", "Simulation"],
+    tech: ["MATLAB", "Simulink", "Python", "MPC", "Simulation"],
     tags: ["Digital Twin", "Thermodynamics", "Simulation"],
     role: {
       en: "Solo · graduation thesis",

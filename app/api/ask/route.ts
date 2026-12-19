@@ -14,7 +14,13 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 const API = "https://integrate.api.nvidia.com/v1/chat/completions";
-const MODEL = process.env.ASK_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b";
+// Tried in order: NVIDIA takes single models down without notice ("DEGRADED function", HTTP 400,
+// or 410 once retired), so the next one answers instead. ASK_MODEL pins one model, for the test set.
+const MODELS = process.env.ASK_MODEL
+  ? [process.env.ASK_MODEL]
+  : ["nvidia/nemotron-3-ultra-550b-a55b", "qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-super-vl-120b-a12b"];
+// How long a model may take to start answering before the next one is tried
+const START_TIMEOUT_MS = 9000;
 const LANG: Record<Locale, string> = { en: "English", tr: "Turkish", de: "German" };
 const LOCS: Locale[] = ["en", "tr", "de"];
 
@@ -90,30 +96,52 @@ export async function POST(req: Request) {
       : {}),
   }));
 
-  // NVIDIA's endpoint sometimes answers 502/503 for a moment: try once more before giving up
-  const call = () => fetch(API, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: MODEL,
-      stream: true,
-      temperature: 0,
-      max_tokens: 420,
-      chat_template_kwargs: { enable_thinking: false },
-      messages: [
-        { role: "system", content: `${system(LANG[locale])}\n\nPassages:\n${context}` },
-        ...history,
-        { role: "user", content: question },
-      ],
-    }),
-  }).catch(() => null);
-  let upstream = await call();
-  if (!upstream || upstream.status >= 500) {
-    await new Promise((r) => setTimeout(r, 600));
-    upstream = await call();
+  const call = async (model: string) => {
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), START_TIMEOUT_MS);
+    try {
+      return await fetch(API, {
+        method: "POST",
+        signal: abort.signal,
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model,
+          stream: true,
+          temperature: 0,
+          max_tokens: 420,
+          chat_template_kwargs: { enable_thinking: false },
+          messages: [
+            { role: "system", content: `${system(LANG[locale])}\n\nPassages:\n${context}` },
+            ...history,
+            { role: "user", content: question },
+          ],
+        }),
+      });
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer); // only the start is timed, not the streamed answer
+    }
+  };
+
+  let upstream: Response | null = null;
+  let answeredBy = "";
+  for (const model of MODELS) {
+    upstream = await call(model);
+    // 502/503 usually lasts a moment: try the same model once more
+    if (upstream && upstream.status >= 500) {
+      await new Promise((r) => setTimeout(r, 600));
+      upstream = await call(model);
+    }
+    if (upstream?.ok && upstream.body) {
+      answeredBy = model;
+      break;
+    }
+    const detail = upstream ? (await upstream.text().catch(() => "")).slice(0, 200) : "timeout or network error";
+    console.error(`ask: ${model} failed (${upstream?.status ?? 0}) ${detail}`);
   }
 
-  if (!upstream || !upstream.ok || !upstream.body) {
+  if (!upstream?.ok || !upstream.body) {
     return Response.json({ error: "upstream", status: upstream?.status ?? 0 }, { status: 502 });
   }
 
@@ -147,6 +175,7 @@ export async function POST(req: Request) {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
       "Cache-Control": "no-store",
+      "X-Model": answeredBy,
       "X-Sources": encodeURIComponent(JSON.stringify(sources)),
     },
   });

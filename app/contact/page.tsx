@@ -66,6 +66,11 @@ export default function ContactPage() {
           >
             <QuickFacts />
             <ContactForm />
+            <p className="mt-6 text-xs text-muted">
+              <Link href="/privacy" className="hover:underline">
+                {locale === "de" ? "Datenschutz" : locale === "tr" ? "Gizlilik" : "Privacy"}
+              </Link>
+            </p>
           </div>
         </div>
       </section>

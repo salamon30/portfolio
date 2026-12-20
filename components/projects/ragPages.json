@@ -1,0 +1,142 @@
+[
+ {
+  "q": "What are the two RAG model variants proposed by Lewis et al., and how do they differ?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "How was Wikipedia split to build the document index in the original RAG paper, and how many documents resulted?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "Which pre-trained model is used as the generator in the original RAG architecture?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "How can a retrieval-augmented model's world knowledge be updated without retraining it?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "What neural network architecture does CheXNet use?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "How large is the ChestX-ray14 dataset used to train CheXNet?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "How did CheXNet's F1 score for pneumonia detection compare to the radiologists?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "How many convolutional layers does the U-Net network have in total?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "Which data augmentation technique was key for training a biomedical segmentation network with very few annotated images?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "Which challenge did U-Net win in 2015, and on which kinds of images?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "What is MultiMedQA and which new dataset was introduced with it?",
+  "found": [
+   false,
+   false
+  ]
+ },
+ {
+  "q": "What accuracy did Flan-PaLM reach on MedQA, and how did it compare to the prior state of the art?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "What score did Med-PaLM 2 achieve on MedQA, and how much did it improve over Med-PaLM?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "What novel prompting strategy was introduced with Med-PaLM 2?",
+  "found": [
+   false,
+   false
+  ]
+ },
+ {
+  "q": "How did GPT-4 perform on the USMLE relative to the passing score, without specialized prompting?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "What three prompting techniques are combined in Medprompt, and what MedQA accuracy does it reach with GPT-4?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "What is the MIRAGE benchmark and how many questions does it contain?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "By how much does the MedRAG toolkit improve LLM accuracy over chain-of-thought prompting?",
+  "found": [
+   false,
+   true
+  ]
+ },
+ {
+  "q": "Into which three paradigms does the RAG survey categorize the evolution of RAG?",
+  "found": [
+   true,
+   true
+  ]
+ },
+ {
+  "q": "How large and diverse is the dataset used to develop MedSAM?",
+  "found": [
+   false,
+   true
+  ]
+ }
+]

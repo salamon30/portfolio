@@ -220,3 +220,12 @@ html.dark .cover-dim { filter: brightness(0.78) contrast(1.04); }
 .strip-stop[data-passed] { color: var(--accent); }
 .strip-stop[data-passed] .rail-before { display: none; }
 .strip-stop[data-passed] .rail-after { display: inline; font: 700 15px/0.9 var(--font-sans), sans-serif; }
+
+/* Projects page scenes */
+.scene-range { appearance: none; background: none; cursor: ew-resize; touch-action: pan-y; margin: 0; }
+.scene-range::-webkit-slider-thumb { appearance: none; width: 1px; height: 20rem; background: none; }
+.scene-range::-moz-range-thumb { width: 1px; height: 20rem; border: 0; background: none; }
+.scene-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+.scene-swap { animation: scene-swap 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes scene-swap { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .scene-swap { animation: none; } }

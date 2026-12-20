@@ -3,8 +3,8 @@ import { PROJECTS, type Project } from "@/lib/projects";
 const pick = (slugs: string[]) =>
   slugs.map((s) => PROJECTS.find((p) => p.slug === s)).filter((p): p is Project => Boolean(p));
 
-/** The projects shown with a picture of their result, strongest first. */
-export const STAGE = pick(["predictive-maintenance", "car-assistant-eval", "medical-ai-paper-qa", "ariel"]);
+/** The projects shown as a full-width scene, in this order. */
+export const STAGE = pick(["ariel", "car-assistant-eval", "predictive-maintenance", "medical-ai-paper-qa"]);
 
 const listed = pick([
   "helmet-detection", "physical-ai-learning-loop", "vodafone-kpi-dashboard", "kpmg-automation",

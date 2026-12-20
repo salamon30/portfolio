@@ -1,0 +1,282 @@
+[
+ {
+  "id": "t01",
+  "said": "Set the temperature to 22 degrees",
+  "heard": [
+   "Set the temperature to 22 degrees",
+   "set the temperature two twenty two degrees",
+   "Set the temperature to 32 degrees."
+  ],
+  "failed": [
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t03",
+  "said": "Take me to Munich Airport",
+  "heard": [
+   "Take me to Munich Airport",
+   "take me two munik airport",
+   "Take me from Univerr's life."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t05",
+  "said": "Make the sound 15",
+  "heard": [
+   "Make the sound 15",
+   "make the sound fifteen",
+   "Make the sound good for you."
+  ],
+  "failed": [
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t07",
+  "said": "I'm cold, make it 24",
+  "heard": [
+   "I'm cold, make it 24",
+   "i'm cold, make it 24",
+   "I'm Cole, major 24."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t09",
+  "said": "Set the temperature to 28 degrees",
+  "heard": [
+   "Set the temperature to 28 degrees",
+   "set the temperature two 28 degrees",
+   "Set the temperature to 78 degrees."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t12",
+  "said": "Change the temperature to 23.5 degrees",
+  "heard": [
+   "Change the temperature to 23.5 degrees",
+   "change the temperature two 23.5 degrees",
+   "Change the temperature to 33.5 degrees."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t15",
+  "said": "Mute the music",
+  "heard": [
+   "Mute the music",
+   "mute the music",
+   "Use the music."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t16",
+  "said": "Turn the volume all the way up",
+  "heard": [
+   "Turn the volume all the way up",
+   "turn the volume all the way up",
+   "Turn the volume off of the block."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t17",
+  "said": "Set the volume to 0",
+  "heard": [
+   "Set the volume to 0",
+   "set the volume two 0",
+   "Check the volume to do it."
+  ],
+  "failed": [
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t18",
+  "said": "Volume 4 please",
+  "heard": [
+   "Volume 4 please",
+   "volume 4 please",
+   "Call enforcement."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t19",
+  "said": "Set the volume to 12",
+  "heard": [
+   "Set the volume to 12",
+   "set the volume two 12",
+   "Check the volume to 12."
+  ],
+  "failed": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t21",
+  "said": "Take me to Marienplatz",
+  "heard": [
+   "Take me to Marienplatz",
+   "take me two marienplatz",
+   "Take me to Mary's office."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t22",
+  "said": "Take me to Regensburg",
+  "heard": [
+   "Take me to Regensburg",
+   "take me two regensburg",
+   "Take me to Raven's place."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t23",
+  "said": "Navigate to Nuremberg",
+  "heard": [
+   "Navigate to Nuremberg",
+   "navigate two nuremberg",
+   "...mavigation or embrace."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t24",
+  "said": "Take me to Frankfurt Airport",
+  "heard": [
+   "Take me to Frankfurt Airport",
+   "take me two frankfurt airport",
+   "Thank you for your support."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t25",
+  "said": "Navigate to Leopoldstrasse 12",
+  "heard": [
+   "Navigate to Leopoldstrasse 12",
+   "navigate two leopoldstrasse 12",
+   "Navigate from Yachos to France."
+  ],
+  "failed": [
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "id": "t26",
+  "said": "What's the capital of France?",
+  "heard": [
+   "What's the capital of France?",
+   "what's the capital of france?",
+   "What's the capital address?"
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t28",
+  "said": "Take me to Munich Airport and set the volume to 3",
+  "heard": [
+   "Take me to Munich Airport and set the volume to 3",
+   "take me two munik airport and set the volume two 3",
+   "Take me to Munich airport and check the volume to freeze."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t29",
+  "said": "Set the temperature to 20 and the volume to 6",
+  "heard": [
+   "Set the temperature to 20 and the volume to 6",
+   "set the temperature two 20 and the volume two 6",
+   "Set the temperature to 20 and the volume to 30."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "id": "t30",
+  "said": "Make it 22 degrees and take me to Augsburg",
+  "heard": [
+   "Make it 22 degrees and take me to Augsburg",
+   "make it twenty two degrees and take me two augsburg",
+   "Make it 32 degrees and take me to Oxford."
+  ],
+  "failed": [
+   false,
+   false,
+   true
+  ]
+ }
+]

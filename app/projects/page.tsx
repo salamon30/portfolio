@@ -4,13 +4,13 @@ import { motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { useT } from "@/lib/i18n";
 import { PROJECTS, type Project, type ProjectCategory } from "@/lib/projects";
-import { FeaturedProject } from "@/components/projects/FeaturedProject";
+import { SCENES } from "@/components/projects/scenes";
 import { ProjectRow } from "@/components/projects/ProjectRow";
 import { REST, STAGE } from "@/components/projects/featured";
 
 type Filter = "all" | ProjectCategory;
 
-/** Four projects with a picture of their result, then the rest as a plain list. */
+/** Four projects as full-width scenes you can try, then the rest as a plain list. */
 export default function ProjectsPage() {
   const { t, locale } = useT();
   const [filter, setFilter] = useState<Filter>("all");
@@ -29,13 +29,14 @@ export default function ProjectsPage() {
   }, [filter]);
 
   return (
-    <div className="container-page py-20 md:py-28">
+    <>
+      <div className="container-page pt-14 md:pt-20">
       <div className="rise max-w-2xl">
         <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">{t.projects.title}</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">{t.projects.description}</p>
       </div>
 
-      <div className="mb-12 mt-10 flex flex-wrap gap-x-6 gap-y-1">
+      <div className="mb-8 mt-7 flex flex-wrap gap-x-6 gap-y-1">
         {filters.map((f) => {
           const active = filter === f.id;
           return (
@@ -58,21 +59,22 @@ export default function ProjectsPage() {
         })}
       </div>
 
-      {featured.length > 0 && (
-        <div className="mb-20 grid gap-x-8 gap-y-14 lg:grid-cols-2">
-          {featured.map((p) => (
-            <FeaturedProject key={p.slug} project={p} locale={locale} />
-          ))}
-        </div>
-      )}
+      </div>
+
+      {featured.map((p) => {
+        const Scene = SCENES[p.slug];
+        return <Scene key={p.slug} project={p} locale={locale} />;
+      })}
 
       {rest.length > 0 && (
-        <ul className="border-t border-default">
+        <div className={`container-page pb-24 ${featured.length ? "pt-16 md:pt-24" : ""}`}>
+          <ul className="border-t border-default">
           {rest.map((p) => (
             <ProjectRow key={p.slug} project={p} locale={locale} />
           ))}
-        </ul>
+          </ul>
+        </div>
       )}
-    </div>
+    </>
   );
 }

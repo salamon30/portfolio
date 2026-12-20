@@ -25,8 +25,8 @@ const LINES: Line[] = [
     note: { en: "with Fraunhofer IVI", tr: "Fraunhofer IVI ile", de: "mit Fraunhofer IVI" } },
   { cmd: "eval car-assistant", out: "270 runs · 3 test levels", href: "/projects/car-assistant-eval",
     note: { en: "speech + cabin noise", tr: "konuşma + kabin gürültüsü", de: "Sprache + Kabinenlärm" } },
-  { cmd: "eval flight-alerts", out: "60 → 3 alerts · 62 tests", href: "/projects/flight-deal-alert",
-    note: { en: "18k routes / hour", tr: "saatte 18 bin rota", de: "18 Tsd. Routen / Stunde" } },
+  { cmd: "eval flight-alerts", out: "60 → 3 alerts · 67 tests", href: "/projects/flight-deal-alert",
+    note: { en: "20k routes / check", tr: "kontrol başına 20 bin rota", de: "20 Tsd. Routen / Prüfung" } },
 ];
 
 const COPY: Record<Locale, { footer: string; label: string }> = {
@@ -45,7 +45,7 @@ export default function ProofLog() {
   // line being typed, and how many characters of its command are shown.
   // Starts at 1: the first result is already printed in the server HTML, so it is
   // painted immediately (it is the largest text on a phone's first screen).
-  const [line, setLine] = useState(reduce ? LINES.length : 1);
+  const [line, setLine] = useState(1);
   const [chars, setChars] = useState(0);
   const [result, setResult] = useState(false);
 

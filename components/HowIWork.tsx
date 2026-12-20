@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedAfterMount } from "@/lib/useReducedAfterMount";
 import { useT, type Locale } from "@/lib/i18n";
 
 /**
@@ -16,9 +17,9 @@ const COPY: Record<Locale, Copy> = {
   en: {
     kicker: "How I work",
     title: "Every model ships with the test that shows where it fails.",
-    sub: "The same four steps in every project, from drone detection to LLM assistants.",
+    sub: "The same four steps in every project, from object detection to LLM assistants.",
     stages: [
-      { title: "Data", body: "Collect it, label it, and check it before training on it.", proof: "3–9 m drone dataset, labelled in CVAT" },
+      { title: "Data", body: "Collect it, label it, and check it before training on it.", proof: "3–9 m drone dataset, labelled in Roboflow" },
       { title: "Model", body: "Start with the simplest model that can work, then add what the numbers ask for.", proof: "YOLOv8 · RAG + reranker · tool-calling LLM" },
       { title: "Ship", body: "Make it run outside my laptop, with tests on every push.", proof: "FastAPI · Docker · CI · 2 live demos" },
       { title: "Measure", body: "Test on data the system has never seen and report where it breaks.", proof: "held-out sets · 270-run multi-fidelity eval" },
@@ -29,9 +30,9 @@ const COPY: Record<Locale, Copy> = {
   tr: {
     kicker: "Nasıl çalışıyorum",
     title: "Her model, nerede hata yaptığını gösteren testiyle birlikte yayına çıkar.",
-    sub: "Drone tespitinden LLM asistanlarına kadar her projede aynı dört adım.",
+    sub: "Nesne tespitinden LLM asistanlarına kadar her projede aynı dört adım.",
     stages: [
-      { title: "Veri", body: "Topla, etiketle ve eğitmeden önce kontrol et.", proof: "3–9 m drone veri seti, CVAT ile etiketlendi" },
+      { title: "Veri", body: "Topla, etiketle ve eğitmeden önce kontrol et.", proof: "3–9 m drone veri seti, Roboflow'da etiketlendi" },
       { title: "Model", body: "İşe yarayabilecek en basit modelle başla, sonra rakamların istediğini ekle.", proof: "YOLOv8 · RAG + reranker · tool-calling LLM" },
       { title: "Yayın", body: "Bilgisayarımın dışında da çalışsın, her push'ta testler koşsun.", proof: "FastAPI · Docker · CI · 2 canlı demo" },
       { title: "Ölçüm", body: "Sistemin hiç görmediği verilerle test et ve nerede bozulduğunu raporla.", proof: "görülmemiş test setleri · 270 çalıştırmalık değerlendirme" },
@@ -42,9 +43,9 @@ const COPY: Record<Locale, Copy> = {
   de: {
     kicker: "Arbeitsweise",
     title: "Jedes Modell geht mit dem Test live, der zeigt, wo es scheitert.",
-    sub: "Dieselben vier Schritte in jedem Projekt, von Drohnenerkennung bis LLM-Assistent.",
+    sub: "Dieselben vier Schritte in jedem Projekt, von Objekterkennung bis LLM-Assistent.",
     stages: [
-      { title: "Daten", body: "Sammeln, annotieren und prüfen, bevor darauf trainiert wird.", proof: "Drohnen-Datensatz 3–9 m, annotiert in CVAT" },
+      { title: "Daten", body: "Sammeln, annotieren und prüfen, bevor darauf trainiert wird.", proof: "Drohnen-Datensatz 3–9 m, annotiert in Roboflow" },
       { title: "Modell", body: "Mit dem einfachsten Modell beginnen, das funktionieren kann, dann ergänzen, was die Zahlen verlangen.", proof: "YOLOv8 · RAG + Reranker · Tool-Calling-LLM" },
       { title: "Deploy", body: "Es muss außerhalb meines Laptops laufen, mit Tests bei jedem Push.", proof: "FastAPI · Docker · CI · 2 Live-Demos" },
       { title: "Messen", body: "Auf ungesehenen Daten testen und berichten, wo es bricht.", proof: "Held-out-Sets · Multi-Fidelity-Eval mit 270 Läufen" },
@@ -70,7 +71,7 @@ const STEP_MS = 2600;
 export default function HowIWork() {
   const { locale } = useT();
   const copy = COPY[locale] ?? COPY.en;
-  const reduce = useReducedMotion();
+  const reduce = useReducedAfterMount();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 

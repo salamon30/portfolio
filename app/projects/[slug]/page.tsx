@@ -3,8 +3,12 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ProjectDetailClient from "./ProjectDetailClient";
 
+// These have their own folder next to this one. Building them here too would write two pages to
+// the same address, and whichever finished last would win.
+const OWN_PAGE = ["ariel", "helmet-detection"];
+
 export function generateStaticParams() {
-  return PROJECTS.map((p) => ({ slug: p.slug }));
+  return PROJECTS.filter((p) => !OWN_PAGE.includes(p.slug)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({

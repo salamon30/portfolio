@@ -6,6 +6,7 @@ import { ThemeScript } from "@/components/ThemeScript";
 import { LanguageProvider } from "@/lib/i18n";
 import { PageTransition } from "@/components/PageTransition";
 import { CommandMenu } from "@/components/CommandMenu";
+import NextPage from "@/components/NextPage";
 import SideRails from "@/components/rails/SideRails";
 import AskRecep from "@/components/AskRecep";
 import { MotionProvider } from "@/components/MotionProvider";
@@ -149,6 +150,7 @@ export default function RootLayout({
             <SideRails />
             <main className="pt-16">
               <PageTransition>{children}</PageTransition>
+              <NextPage />
             </main>
           </MotionProvider>
         </LanguageProvider>

@@ -4,11 +4,11 @@ import ArielClient from "./ArielClient";
 export const metadata: Metadata = {
   title: "Project Ariel — Low-Altitude Aerial Detection",
   description:
-    "Research collaboration at THD × THI × Fraunhofer IVI: fine-tuned YOLOv8n achieving 91.8% mAP@0.5 on a custom low-altitude drone dataset at 3–9 m altitude.",
+    "Team project at THD × THI × Fraunhofer IVI: YOLOv8n finds people, bicycles and vehicles in drone video shot at 3–9 m, with 91.8% mAP@0.5 on a held-out test split.",
   openGraph: {
     title: "Project Ariel — Low-Altitude Aerial Detection · Recep Ulaş Uzun",
     description:
-      "Fine-tuned YOLOv8n achieving 91.8% mAP@0.5 on a custom drone dataset at 3–9 m altitude, with 4.2 ms real-time inference.",
+      "YOLOv8n finds people, bicycles and vehicles in drone video shot at 3–9 m: 91.8% mAP@0.5, 4.2 ms per image on a T4 GPU.",
     images: [{ url: "/projects/ariel/cover.jpg", width: 987, height: 555 }],
   },
 };

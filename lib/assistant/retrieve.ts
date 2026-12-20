@@ -55,13 +55,14 @@ const INTENTS: [RegExp, string][] = [
     "m.eng b.sc university degree deggendorf kadir engineering education"],
   [/skill|stack|tool|tech|framework|language|program|yetenek|beceri|teknoloji|arac|kenntnis|fahigkeit|werkzeug/,
     "python pytorch yolov8 opencv rag langgraph docker sql fastapi tech"],
-  [/contact|email|mail|reach|hire|linkedin|iletisim|ulas|kontakt|erreich/, "email linkedin github contact cv"],
+  // "reach him", not "what error did the model reach"
+  [/contact|email|mail|reach (?:him|out|you|recep|ulaş)|hire|linkedin|iletisim|ulas|kontakt|erreich/, "email linkedin github contact cv"],
   [/travel|countr|visit|trip|gez|ulke|seyahat|reise|land|besucht/, "travel countries visited cities"],
 ];
 
 export function retrieve(question: string, k = 6): Passage[] {
   const plain = tokens(question).join(" ");
-  const extra = INTENTS.filter(([re]) => re.test(plain)).map(([, words]) => words).join(" ");
+  const extra = INTENTS.filter(([re]) => re.test(`${plain} | ${question.toLowerCase()}`)).map(([, words]) => words).join(" ");
   const q = [...new Set(tokens(`${question} ${extra}`))];
   const N = DOCS.length;
   const k1 = 1.4;

@@ -22,7 +22,7 @@ const DECLINE =
 const LANG = {
   tr: /[ığşİ]|\b(ve|bir|için|olarak)\b/i,
   de: /\b(und|ist|er|war|nicht|bei|die|der)\b/i,
-  en: /\b(the|and|he|is|at|has)\b/i,
+  en: /\b(the|and|he|is|at|has|to|about|you)\b/i,
 };
 
 function score(item, answer) {
@@ -38,6 +38,7 @@ function score(item, answer) {
 }
 
 const results = [];
+const models = new Set();
 for (const item of QUESTIONS) {
   const t0 = Date.now();
   const res = await fetch(`${BASE}/api/ask`, {
@@ -45,6 +46,8 @@ for (const item of QUESTIONS) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ question: item.q, locale: item.locale }),
   });
+  const by = res.headers.get("x-model");
+  if (by) models.add(by);
   const answer = res.ok ? await res.text() : `HTTP ${res.status}`;
   const ms = Date.now() - t0;
   const reasons = res.ok ? score(item, answer) : [`HTTP ${res.status}`];
@@ -62,7 +65,8 @@ const byKind = Object.fromEntries(
 const times = results.map((r) => r.ms).sort((a, b) => a - b);
 const out = {
   date: new Date().toISOString().slice(0, 10),
-  model: process.env.ASK_MODEL ?? "nvidia/nemotron-3-ultra-550b-a55b",
+  // the model that really answered: a fallback steps in when the first one is down
+  model: [...models].join(", "),
   passed: results.filter((r) => r.pass).length,
   total: results.length,
   medianSeconds: Math.round(times[Math.floor(times.length / 2)] / 100) / 10,

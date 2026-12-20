@@ -19,9 +19,9 @@ export function PageTransition({ children }: { children: ReactNode }) {
     if (pathname !== firstPath.current) navigated.current = true;
   }, [pathname]);
 
-  if (reduce) return <>{children}</>;
-
-  const animateIn = navigated.current || pathname !== firstPath.current;
+  // Same element with or without reduced motion: the server cannot know the setting, and a
+  // different tree in the browser would make React throw the server HTML away.
+  const animateIn = !reduce && (navigated.current || pathname !== firstPath.current);
 
   return (
     <motion.div

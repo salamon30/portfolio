@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -90 1000 563" width="1000" height="563" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
-  <title>Flight deal alert: deal-site feeds and about 18,000 tracked routes are checked every hour; a fare is sent to Telegram only if it is far below the route's usual price and cheap for its region</title>
+  <title>Flight deal alert: deal-site feeds and about 20,000 routes are checked several times a day; a fare is sent to Telegram only if it is far below the route's usual price and cheap for its region</title>
   <style>
     .bg { fill: #ffffff; }
     .box { fill: #f6f8fa; stroke: #d0d7de; stroke-width: 1.5; }
@@ -36,8 +36,8 @@
     </marker>
   </defs>
   <rect class="bg" y="-90" width="1000" height="563"/>
-  <text class="t" x="500" y="-42" style="font-size:26px">Flight deal alert · every hour</text>
-  <text class="s" x="500" y="-14" style="font-size:15px">~18,000 routes and two deal sites in, a Telegram message only when a fare is really cheap</text>
+  <text class="t" x="500" y="-42" style="font-size:26px">Flight deal alert · several times a day</text>
+  <text class="s" x="500" y="-14" style="font-size:15px">~20,000 routes and two deal sites in, a Telegram message only when a fare is really cheap</text>
 
   <!-- sources -->
   <text class="lab" x="140" y="30">SOURCES</text>
@@ -81,5 +81,5 @@
   <text class="mm" x="696" y="236" style="font-style:italic">a real alert from the first day</text>
 
   <text class="t" x="500" y="400" style="font-size:17px">Tuned on live data: a first dry run flagged 60 fares; regional caps and grouping cut it to 3</text>
-  <text class="s" x="500" y="428" style="font-size:13px">Python standard library only · GitHub Actions cron + cache · 26 tests</text>
+  <text class="s" x="500" y="428" style="font-size:13px">Python standard library only · GitHub Actions cron + cache · 67 tests</text>
 </svg>

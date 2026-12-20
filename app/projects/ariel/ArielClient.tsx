@@ -9,7 +9,7 @@ const AMBER = "#f59e0b";
 const PIPELINE = [
   {
     title: "Frame Extraction",
-    body: "30 FPS drone footage filtered with a pixel-wise intensity threshold (≥10% delta per frame). Reduces 2,374 raw frames to ~237 per video sequence without sacrificing scene diversity.",
+    body: "30 FPS drone footage filtered by pixel change: a frame is kept only when at least 10% of it differs, so near-identical frames never reach labelling.",
   },
   {
     title: "Annotation",
@@ -72,7 +72,7 @@ export default function ArielClient() {
       <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_320px]">
         {/* LEFT */}
         <div
-          className="rise"
+          className="rise min-w-0"
           style={{ animationDelay: "50ms" }}
         >
           {/* Category + year */}
@@ -94,7 +94,7 @@ export default function ArielClient() {
             Project Ariel — Low-Altitude Aerial Detection
           </h1>
           <p className="mt-2 text-sm text-faint">
-            ML Engineering · Group-One · THD × THI × Fraunhofer IVI · April – July 2026
+            Team of 4 · Group-One · THD × THI × Fraunhofer IVI · April – July 2026
           </p>
 
           {/* Metric chips */}
@@ -143,6 +143,19 @@ export default function ArielClient() {
             </div>
           </section>
 
+          {/* My part */}
+          <section className="mt-10">
+            <h2 className="text-lg font-semibold tracking-tight">My part</h2>
+            <div className="mt-3 space-y-3 text-base leading-relaxed text-muted">
+              <p>
+                Yazan Rihani and I handled the data side: filtering the drone videos, extracting the frames worth labelling, and sampling empty background frames so the model also learns what is not an object.
+              </p>
+              <p>
+                For an early version of the dataset I also wrote the Python scripts: pre-labelling people with a larger YOLOv8x model, checking labels visually, converting annotations to YOLO format, splitting by video so near-identical frames never sit in both training and test, and a first training run. Berke Uğur Aksakal and Seifeldin Haggag set up the annotation environment and trained and validated the final model.
+              </p>
+            </div>
+          </section>
+
           {/* Pipeline */}
           <section className="mt-10">
             <h2 className="text-lg font-semibold tracking-tight">4-Stage Pipeline</h2>
@@ -177,7 +190,7 @@ export default function ArielClient() {
               ))}
             </div>
             <p className="mt-3 text-sm text-faint">
-              Classes: Human 3,642 (76.2%) · Bicycle 597 (12.5%) · Vehicle 537 (11.2%) · Scenes: DK_backyard, DK_parking, THI_Bikepark, THI_Grass · Split: 80 / 10 / 10
+              Classes: Human 3,642 (76.2%) · Bicycle 537 (11.2%) · Vehicle 597 (12.5%) · Scenes: DK_backyard, DK_parking, THI_Bikepark, THI_Grass · Split: 80 / 10 / 10
             </p>
           </section>
 

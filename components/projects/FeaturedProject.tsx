@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useReducedAfterMount } from "@/lib/useReducedAfterMount";
 import type { Locale } from "@/lib/i18n";
 import type { Project } from "@/lib/projects";
 import { VISUALS } from "./visuals";
@@ -11,7 +12,7 @@ import { VISUALS } from "./visuals";
 export function FeaturedProject({ project, locale }: { project: Project; locale: Locale }) {
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.35 });
-  const reduce = useReducedMotion();
+  const reduce = useReducedAfterMount();
   const Visual = VISUALS[project.slug];
   const [name, sub] = project.titles[locale].split(" — ");
 

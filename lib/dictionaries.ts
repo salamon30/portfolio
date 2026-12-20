@@ -206,7 +206,7 @@ const en: Dict = {
         kicker: "THD × THI × Fraunhofer IVI",
         title: "Project Ariel — Low-Altitude Aerial Detection",
         summary:
-          "Research collaboration on drone-based object detection: fine-tuned YOLOv8n reaching 91.8% mAP@0.5 on a custom low-altitude dataset — real-time ready at 4.2 ms per frame.",
+          "Team of 4: a YOLOv8n model that finds people, bicycles and vehicles in low-altitude drone video. I worked on the data: video filtering, frame extraction and background sampling.",
         metric: "91.8% mAP@0.5 · 4.2 ms/frame",
         href: "/projects/ariel",
       },
@@ -541,7 +541,7 @@ const tr: Dict = {
         kicker: "THD × THI × Fraunhofer IVI",
         title: "Proje Ariel — Alçak İrtifa Hava Tespiti",
         summary:
-          "Drone tabanlı nesne tespiti üzerine araştırma iş birliği: özel alçak irtifa veri setinde %91,8 mAP@0.5'e ulaşan ince ayarlı YOLOv8n — kare başına 4,2 ms ile gerçek zamanlı hazır.",
+          "4 kişilik ekip: alçak irtifa drone videolarında insan, bisiklet ve araç bulan bir YOLOv8n modeli. Ben veri tarafında çalıştım: video filtreleme, kare çıkarma ve arka plan örnekleme.",
         metric: "%91,8 mAP@0.5 · 4,2 ms/kare",
         href: "/projects/ariel",
       },
@@ -876,7 +876,7 @@ const de: Dict = {
         kicker: "THD × THI × Fraunhofer IVI",
         title: "Projekt Ariel — Niedrigflug-Objekterkennung",
         summary:
-          "Forschungskooperation zur drohnenbasierten Objekterkennung: feinabgestimmtes YOLOv8n mit 91,8 % mAP@0.5 auf einem eigenen Niedrigflug-Datensatz — echtzeittauglich bei 4,2 ms pro Frame.",
+          "4er-Team: ein YOLOv8n-Modell, das Menschen, Fahrräder und Fahrzeuge in Drohnenvideos aus geringer Höhe erkennt. Ich habe an den Daten gearbeitet: Videofilterung, Frame-Extraktion und Hintergrund-Sampling.",
         metric: "91,8 % mAP@0.5 · 4,2 ms/Frame",
         href: "/projects/ariel",
       },

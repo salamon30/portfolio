@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
-import { flightNo } from "@/components/projects/featured";
 
 /** What moves in the empty side margins of each page. Left margin first, then the right one. */
 export type Stop = { code: string; label?: string; /** shown instead of code once passed */ after?: string };
@@ -60,14 +59,7 @@ const BULB = (
 const tr = (l: Locale, en: string, t: string, de: string) => ({ en, tr: t, de })[l];
 const check = (n: number): Stop[] => Array.from({ length: n }, () => ({ code: "?", after: "✓" }));
 
-/** `strip`: the slim version under the header, for screens without side margins. */
-export function themeFor(path: string, l: Locale, strip = false): Theme | null {
-  if (path === "/projects" && strip)
-    return {
-      shape: "wave", icon: PLANE,
-      left: ["IST", "AMS", "BCN", "ATH"].map((code) => ({ code })),
-      right: ["ZRH", "MUC", "ICN", "HND"].map((code) => ({ code })),
-    };
+export function themeFor(path: string, l: Locale): Theme | null {
   if (path === "/") {
     // real sensor drift of test engine 34 until failure, from the same data as the 3D engine
     const of = tr(l, "engine 34", "motor 34", "Triebwerk 34");
@@ -101,9 +93,5 @@ export function themeFor(path: string, l: Locale, strip = false): Theme | null {
     };
   if (path.startsWith("/writing")) return { shape: "wave", icon: PENCIL, bare: true };
   if (path === "/assistant") return { shape: "straight", icon: CHAT, left: check(4), right: check(4) };
-  if (path.startsWith("/projects/")) {
-    const no = flightNo(path.split("/")[2] ?? "");
-    return { shape: "wave", icon: PLANE, turn: true, left: [{ code: "IST" }], right: [{ code: no }] };
-  }
-  return null; // /projects has its own flight path; /portfolio is a printed document
+  return null; // the projects pages stay plain; /portfolio is a printed document
 }

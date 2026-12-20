@@ -173,7 +173,7 @@ export default function SideRails() {
     return () => { cancelAnimationFrame(frame); ro.disconnect(); window.removeEventListener("scroll", wake); };
   }, [box, theme, reduce, refs]);
 
-  if (narrow) return <TopStrip key={path} theme={themeFor(path, locale, true)} reduce={Boolean(reduce)} />;
+  if (narrow) return <TopStrip key={path} theme={theme} reduce={Boolean(reduce)} />;
   if (!box || !theme) return null;
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-20 z-[1] print:hidden" style={{ height: box.h }}>

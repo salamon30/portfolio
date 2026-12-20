@@ -407,7 +407,7 @@ const en: Dict = {
     kicker: "Projects",
     title: "Selected projects.",
     description:
-      "A working catalogue of university, professional and personal work. Each entry includes the problem, the stack and the takeaway. Filter by category or browse the full list.",
+      "What I built, and what came out of it.",
     filterAll: "All",
     filterUni: "University",
     filterPersonal: "Personal",
@@ -742,7 +742,7 @@ const tr: Dict = {
     kicker: "Projeler",
     title: "Seçilmiş projeler.",
     description:
-      "Üniversite, profesyonel ve kişisel çalışmaların yaşayan kataloğu. Her giriş; problem, kullanılan stack ve çıkarımı içerir. Kategori filtrele veya tüm listeyi gez.",
+      "Ne yaptım ve sonunda ne çıktı.",
     filterAll: "Hepsi",
     filterUni: "Üniversite",
     filterPersonal: "Kişisel",
@@ -1077,7 +1077,7 @@ const de: Dict = {
     kicker: "Projekte",
     title: "Ausgewählte Projekte.",
     description:
-      "Ein laufender Katalog universitärer, beruflicher und persönlicher Arbeiten. Jeder Eintrag enthält das Problem, den Stack und die Erkenntnis. Nach Kategorie filtern oder die gesamte Liste durchsehen.",
+      "Was ich gebaut habe und was dabei herauskam.",
     filterAll: "Alle",
     filterUni: "Universität",
     filterPersonal: "Persönlich",

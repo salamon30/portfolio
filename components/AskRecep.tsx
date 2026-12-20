@@ -122,11 +122,12 @@ export default function AskRecep() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             onClick={() => setOpen(true)}
-            className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-white shadow-[0_14px_34px_-12px_var(--accent)] transition-transform hover:-translate-y-0.5"
+            className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full p-4 text-sm font-medium text-white sm:px-4 sm:py-3 shadow-[0_14px_34px_-12px_var(--accent)] transition-transform hover:-translate-y-0.5"
             style={{ background: "linear-gradient(120deg, var(--accent), var(--accent-2))" }}
           >
             <Sparkle />
-            {copy.open}
+            {/* phones: icon only, so the button covers less text */}
+            <span className="sr-only sm:not-sr-only">{copy.open}</span>
           </motion.button>
         )}
       </AnimatePresence>

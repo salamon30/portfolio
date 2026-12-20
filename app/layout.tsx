@@ -6,6 +6,7 @@ import { ThemeScript } from "@/components/ThemeScript";
 import { LanguageProvider } from "@/lib/i18n";
 import { PageTransition } from "@/components/PageTransition";
 import { CommandMenu } from "@/components/CommandMenu";
+import SideRails from "@/components/rails/SideRails";
 import AskRecep from "@/components/AskRecep";
 import { MotionProvider } from "@/components/MotionProvider";
 import { ScrollProgress } from "@/components/ScrollProgress";
@@ -145,6 +146,7 @@ export default function RootLayout({
             <NavBar />
             <CommandMenu />
             <AskRecep />
+            <SideRails />
             <main className="pt-16">
               <PageTransition>{children}</PageTransition>
             </main>

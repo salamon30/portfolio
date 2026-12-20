@@ -1,0 +1,37 @@
+/* Projects page: departure board, boarding passes, flight path */
+.board { background: #11151b; border: 1px solid #262c35; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45); }
+.board-row { transition: background-color 150ms; }
+.board-row:hover, .board-row:focus-visible { background: #1d232c; outline: none; }
+.board-row:focus-visible { box-shadow: inset 0 0 0 2px #ffc83d; }
+.flap {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: clamp(0.78rem, 3.9vw, 1.45rem); height: clamp(1.35rem, 6vw, 2rem);
+  border-radius: 3px; color: #f6f3ea;
+  font: 600 clamp(0.72rem, 3.3vw, 1.1rem)/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* the split line across the middle of each flap */
+  background: linear-gradient(#2a313b 0 48%, #0b0e12 48% 52%, #232932 52%);
+}
+.board-row:hover .flap, .board-row:focus-visible .flap { color: #ffc83d; }
+
+.pass { transition: box-shadow 300ms; }
+.pass:hover { box-shadow: 0 24px 50px -24px rgb(0 0 0 / 0.3); }
+.pass-stub { border-top: 2px dashed var(--border-strong); }
+.pass-stub::before, .pass-stub::after {
+  content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--border);
+  top: -14px;
+}
+.pass-stub::before { left: -14px; }
+.pass-stub::after { right: -14px; }
+@media (min-width: 1024px) {
+  .pass-stub { border-top: 0; border-left: 2px dashed var(--border-strong); }
+  .pass-stub::before { left: -14px; top: -14px; }
+  .pass-stub::after { left: -14px; right: auto; top: auto; bottom: -14px; }
+}
+.pass-code {
+  opacity: 0.75;
+  background: repeating-linear-gradient(90deg, var(--fg) 0 2px, transparent 2px 5px, var(--fg) 5px 6px, transparent 6px 10px, var(--fg) 10px 13px, transparent 13px 15px);
+}
+
+.flight-stop { color: var(--fg-faint); transition: color 400ms; }
+.flight-stop[data-passed] { color: var(--accent); }

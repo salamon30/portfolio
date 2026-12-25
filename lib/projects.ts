@@ -60,16 +60,16 @@ export const PROJECTS: Project[] = [
       de: "Projekt Ariel — Niedrigflug-Objekterkennung",
     },
     summaries: {
-      en: "Team of 4 at THD × THI × Fraunhofer IVI: a YOLOv8n model that finds people, bicycles and vehicles in drone video shot at 3–9 m, with 91.8% mAP@0.5 at 4.2 ms per image. My part was the data: video filtering, frame extraction and background sampling.",
-      tr: "THD × THI × Fraunhofer IVI'de 4 kişilik ekip: 3–9 m yükseklikten çekilen drone videolarında insan, bisiklet ve araç bulan bir YOLOv8n modeli; %91,8 mAP@0.5, görüntü başına 4,2 ms. Benim payım veri tarafıydı: video filtreleme, kare çıkarma ve arka plan örnekleme.",
-      de: "4er-Team an THD × THI × Fraunhofer IVI: ein YOLOv8n-Modell, das Menschen, Fahrräder und Fahrzeuge in Drohnenvideos aus 3–9 m Höhe erkennt, mit 91,8 % mAP@0.5 bei 4,2 ms pro Bild. Mein Teil waren die Daten: Videofilterung, Frame-Extraktion und Hintergrund-Sampling.",
+      en: "Team of 4 at THD × THI × Fraunhofer IVI: a YOLOv8n model that finds people, bicycles and vehicles in drone video shot at 3–9 m, with 91.8% mAP@0.5 at 4.2 ms per image. My part was the data (video filtering, frame extraction, background sampling), and I contributed to the inference backend for more stable detections.",
+      tr: "THD × THI × Fraunhofer IVI'de 4 kişilik ekip: 3–9 m yükseklikten çekilen drone videolarında insan, bisiklet ve araç bulan bir YOLOv8n modeli; %91,8 mAP@0.5, görüntü başına 4,2 ms. Benim payım veri tarafıydı (video filtreleme, kare çıkarma, arka plan örnekleme); ayrıca daha kararlı tespitler için inference backend'ine katkı verdim.",
+      de: "4er-Team an THD × THI × Fraunhofer IVI: ein YOLOv8n-Modell, das Menschen, Fahrräder und Fahrzeuge in Drohnenvideos aus 3–9 m Höhe erkennt, mit 91,8 % mAP@0.5 bei 4,2 ms pro Bild. Mein Teil waren die Daten (Videofilterung, Frame-Extraktion, Hintergrund-Sampling); außerdem habe ich am Inferenz-Backend für stabilere Erkennungen mitgearbeitet.",
     },
     tech: ["Python", "YOLOv8n", "PyTorch", "OpenCV", "Roboflow", "X-AnyLabeling", "ONNX", "Google Colab"],
     tags: ["Research", "Computer Vision", "Edge AI"],
     role: {
-      en: "Team of 4 · my part: video filtering, frame extraction, background sampling",
-      tr: "4 kişilik ekip · benim payım: video filtreleme, kare çıkarma, arka plan örnekleme",
-      de: "4er-Team · mein Teil: Videofilterung, Frame-Extraktion, Hintergrund-Sampling",
+      en: "Team of 4 · my part: data pipeline and inference backend",
+      tr: "4 kişilik ekip · benim payım: veri hattı ve inference backend",
+      de: "4er-Team · mein Teil: Datenpipeline und Inferenz-Backend",
     },
     links: {
       github: "https://github.com/BUAksakal/low-altitude-aerial-detection",

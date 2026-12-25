@@ -206,7 +206,7 @@ const en: Dict = {
         kicker: "THD × THI × Fraunhofer IVI",
         title: "Project Ariel — Low-Altitude Aerial Detection",
         summary:
-          "Team of 4: a YOLOv8n model that finds people, bicycles and vehicles in low-altitude drone video. I worked on the data: video filtering, frame extraction and background sampling.",
+          "Team of 4: a YOLOv8n model that finds people, bicycles and vehicles in low-altitude drone video. I worked on the data pipeline and contributed to the inference backend.",
         metric: "91.8% mAP@0.5 · 4.2 ms/frame",
         href: "/projects/ariel",
       },
@@ -541,7 +541,7 @@ const tr: Dict = {
         kicker: "THD × THI × Fraunhofer IVI",
         title: "Proje Ariel — Alçak İrtifa Hava Tespiti",
         summary:
-          "4 kişilik ekip: alçak irtifa drone videolarında insan, bisiklet ve araç bulan bir YOLOv8n modeli. Ben veri tarafında çalıştım: video filtreleme, kare çıkarma ve arka plan örnekleme.",
+          "4 kişilik ekip: alçak irtifa drone videolarında insan, bisiklet ve araç bulan bir YOLOv8n modeli. Veri hattında çalıştım ve inference backend'ine katkı verdim.",
         metric: "%91,8 mAP@0.5 · 4,2 ms/kare",
         href: "/projects/ariel",
       },
@@ -876,7 +876,7 @@ const de: Dict = {
         kicker: "THD × THI × Fraunhofer IVI",
         title: "Projekt Ariel — Niedrigflug-Objekterkennung",
         summary:
-          "4er-Team: ein YOLOv8n-Modell, das Menschen, Fahrräder und Fahrzeuge in Drohnenvideos aus geringer Höhe erkennt. Ich habe an den Daten gearbeitet: Videofilterung, Frame-Extraktion und Hintergrund-Sampling.",
+          "4er-Team: ein YOLOv8n-Modell, das Menschen, Fahrräder und Fahrzeuge in Drohnenvideos aus geringer Höhe erkennt. Ich habe an der Datenpipeline gearbeitet und am Inferenz-Backend mitgewirkt.",
         metric: "91,8 % mAP@0.5 · 4,2 ms/Frame",
         href: "/projects/ariel",
       },

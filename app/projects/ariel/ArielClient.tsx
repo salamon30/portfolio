@@ -153,6 +153,9 @@ export default function ArielClient() {
               <p>
                 For an early version of the dataset I also wrote the Python scripts: pre-labelling people with a larger YOLOv8x model, checking labels visually, converting annotations to YOLO format, splitting by video so near-identical frames never sit in both training and test, and a first training run. Berke Uğur Aksakal and Seifeldin Haggag set up the annotation environment and trained and validated the final model.
               </p>
+              <p>
+                I also contributed to the inference backend, so the model&apos;s detections stay more stable from frame to frame.
+              </p>
             </div>
           </section>
 
